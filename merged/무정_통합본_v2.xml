@@ -6171,7 +6171,7 @@
         <p>“<said who="#POLICE_CHIEF_122" direct="true" aloud="true">여러분! 우리는 그 처녀의 정성에 대답함이 있어야 할 것이외다. 이제 그 처녀를 소개합니다</said>” 하고 저편 구석에 가지런히 섰던 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>를 부른다. 바이올린을 든 <persName ref="#KBU">병욱</persName>을 선두로 하여 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>는 은근히 일동에게 경례를 한다. 대합실이 터져라 하고 박수하는 소리가 들린다. 어떤 사람은 감격함이 극하여 소리를 치는 이도 있다.</p>
         <p>
           <persName ref="#KBU">병욱</persName>은 <rs type="person" ref="#PYC #KBU #KSH">세 사람</rs>을 대표하여,</p>
-        <p>“<said who="#KBU" direct="true" aloud="true">저희는 음악을 알아서 하려 함이 아니올시다. 다만 여러분 어른께서 동정을 줍시사 함이외다. 더구나 행리 중에 보표(<foreign xml:lang="zh">譜表</foreign>)가 없으니 따로 외워 하는 것이라 잘못되는 것도 많을 것이올시다</said>” 하고 고개를 기울여 바이올린 줄을 고른 뒤에 ‘<title>아이다의 비곡(<foreign xml:lang="zh">悲曲</foreign>)</title>’을 시작하였다. 일동은 잠잠하다. 끊(이)는 (듯 잇는) 듯한 네 줄의 슬픈 소리만 여러 사람의 가슴속을 살살 울린다.</p>
+        <p>“<said who="#KBU" direct="true" aloud="true"><rs type="person" ref="#PYC #KBU #KSH">저희</rs>는 음악을 알아서 하려 함이 아니올시다. 다만 여러분 어른께서 동정을 줍시사 함이외다. 더구나 행리 중에 보표(<foreign xml:lang="zh">譜表</foreign>)가 없으니 따로 외워 하는 것이라 잘못되는 것도 많을 것이올시다</said>” 하고 고개를 기울여 바이올린 줄을 고른 뒤에 ‘<title>아이다의 비곡(<foreign xml:lang="zh">悲曲</foreign>)</title>’을 시작하였다. 일동은 잠잠하다. 끊(이)는 (듯 잇는) 듯한 네 줄의 슬픈 소리만 여러 사람의 가슴속을 살살 울린다.</p>
         <p>그 곡조는 이러한 경우에 가장 적당한 곡조였다. 그렇지 아니하여도 슬픔에 가슴이 눌렸던 일동은 그만 울고 싶도록 되고 말았다. <persName ref="#KBU">병욱</persName>의 손이 바이올린의 활을 따라 혹은 자주, 혹은 더디게 오르고 내릴 때마다 일동의 숨소리도 그것을 맞추어서 끊었다 이었다 하는 듯하였다. 그 슬픈 곡조를 듣는 맛을 내가 길게 말하는 것보다 천고의 신인 강주사마(<foreign xml:lang="zh">江州司馬</foreign>)의 <title>비파행(<foreign xml:lang="zh">琵琶行</foreign>)</title>을 생각하는 것이 제일 편할 것이다. 애원한 가는 소리가 영원히 끊기지 아니할 듯이 길게 울더니 <persName ref="#KBU">병욱</persName>은 바이올린을 안고 고개를 숙였다. 아까보다 더한 박수성이 일어나고 한 곡조 더 하라는 소리가 일어난다. <persName ref="#KBU">병욱</persName>의 얼굴에는 복숭아꽃빛이 비치었다.</p>
         <p>다음에는 <persName ref="#PYC">영채</persName>가 <persName ref="#KBU">병욱</persName>에게 배운 찬미가 ‘<title>지난 일 생각하니 부끄럽도다</title>’의 독창이 있었다. <persName ref="#KBU">병욱</persName>의 바이올린에 맞춰서 <persName ref="#PYC">영채</persName>는 얼굴에 표정(<foreign xml:lang="zh">表情</foreign>)을 하여 가며 부른다.</p>
         <p>십여 년 연단한 목소리는 과연 자유자재하였다. 바이올린의 고상한 곡조를 들을 줄 모르던 사람들도 <persName ref="#PYC">영채</persName>의 고운 목소리에는 취하였다. “<said who="#PYC" direct="true" aloud="true">흐르는 두 줄 눈물 뿌릴 곳 없어</said>” 할 때에는 일동의 눈에는 눈물이 돌았다. 시방 <persName ref="#PYC">영채</persName>가 한문으로 짓고 <persName ref="#LHS">형식</persName>이가 번역한 다음에 노래를 <rs type="person" ref="#PYC #KBU #KSH">셋</rs>이 합창하였다. 그것은 집을 잃고 비에 젖은 불쌍한 사람들을 두고 지은 것인데, 이 노래는 듣는 사람에게 더욱 깊은 감동을 주었다. 그 노래는 이러하다.</p>
@@ -6208,7 +6208,7 @@
               <roleName type="office">서장</roleName>
             </rs>께서 맡아 하시기를 바랍니다</said>” 하였다. <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
-          </rs>은 <persName ref="#KBU">병욱</persName>에게서 그 돈을 받는 듯이 또 한번 고개를 숙이고 일동을 향하여 그 돈으로 될 수 있는 대로 좋은 방법을 취하여 수재 만난 사람을 구제하겠노라 하였다. 일동은 <persName ref="#KBU">병욱</persName>과 다른 <rs type="person" ref="#PYC #KSH">두 사람</rs>의 성명을 듣고자 하였으나 그네는 다만 고개를 숙일 뿐이요, 말이 없었다.</p>
+          </rs>은 <persName ref="#KBU">병욱</persName>에게서 그 돈을 받는 듯이 또 한번 고개를 숙이고 일동을 향하여 그 돈으로 될 수 있는 대로 좋은 방법을 취하여 수재 만난 사람을 구제하겠노라 하였다. 일동은 <persName ref="#KBU">병욱</persName>과 다른 <rs type="person" ref="#PYC #KSH">두 사람</rs>의 성명을 듣고자 하였으나 <rs type="person" ref="#PYC #KBU #KSH">그네</rs>는 다만 고개를 숙일 뿐이요, 말이 없었다.</p>
         <p>이러하는 동안에 집 잃은 사람들은 여전히 어찌할 줄을 모르고 땅바닥에 앉아 있었다. 차차 시장증이 나고 몸이 떨리기 시작하였으나 그네에게는 아무 방책도 없었다. 그네는 다만 되어 가는 대로 되기를 바랄 뿐이다.</p>
         <p>그네는 과연 아무 힘이 없다. 자연의 폭력에 대하여서야 누구라서 능히 저항하리요마는 그네는 너무도 힘이 없다. 일생에 뼈가 휘도록 애써서 쌓아 놓은 생활의 근거를 하룻밤 비에 다 씻겨 내려 보내고 말리만큼 그네는 힘이 없다. 그네의 생활의 근거는 마치 모래로 쌓아 놓은 것 같다. 이제 비가 그치고 물이 나가면 그네는 흩어진 모래를 긁어 모아서 새 생활의 근거를 쌓는다. 마치 개미가 그 가늘고 연약한 발로 땅을 파서 둥지를 만드는 것과 같다. 하룻밤 비에 모든 것을 잃어버리고 발발 떠는 그네들이 어찌 보면 가련하기도 하지마는 또 어찌 보면 너무 약하고 어리석어 보인다.</p>
         <p>그네의 얼굴을 보건대 무슨 지혜가 있을 것 같지 아니하다. 모두 다 미련해 보이고 무감각(<foreign xml:lang="zh">無感覺</foreign>)해 보인다. 그네는 몇 푼 어치 아니 되는 농사한 지식을 가지고 그저 땅을 팔 뿐이다. 이리하여서 몇 해 동안 하느님이 가만히 두면 썩은 볏섬이나 모아 두었다가는 한번 물이 나면 다 씻겨 보내고 만다. 그래서 그네는 영원히 더 부(<foreign xml:lang="zh">富</foreign>)하여짐 없이 점점 더 가난하여진다. 그래서 (몸은 점점 더 약하여지고 머리는 점점 더) 미련하여진다. 저대로 내어버려 두면 마침내 <placeName ref="#PL_HOKKAIDO">북해도</placeName>의 ‘아이누’나 다름없는 종자가 되고 말 것 같다.</p>
@@ -6226,7 +6226,7 @@
         <p>“<said who="#LHS" direct="true" aloud="true">어떻게요?</said>”</p>
         <p>“<said who="#KBU" direct="true" aloud="true">교육으로, 실행으로.</said>”</p>
         <p>
-          <persName ref="#PYC">영채</persName>와 <persName ref="#KSH">선형</persName>은 이 문답의 뜻을 자세히는 모른다. 무론 <rs type="person" ref="#PYC #KSH">자기네</rs>(가) 아는 줄 믿지마는 <persName ref="#LHS">형식</persName>이와 <persName ref="#KBU">병욱</persName>이가 아는 이만큼 절실하게, 단단하게 알지는 못한다. 그러나 방금 눈에 보는 사실이 그네에게 산 교육을 주었다. 그것은 학교에서도 배우지 못할 것이요, 대 웅변에서도 배우지 못할 것이었다.</p>
+          <persName ref="#PYC">영채</persName>와 <persName ref="#KSH">선형</persName>은 이 문답의 뜻을 자세히는 모른다. 무론 <rs type="person" ref="#PYC #KSH">자기네</rs>(가) 아는 줄 믿지마는 <persName ref="#LHS">형식</persName>이와 <persName ref="#KBU">병욱</persName>이가 아는 이만큼 절실하게, 단단하게 알지는 못한다. 그러나 방금 눈에 보는 사실이 <rs type="person" ref="#PYC #KSH">그네</rs>에게 산 교육을 주었다. 그것은 학교에서도 배우지 못할 것이요, 대 웅변에서도 배우지 못할 것이었다.</p>
       </div>
       <div type="chapter" n="124" resp="#enc121-126" source="https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95/121%EC%9E%A5~126%EC%9E%A5">
         <head>124장</head>
@@ -6236,7 +6236,7 @@
           </rs>의 연설을 듣던 것을 생각하였다. 그때에는 아직 나이 어려서 찌찌(분명히) 알아듣지는 못하였거니와 “<said who="#SCHOOL_HEAD" direct="true" aloud="true">여러분의 조상은 결코 여러분과 같이 못생기지는 아니하였습니다</said>” 할 때에 과연 지금 날마다 만나는 사람은 못생긴 사람들이다 하던 생각이 난다. <persName ref="#PYC">영채</persName>는 그 말과 <persName ref="#LHS">형식</persName>의 말에 공통한 점이 있는 듯이 생각하였다. 그러고 한번 더 <persName ref="#LHS">형식</persName>을 보았다. <persName ref="#LHS">형식</persName>은, “<said who="#LHS" direct="true" aloud="true">옳습니다. 교육으로, 실행으로 저들을 가르쳐야지요, 인도해야지요! 그러나 그것은 누가 하나요?</said>” 하고 <persName ref="#LHS">형식</persName>은 입을 꼭 다문다. <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>는 몸에 소름이 끼친다. <persName ref="#LHS">형식</persName>은 한번 더 힘있게,</p>
         <p>“<said who="#LHS" direct="true" aloud="true">그것을 누가 하나요?</said>” 하고 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>를 골고루 본다. <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>는 아직도 경험하여 보지 못한 듯한 말할 수 없는 정신의 감동을 깨달았다. 그러고 일시에 소름이 쪽 끼쳤다. <persName ref="#LHS">형식</persName>은 한번 더,</p>
         <p>“<said who="#LHS" direct="true" aloud="true">그것을 누가 하나요?</said>” 하였다.</p>
-        <p>“<said who="#PYC #KBU #KSH" direct="true" aloud="true">우리가 하지요!</said>” 하는 대답이 기약하지 아니하고 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>의 입에서 떨어진다. 네 사람의 눈앞에는 불길이 번쩍하는 듯하였다. 마치 큰 지진이 있어서 온 땅이 떨리는 듯하였다. <persName ref="#LHS">형식</persName>은 한참 고개를 숙이고 앉았더니,</p>
+        <p>“<said who="#PYC #KBU #KSH" direct="true" aloud="true"><rs type="person" ref="#PYC #KBU #KSH">우리</rs>가 하지요!</said>” 하는 대답이 기약하지 아니하고 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>의 입에서 떨어진다. 네 사람의 눈앞에는 불길이 번쩍하는 듯하였다. 마치 큰 지진이 있어서 온 땅이 떨리는 듯하였다. <persName ref="#LHS">형식</persName>은 한참 고개를 숙이고 앉았더니,</p>
         <p>“<said who="#LHS" direct="true" aloud="true">옳습니다. 우리가 해야지요! 우리가 공부하러 가는 뜻이 여기 있습니다. 우리가 지금 차를 타고 가는 돈이며 가서 공부할 학비를 누가 주나요? <placeName ref="#PL_JS">조선</placeName>이 주는 것입니다. 왜? 가서 힘을 얻어 오라고, 지식을 얻어 오라고, 문명을 얻어 오라고…… 그리해서 새로운 문명 위에 튼튼한 생활의 기초를 세워 달라고…… 이러한 뜻이 아닙니까</said>” 하고 조끼 호주머니에서 돈지갑을 내어 푸른 차표를 내어 들면서,</p>
         <p>“<said who="#LHS" direct="true" aloud="true">이 차표 속에는 저기서 들들 떠는 저 사람들…… 아까 그 젊은 사람의 땀도 몇 방울 들었어요! 부대 다시는 이러한 불쌍한 경우를 당하지 말게 하여 달라고요?</said>” 하고 <persName ref="#LHS">형식</persName>은 새로 결심하는 듯이 한번 몸과 고개를 흔든다. <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>도 그와 같이 몸을 흔들었다.</p>
         <p>이때에 네 사람의 가슴속에는 꼭 같은 ‘나 할 일’이 번개같이 지나간다. 너와 나라는 차별이 없이 온통 한몸, 한마음이 된 듯하였다.</p>
@@ -6265,7 +6265,7 @@
       </div>
       <div type="chapter" n="125" resp="#enc121-126" source="https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95/121%EC%9E%A5~126%EC%9E%A5">
         <head>125장</head>
-        <p>“<said who="#LHS" direct="true" aloud="true">응, 지금 우리는 장차 무엇으로 <placeName ref="#PL_JS">조선</placeName> 사람을 구제할까 하고 각각 제 목적을 말하려던 중일세.</said>”</p>
+        <p>“<said who="#LHS" direct="true" aloud="true">응, 지금 <rs type="person" ref="#LHS #PYC #KBU #KSH">우리</rs>는 장차 무엇으로 <placeName ref="#PL_JS">조선</placeName> 사람을 구제할까 하고 각각 제 목적을 말하려던 중일세.</said>”</p>
         <p>“<said who="#SWS" direct="true" aloud="true">녜, 그러면 <rs type="person" ref="#SWS">저</rs>도 좀 듣지요!</said>”</p>
         <p>처녀들은 그의 대팻밥 모자와 말하는 모양이 우스워서 터져 나오려는 웃음을 꿀덕 참는다. <persName ref="#PYC">영채</persName> 하나만 어찌할 줄을 몰라서 얼굴을 잠깐 붉히나 <persName ref="#SWS">우선</persName>은 <persName ref="#PYC">영채</persName>를 보면서도 모르는 체한다.</p>
         <p>“<said who="#SWS" direct="true" aloud="true">어느 분 차례입니까</said>”</p>
