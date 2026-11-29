@@ -6204,7 +6204,7 @@
         <p>이리하여 한 시간이 못 되는 짧은 음악회가 끝났다. 여러 사람은 즉석에 돈 <measure type="currency" unit="원">팔십여 원</measure>을 모두었다. <rs type="person" ref="#S121_CHIEF">
             <roleName type="office">서장</roleName>
           </rs>은 그 돈을 <persName ref="#KBU">병욱</persName>에게 주며,</p>
-        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">어떻게 쓰든지 당신의 뜻대로 하시오</said>” 한다. 이는 <persName ref="#KBU">병욱</persName>에게 경의를 표하는 뜻이다. 그러나 <persName ref="#KBU">병욱</persName>은 사양하며,</p>
+        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">어떻게 쓰든지 <rs type="person" ref="#KBU">당신</rs>의 뜻대로 하시오</said>” 한다. 이는 <persName ref="#KBU">병욱</persName>에게 경의를 표하는 뜻이다. 그러나 <persName ref="#KBU">병욱</persName>은 사양하며,</p>
         <p>“<said who="#KBU" direct="true" aloud="true">그것은 <rs type="person" ref="#S121_CHIEF">
               <roleName type="office">서장</roleName>
             </rs>께서 맡아 하시기를 바랍니다</said>” 하였다. <rs type="person" ref="#S121_CHIEF">
