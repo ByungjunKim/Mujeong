@@ -2318,11 +2318,11 @@
         <p>“<said who="#BMS" aloud="true" direct="true">글쎄, 이게 웬일이오. 이 되지 아니한 자식들이―이 삼사년급 놈들이 왜 오지를 아니하오?</said>”</p>
         <p>
           <persName ref="#LHS">형식</persName>은 <said who="#BMS" aloud="false" direct="true">
-            <rs type="person" ref="#BMS">네</rs>가 아직 모르는구나</said> 하였다. 삼사년급 일동이 <rs type="org" ref="#ORG_STUDENT_ALLIANCE">동맹 퇴학</rs>을 한단 말을 할까말까 주저하다가 먼저 알고 잠자코 있음이 도리어 도리가 아니라 하여,</p>
+            <rs type="person" ref="#BMS">네</rs>가 아직 모르는구나</said> 하였다. 삼사년급 일동이 동맹 퇴학을 한단 말을 할까말까 주저하다가 먼저 알고 잠자코 있음이 도리어 도리가 아니라 하여,</p>
         <p>“<said who="#LHS" aloud="true" direct="true">모르시구려, 아직도.</said>”</p>
         <p>“<said who="#BMS" aloud="true" direct="true">무엇을 말씀이오?</said>”</p>
-        <p>“<said who="#LHS" aloud="true" direct="true">삼사년급 학생들이 <rs type="org" ref="#ORG_STUDENT_ALLIANCE">동맹 퇴학</rs>을 하기로 결정을 하고 <rs type="person" ref="#S21_KYOJANG">교장</rs>과 <rs type="person" ref="#KNJ">교주</rs>에게 퇴학 청원서를 제출하였다는데…….</said>”</p>
-        <p>“<said who="#BMS" aloud="true" direct="true">무엇이오? <rs type="org" ref="#ORG_STUDENT_ALLIANCE">동맹 퇴학</rs>?</said>” <rs type="person" ref="#BMS">배학감</rs>도 이 일에는 얼마큼 놀라는 모양이라. <rs type="person" ref="#BMS">자기</rs>의 신학설의 교육도 그만 실패하였다. 곁에 있던 교사들도 모두 놀라서 자리를 떠나 <rs type="person" ref="#BMS">학감</rs>의 곁으로 모였다. <rs type="person" ref="#BMS">학감</rs>은 깜짝 놀라며,</p>
+        <p>“<said who="#LHS" aloud="true" direct="true">삼사년급 학생들이 동맹 퇴학을 하기로 결정을 하고 <rs type="person" ref="#S21_KYOJANG">교장</rs>과 <rs type="person" ref="#KNJ">교주</rs>에게 퇴학 청원서를 제출하였다는데…….</said>”</p>
+        <p>“<said who="#BMS" aloud="true" direct="true">무엇이오? 동맹 퇴학?</said>” <rs type="person" ref="#BMS">배학감</rs>도 이 일에는 얼마큼 놀라는 모양이라. <rs type="person" ref="#BMS">자기</rs>의 신학설의 교육도 그만 실패하였다. 곁에 있던 교사들도 모두 놀라서 자리를 떠나 <rs type="person" ref="#BMS">학감</rs>의 곁으로 모였다. <rs type="person" ref="#BMS">학감</rs>은 깜짝 놀라며,</p>
         <p>“<said who="#BMS" aloud="true" direct="true">어떻게 알으셨소?</said>”</p>
         <p>“<said who="#LHS" aloud="true" direct="true">아까 어떤 학생들이 퇴학 청원서를 가지고 나한테 왔습데다그려. <rs type="person" ref="#S21_KYOJANG">교장</rs> 댁으로 가는 길이노라고.</said>” 이렇게 말하고 <persName ref="#LHS">형식</persName>은 흠칫하고 <rs type="person" ref="#LHS">저</rs> 혼자 놀랐다. <said who="#LHS" aloud="false" direct="true">이러한 말을 공연히 하였구나</said> 하였다.</p>
         <p>
@@ -2401,7 +2401,7 @@
         <p>“<said who="#S21_NOPA" aloud="true" direct="true">어째 오늘은 이르셔요? 학교가 없어요?</said>”</p>
         <p>
           <persName ref="#LHS">형식</persName>은 모자와 두루마기를 방에 홱 집어던지고 툇마루에 걸터앉아 옷고름을 끄르고 부채를 부치며 화나는 듯이,</p>
-        <p>“<said who="#LHS" aloud="true" direct="true">흥, 삼사년급 학생들이 <name type="event">동맹 퇴학</name>을 하였답니다.</said>”</p>
+        <p>“<said who="#LHS" aloud="true" direct="true">흥, 삼사년급 학생들이 동맹 퇴학을 하였답니다.</said>”</p>
         <p>“<said who="#S21_NOPA" aloud="true" direct="true">또? 또 <rs type="person" ref="#BMS">배학감</rs>인가 한 양반이 어떤 게로구면</said>” 하고 치마로 땀을 씻으며 <persName ref="#LHS">형식</persName>의 얼굴을 보더니,</p>
         <p>“<said who="#S21_NOPA" aloud="true" direct="true">왜? 어디가 불편하셔요?</said>”</p>
         <p>“<said who="#LHS" aloud="true" direct="true">아니오.</said>”</p>
