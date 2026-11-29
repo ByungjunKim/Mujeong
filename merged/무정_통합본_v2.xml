@@ -2352,7 +2352,7 @@
         <p>“<said who="#LHS" aloud="true" direct="true">무슨 이유야요, 그 이유지요.</said>”</p>
         <p>다른 교원 하나가,</p>
         <p>“<said who="#TEACHER2" aloud="true" direct="true">불문가지지요. 아마 이번 <rs type="person" ref="#BMS">배학감</rs>과 <persName ref="#PYC">월향</persName>의 사건이겠지요</said>” 하고 찬성을 구하는 듯이 <persName ref="#LHS">형식</persName>을 보며, “<said who="#TEACHER2" aloud="true" direct="true">그렇지요?</said>” 한다. <persName ref="#LHS">형식</persName>은 책상 서랍에서 집어낸 종잇조각을 혹 찢기도 하고 혹 읽어 보다가 접어 놓기도 한다. <rs type="person" ref="#TEACHER3">셋째 교원</rs>이,</p>
-        <p>“<said who="#TEACHER3" aloud="true" direct="true">학감과 월향의 사건?</said>”</p>
+        <p>“<said who="#TEACHER3" aloud="true" direct="true">학감과 <persName ref="#PYC">월향</persName>의 사건?</said>”</p>
         <p>“<said who="#TEACHER2" aloud="true" direct="true">모르시오? <rs type="person" ref="#BMS">학감</rs>과 <persName ref="#PYC">월향</persName>의 사건이라고 유명합데다. 근래에 <persName ref="#PYC">월향</persName>이란 기생이 <placeName ref="#PL_HWAJANG">화류계</placeName>에 썩 유명합니다. <placeName ref="#PL_PY">평양</placeName>서 두어 달 전에 왔다는데 얼굴은 어여쁘지요, 글은 잘하지요, 말을 잘하지요. 게다가 거문고와 수심가가 일수라는구려. 그래서 <placeName ref="#PL_GYEONGSEONG">장안</placeName> 풍류 남아가 침을 흘리고 들어덤빈다는데, 한 가지 이상한 것이 있어요. 아직 아무도 <rs type="person" ref="#PYC">그</rs>를 손에 넣어 본 사람이 없다는구려.</said>”</p>
         <p>
           <rs type="person" ref="#TEACHER4">정직하여 보이는 교원 하나</rs>가 말에 취한 듯이,</p>
