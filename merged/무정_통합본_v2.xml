@@ -6152,7 +6152,7 @@
             <roleName type="office">서장</roleName>
           </rs>은 점점 놀라하는 빛을 보이더니,</p>
         <p>“<said who="#S121_CHIEF" direct="true" aloud="true">그러면 음악할 줄 아는 이가 있나요?</said>” 하고 감격한 목소리로 대답한다.</p>
-        <p>“<said who="#KBU" direct="true" aloud="true">잘하기야 어떻게 바라겠습니까마는 제가 <orgName ref="#ORG_MUSIC_SCHOOL">음악학교</orgName>에 다닙니다. 그러고 동행하는 여자가 두어 사람 되는데 여학교에서 배운 창가마디나 하고요…….</said>”</p>
+        <p>“<said who="#KBU" direct="true" aloud="true">잘하기야 어떻게 바라겠습니까마는 <rs type="person" ref="#KBU">제</rs>가 <orgName ref="#ORG_MUSIC_SCHOOL">음악학교</orgName>에 다닙니다. 그러고 동행하는 여자가 두어 사람 되는데 여학교에서 배운 창가마디나 하고요…….</said>”</p>
         <p>
           <rs type="person" ref="#S121_CHIEF">
             <roleName type="office">서장</roleName>
