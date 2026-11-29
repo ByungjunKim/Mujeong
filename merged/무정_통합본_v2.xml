@@ -6139,35 +6139,35 @@
       <div type="chapter" n="122" resp="#enc121-126" source="https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95/121%EC%9E%A5~126%EC%9E%A5">
         <head>122장</head>
         <p>
-          <persName ref="#KBU">병욱</persName>은 <orgName ref="#ORG_POLICE_2">경찰서</orgName>에 들어가 <rs type="person" ref="#S121_CHIEF">
+          <persName ref="#KBU">병욱</persName>은 <orgName ref="#ORG_POLICE_2">경찰서</orgName>에 들어가 <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
-          </rs>에게 면회하기를 청하였다. <rs type="person" ref="#S121_CHIEF">
+          </rs>에게 면회하기를 청하였다. <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
           </rs>은 이상한 듯이 <persName ref="#KBU">병욱</persName>을 보더니,</p>
-        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">무슨 일이오?</said>” 한다.</p>
+        <p>“<said who="#POLICE_CHIEF_122" direct="true" aloud="true">무슨 일이오?</said>” 한다.</p>
         <p>“<said who="#KBU" direct="true" aloud="true">다른 일이 아니라</said>” 하고, 저 수재를 당한 사람들 중에는 병인도 있고, 태모도 있고, 젖먹이 가진 부인도 있는데, 조반도 못 먹고 비를 맞고 떠는 정경이 가련하며, 더구나 어머니가 무엇을 먹지 못하였으므로 젖이 아니 나서 어린아이들의 우는 양은 차마 못 보겠다는 말을 한 뒤에,</p>
-        <p>그래서 마침 <placeName ref="#PL_BUSAN">부산</placeName> 가는 기차가 비에 걸려서 오후까지 머물게 되었으니, 음악회를 열어 거기서 수입된 돈으로 불쌍한 사람들에게 따뜻한 국밥이라도 만들어 먹이고 싶다는 뜻을 말하고 허가와 원조하여 주기를 청하였다. <rs type="person" ref="#S121_CHIEF">
+        <p>그래서 마침 <placeName ref="#PL_BUSAN">부산</placeName> 가는 기차가 비에 걸려서 오후까지 머물게 되었으니, 음악회를 열어 거기서 수입된 돈으로 불쌍한 사람들에게 따뜻한 국밥이라도 만들어 먹이고 싶다는 뜻을 말하고 허가와 원조하여 주기를 청하였다. <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
           </rs>은 점점 놀라하는 빛을 보이더니,</p>
-        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">그러면 음악할 줄 아는 이가 있나요?</said>” 하고 감격한 목소리로 대답한다.</p>
+        <p>“<said who="#POLICE_CHIEF_122" direct="true" aloud="true">그러면 음악할 줄 아는 이가 있나요?</said>” 하고 감격한 목소리로 대답한다.</p>
         <p>“<said who="#KBU" direct="true" aloud="true">잘하기야 어떻게 바라겠습니까마는 <rs type="person" ref="#KBU">제</rs>가 <orgName ref="#ORG_MUSIC_SCHOOL">음악학교</orgName>에 다닙니다. 그러고 동행하는 여자가 두어 사람 되는데 여학교에서 배운 창가마디나 하고요…….</said>”</p>
         <p>
-          <rs type="person" ref="#S121_CHIEF">
+          <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
           </rs>은 이 말에 지극히 감복하여,</p>
-        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">참 당국에서도 구제 방침을 연구하던 중이외다. 그러나 갑자기 일어난 일이니까</said>” 하고 잠시 생각하더니, “<said who="#S121_CHIEF" direct="true" aloud="true">참 감사하외다. 허가야 물론이지요</said>” 하고 벌떡 일어나서 모자를 쓰고 나온다.</p>
+        <p>“<said who="#POLICE_CHIEF_122" direct="true" aloud="true">참 당국에서도 구제 방침을 연구하던 중이외다. 그러나 갑자기 일어난 일이니까</said>” 하고 잠시 생각하더니, “<said who="#POLICE_CHIEF_122" direct="true" aloud="true">참 감사하외다. 허가야 물론이지요</said>” 하고 벌떡 일어나서 모자를 쓰고 나온다.</p>
         <p>
-          <rs type="person" ref="#S121_CHIEF">
+          <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
-          </rs>은 일변 정거장에 나가서 <roleName type="office">역장</roleName>과 교섭하여 대합실을 회장으로 쓰기로 하고, 일변 <roleName type="office">순사</roleName>를 파송하여 각 여관과 시가에 이 뜻을 말하게 하였다. 중간에서 사오 시간이나 기다리기에 답답증이 났던 승객들은 일제히 대합실에 모여들었다. 그 속에는 간혹 흰옷 입은 삼등객도 섞였다. 걸상을 있는 대로 내다 놓고, 근처 여관에서도 걸상을 모아다가 둘러 놓았다. 좁은 대합실은 가득 찼다. 출찰구 곁에 큰 테이블을 놓아서 무대를 만들었다. ‘자선 음악회’라는 말은 들었으나 어떠한 사람이 나오는지 모르는 군중은 눈이 둥글하여 무대만 바라본다. 이윽고 <rs type="person" ref="#S121_CHIEF">
+          </rs>은 일변 정거장에 나가서 <roleName type="office">역장</roleName>과 교섭하여 대합실을 회장으로 쓰기로 하고, 일변 <roleName type="office">순사</roleName>를 파송하여 각 여관과 시가에 이 뜻을 말하게 하였다. 중간에서 사오 시간이나 기다리기에 답답증이 났던 승객들은 일제히 대합실에 모여들었다. 그 속에는 간혹 흰옷 입은 삼등객도 섞였다. 걸상을 있는 대로 내다 놓고, 근처 여관에서도 걸상을 모아다가 둘러 놓았다. 좁은 대합실은 가득 찼다. 출찰구 곁에 큰 테이블을 놓아서 무대를 만들었다. ‘자선 음악회’라는 말은 들었으나 어떠한 사람이 나오는지 모르는 군중은 눈이 둥글하여 무대만 바라본다. 이윽고 <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
           </rs>이 무대 곁으로 가더니 일동을 둘러보며,</p>
-        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">이렇게 모이시기를 청한 것은 다름이 아니외다. 여러분! 저 산기슭을 보시오. 저기는 수재를 당하여 집을 잃은 불쌍한 동포가 밥도 못 먹고 비에 젖어서 방황합니다. 그런데 아까 <rs type="person" ref="#KBU">(어떤) 아름다운 처녀</rs>가 <orgName ref="#ORG_POLICE_2">경찰서</orgName>에 와서 저 불쌍한 동포들에게 한 끼나 따뜻한 밥을 먹이기 위하여 음악회를 열게 하여 달라 합디다. 우리는 그 처녀가 얼마나 음악을 잘하는지를 모르거니와 그의 아름다운 정성이 족히 피 있고 눈물 있는 신사 숙녀 제씨를 감동시킬 줄을 확신합니다</said>” 하며, <rs type="person" ref="#S121_CHIEF">
+        <p>“<said who="#POLICE_CHIEF_122" direct="true" aloud="true">이렇게 모이시기를 청한 것은 다름이 아니외다. 여러분! 저 산기슭을 보시오. 저기는 수재를 당하여 집을 잃은 불쌍한 동포가 밥도 못 먹고 비에 젖어서 방황합니다. 그런데 아까 <rs type="person" ref="#KBU">(어떤) 아름다운 처녀</rs>가 <orgName ref="#ORG_POLICE_2">경찰서</orgName>에 와서 저 불쌍한 동포들에게 한 끼나 따뜻한 밥을 먹이기 위하여 음악회를 열게 하여 달라 합디다. 우리는 그 처녀가 얼마나 음악을 잘하는지를 모르거니와 그의 아름다운 정성이 족히 피 있고 눈물 있는 신사 숙녀 제씨를 감동시킬 줄을 확신합니다</said>” 하며, <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
-          </rs>은 눈물이 흐르고 말이 막힌다. 일동의 얼굴에는 찌르르 하는 감동이 휙 지나간다. 여기저기서 코를 푸는 부인의 소리도 난다. <rs type="person" ref="#S121_CHIEF">
+          </rs>은 눈물이 흐르고 말이 막힌다. 일동의 얼굴에는 찌르르 하는 감동이 휙 지나간다. 여기저기서 코를 푸는 부인의 소리도 난다. <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
           </rs>은 말을 이어,</p>
-        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">여러분! 우리는 그 처녀의 정성에 대답함이 있어야 할 것이외다. 이제 그 처녀를 소개합니다</said>” 하고 저편 구석에 가지런히 섰던 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>를 부른다. 바이올린을 든 <persName ref="#KBU">병욱</persName>을 선두로 하여 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>는 은근히 일동에게 경례를 한다. 대합실이 터져라 하고 박수하는 소리가 들린다. 어떤 사람은 감격함이 극하여 소리를 치는 이도 있다.</p>
+        <p>“<said who="#POLICE_CHIEF_122" direct="true" aloud="true">여러분! 우리는 그 처녀의 정성에 대답함이 있어야 할 것이외다. 이제 그 처녀를 소개합니다</said>” 하고 저편 구석에 가지런히 섰던 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>를 부른다. 바이올린을 든 <persName ref="#KBU">병욱</persName>을 선두로 하여 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>는 은근히 일동에게 경례를 한다. 대합실이 터져라 하고 박수하는 소리가 들린다. 어떤 사람은 감격함이 극하여 소리를 치는 이도 있다.</p>
         <p>
           <persName ref="#KBU">병욱</persName>은 <rs type="person" ref="#PYC #KBU #KSH">세 사람</rs>을 대표하여,</p>
         <p>“<said who="#KBU" direct="true" aloud="true">저희는 음악을 알아서 하려 함이 아니올시다. 다만 여러분 어른께서 동정을 줍시사 함이외다. 더구나 행리 중에 보표(<foreign xml:lang="zh">譜表</foreign>)가 없으니 따로 외워 하는 것이라 잘못되는 것도 많을 것이올시다</said>” 하고 고개를 기울여 바이올린 줄을 고른 뒤에 ‘<title>아이다의 비곡(<foreign xml:lang="zh">悲曲</foreign>)</title>’을 시작하였다. 일동은 잠잠하다. 끊(이)는 (듯 잇는) 듯한 네 줄의 슬픈 소리만 여러 사람의 가슴속을 살살 울린다.</p>
@@ -6195,17 +6195,17 @@
          <l>따뜻한 밥 <measure type="count" unit="그릇" quantity="1" commodity="밥">한 그릇</measure></l>
          <l>국에 말아 드립시다</l>
         </lg>
-        <p>순박한 이 노래와 다정한 그 곡조는 마침내 일동의 눈물을 받고야 말았다. 정성되고 엄숙한 박수 소리에 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>는 은근히 경례하고 물러났다. 박수 소리가 끝나기를 기다려 <rs type="person" ref="#S121_CHIEF">
+        <p>순박한 이 노래와 다정한 그 곡조는 마침내 일동의 눈물을 받고야 말았다. 정성되고 엄숙한 박수 소리에 <rs type="person" ref="#PYC #KBU #KSH">세 처녀</rs>는 은근히 경례하고 물러났다. 박수 소리가 끝나기를 기다려 <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
           </rs>이 다시 일어나,</p>
-        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">여러분의 눈에는 감격의 눈물이 있습니다. <rs type="person" ref="#S121_CHIEF">본직</rs>은 감히 여러분을 대표하여 세 처녀에게 감사한 뜻을 표합니다</said>” 하고 <rs type="person" ref="#PYC #KBU #KSH">세 사람</rs>을 향하여 고개를 숙인다. <rs type="person" ref="#PYC #KBU #KSH">세 사람</rs>은 답례한다. 일동은 박수한다.</p>
-        <p>이리하여 한 시간이 못 되는 짧은 음악회가 끝났다. 여러 사람은 즉석에 돈 <measure type="currency" unit="원">팔십여 원</measure>을 모두었다. <rs type="person" ref="#S121_CHIEF">
+        <p>“<said who="#POLICE_CHIEF_122" direct="true" aloud="true">여러분의 눈에는 감격의 눈물이 있습니다. <rs type="person" ref="#POLICE_CHIEF_122">본직</rs>은 감히 여러분을 대표하여 세 처녀에게 감사한 뜻을 표합니다</said>” 하고 <rs type="person" ref="#PYC #KBU #KSH">세 사람</rs>을 향하여 고개를 숙인다. <rs type="person" ref="#PYC #KBU #KSH">세 사람</rs>은 답례한다. 일동은 박수한다.</p>
+        <p>이리하여 한 시간이 못 되는 짧은 음악회가 끝났다. 여러 사람은 즉석에 돈 <measure type="currency" unit="원">팔십여 원</measure>을 모두었다. <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
           </rs>은 그 돈을 <persName ref="#KBU">병욱</persName>에게 주며,</p>
-        <p>“<said who="#S121_CHIEF" direct="true" aloud="true">어떻게 쓰든지 <rs type="person" ref="#KBU">당신</rs>의 뜻대로 하시오</said>” 한다. 이는 <persName ref="#KBU">병욱</persName>에게 경의를 표하는 뜻이다. 그러나 <persName ref="#KBU">병욱</persName>은 사양하며,</p>
-        <p>“<said who="#KBU" direct="true" aloud="true">그것은 <rs type="person" ref="#S121_CHIEF">
+        <p>“<said who="#POLICE_CHIEF_122" direct="true" aloud="true">어떻게 쓰든지 <rs type="person" ref="#KBU">당신</rs>의 뜻대로 하시오</said>” 한다. 이는 <persName ref="#KBU">병욱</persName>에게 경의를 표하는 뜻이다. 그러나 <persName ref="#KBU">병욱</persName>은 사양하며,</p>
+        <p>“<said who="#KBU" direct="true" aloud="true">그것은 <rs type="person" ref="#POLICE_CHIEF_122">
               <roleName type="office">서장</roleName>
-            </rs>께서 맡아 하시기를 바랍니다</said>” 하였다. <rs type="person" ref="#S121_CHIEF">
+            </rs>께서 맡아 하시기를 바랍니다</said>” 하였다. <rs type="person" ref="#POLICE_CHIEF_122">
             <roleName type="office">서장</roleName>
           </rs>은 <persName ref="#KBU">병욱</persName>에게서 그 돈을 받는 듯이 또 한번 고개를 숙이고 일동을 향하여 그 돈으로 될 수 있는 대로 좋은 방법을 취하여 수재 만난 사람을 구제하겠노라 하였다. 일동은 <persName ref="#KBU">병욱</persName>과 다른 <rs type="person" ref="#PYC #KSH">두 사람</rs>의 성명을 듣고자 하였으나 그네는 다만 고개를 숙일 뿐이요, 말이 없었다.</p>
         <p>이러하는 동안에 집 잃은 사람들은 여전히 어찌할 줄을 모르고 땅바닥에 앉아 있었다. 차차 시장증이 나고 몸이 떨리기 시작하였으나 그네에게는 아무 방책도 없었다. 그네는 다만 되어 가는 대로 되기를 바랄 뿐이다.</p>
