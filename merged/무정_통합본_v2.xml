@@ -528,9 +528,10 @@
             <persName type="main">STUDENTS32</persName>
             <note type="source-ids">구간 원 ID: 31-40:STUDENTS32</note>
           </personGrp>
-          <person xml:id="S121_CHIEF" sex="M" cert="low">
+          <person xml:id="POLICE_CHIEF_122" sex="M" cert="low">
             <persName type="main">서장</persName>
             <note type="source-ids">구간 원 ID: 121-126:CHIEF</note>
+            <note type="editorial">제122~123장에 등장하는 경찰서장. 수재 구호 음악회 개최를 지원하고 모금액을 전달받은 인물이다. 실명과 정확한 소속 기관은 확인되지 않았다. ID의 122는 해당 인물의 최초 확인 장 번호이며, 기존 통합 임시 ID는 S121_CHIEF이다.</note>
           </person>
           <personGrp xml:id="STUDENTS33" cert="low">
             <persName type="main">STUDENTS33</persName>
