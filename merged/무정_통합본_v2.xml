@@ -647,10 +647,11 @@
             <persName>어떤 처녀</persName>
             <note type="source-ids">구간 원 ID: 11-20:GIRL</note>
           </person>
-          <person xml:id="S121_DOCTOR" sex="M" cert="low">
+          <person xml:id="DOCTOR_121" sex="M" cert="low">
             <persName type="main">의사</persName>
             <persName>의원</persName>
             <note type="source-ids">구간 원 ID: 121-126:DOCTOR</note>
+            <note type="editorial">제121장에서 형식이 불러와 수재 가족을 진찰한 의사. 원문의 '의사'와 '의원'은 동일한 진료 장면에서 같은 인물을 가리킨다. 실명과 소속 기관은 확인되지 않았다. ID의 121은 해당 인물의 최초 확인 장 번호이며, 기존 통합 임시 ID는 S121_DOCTOR이다.</note>
           </person>
           <person xml:id="S1_GYEJIPAI" sex="F" cert="low">
             <persName type="main">계집아이</persName>
