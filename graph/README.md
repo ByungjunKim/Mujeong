@@ -6,6 +6,7 @@
 | 판 | 저본 | 만든 날 | 노드 | 관계 |
 |---|---|---|---|---|
 | [`v1/`](v1/) | `merged/무정_통합본_v1.xml` (2026-11-23 동결, 커밋 bb9ea39) | 2026-11-23 | 4,468 | 16,576 |
+| [`v2/`](v2/) | `merged/무정_통합본_v2.xml` (2026-11-30 커밋 9949ad1 기준, 계속 고치는 중) | 2026-11-30 | 4,419 | 16,685 |
 
 ## v1/ 의 파일
 | 파일 | 내용 |
@@ -32,6 +33,10 @@
 
 ## 다시 만들기
 ```
+# 한 번에 (검사 · 그래프 · CRM · MANIFEST · 이 표): KNoTE 저장소를 옆에 받아 두고
+python merged/tools/make_graph_release.py v2 --raw ../KNoTE/rawdata
+
+# 따로따로
 python merged/tools/tei2graph.py merged/무정_통합본_v2.xml graph/v2
 python merged/tools/tei2crm.py   merged/무정_통합본_v2.xml graph/v2/crm/mujeong_crm_v2.ttl   # rdflib 필요
 ```

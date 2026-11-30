@@ -1,0 +1,37 @@
+{
+ "노드": {
+  "Person": 172,
+  "Place": 139,
+  "Org": 41,
+  "Object": 4,
+  "Chapter": 126,
+  "Paragraph": 1977,
+  "Utterance": 1960
+ },
+ "관계": {
+  "IN-Paragraph-Chapter": 1977,
+  "MENTIONED_IN-Place-Paragraph": 881,
+  "MENTIONED_IN-Person-Paragraph": 8989,
+  "IN-Utterance-Paragraph": 1960,
+  "THINKS-Person-Utterance": 391,
+  "SAYS-Person-Utterance": 1590,
+  "MENTIONED_IN-Org-Paragraph": 112,
+  "REFERS_TO-Utterance-Person": 768,
+  "SAYS-Org-Utterance": 2,
+  "MENTIONED_IN-Object-Paragraph": 15
+ },
+ "등록부에 없는 ID(본문 참조)": {
+  "S66_SICK_SON": 2,
+  "S66_OLD_COUPLE": 2,
+  "S66_HUSBAND": 1
+ },
+ "본문에서 안 쓰인 등록 ID": [
+  "BY_BR",
+  "BY_BW",
+  "S11_NOPA",
+  "S67_UNKNOWN"
+ ],
+ "who 없는 said": 0,
+ "who가 인물이 아닌 said": 2,
+ "well-formed": "통과"
+}

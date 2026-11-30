@@ -1,0 +1,137 @@
+{
+ "이름": "『무정』 그래프 v2",
+ "만든 날": "2026-11-30",
+ "저본": {
+  "파일": "merged/무정_통합본_v2.xml",
+  "sha256": "a0d31e0be5190bb7cebf8cbc6dc4f1c86d5aa397199f0485bad37b2d964b5fc9",
+  "마지막으로 고친 커밋": "9949ad11bce40ebf043099c9dbf6940beae66083 2026-11-30 13:31:53 +0900 홍현영: v2 81–90장 발화 태깅 및 헤더 보완",
+  "설명": "통합본 v2의 2026-11-30 커밋 9949ad1에서 만든 판. v2는 계속 고치는 중이므로 이 그래프의 저본은 위 커밋과 sha256."
+ },
+ "변환기": "merged/tools/tei2graph.py (CSV · Cypher), merged/tools/tei2crm.py (CIDOC CRM), merged/tools/make_graph_release.py",
+ "노드": {
+  "Person": 172,
+  "Place": 139,
+  "Org": 41,
+  "Object": 4,
+  "Chapter": 126,
+  "Paragraph": 1977,
+  "Utterance": 1960
+ },
+ "노드 합계": 4419,
+ "관계": {
+  "IN-Paragraph-Chapter": 1977,
+  "MENTIONED_IN-Place-Paragraph": 881,
+  "MENTIONED_IN-Person-Paragraph": 8989,
+  "IN-Utterance-Paragraph": 1960,
+  "THINKS-Person-Utterance": 391,
+  "SAYS-Person-Utterance": 1590,
+  "MENTIONED_IN-Org-Paragraph": 112,
+  "REFERS_TO-Utterance-Person": 768,
+  "SAYS-Org-Utterance": 2,
+  "MENTIONED_IN-Object-Paragraph": 15
+ },
+ "관계 합계": 16685,
+ "파일별 행 수": {
+  "nodes_Chapter.csv": 126,
+  "nodes_Object.csv": 4,
+  "nodes_Org.csv": 41,
+  "nodes_Paragraph.csv": 1977,
+  "nodes_Person.csv": 172,
+  "nodes_Place.csv": 139,
+  "nodes_Utterance.csv": 1960,
+  "rels_IN_Paragraph_Chapter.csv": 1977,
+  "rels_IN_Utterance_Paragraph.csv": 1960,
+  "rels_MENTIONED_IN_Object_Paragraph.csv": 15,
+  "rels_MENTIONED_IN_Org_Paragraph.csv": 112,
+  "rels_MENTIONED_IN_Person_Paragraph.csv": 8989,
+  "rels_MENTIONED_IN_Place_Paragraph.csv": 881,
+  "rels_REFERS_TO_Utterance_Person.csv": 768,
+  "rels_SAYS_Org_Utterance.csv": 2,
+  "rels_SAYS_Person_Utterance.csv": 1590,
+  "rels_THINKS_Person_Utterance.csv": 391
+ },
+ "검사": {
+  "well-formed": "통과",
+  "충돌 표식": 0,
+  "중복 xml:id": [],
+  "등록부에 없는 ID": {
+   "S66_HUSBAND": 1,
+   "S66_SICK_SON": 2,
+   "S66_OLD_COUPLE": 2
+  },
+  "원문 대조": {
+   "일치": 1970,
+   "글자 차이": 4,
+   "원문 한 문단을 쪼갬": 1,
+   "원문 여러 문단을 합침": 1
+  },
+  "원문과 다른 곳": [
+   {
+    "장": "16",
+    "행": 2231,
+    "종류": "글자 차이",
+    "원문 문단(0부터)": [
+     191
+    ]
+   },
+   {
+    "장": "42",
+    "행": 2871,
+    "종류": "원문 한 문단을 쪼갬",
+    "원문 문단(0부터)": [
+     502
+    ]
+   },
+   {
+    "장": "42",
+    "행": 2885,
+    "종류": "원문 여러 문단을 합침",
+    "원문 문단(0부터)": [
+     509,
+     510
+    ]
+   },
+   {
+    "장": "66",
+    "행": 4008,
+    "종류": "글자 차이",
+    "원문 문단(0부터)": [
+     739
+    ]
+   },
+   {
+    "장": "70",
+    "행": 4518,
+    "종류": "글자 차이",
+    "원문 문단(0부터)": [
+     763
+    ]
+   },
+   {
+    "장": "114",
+    "행": 5992,
+    "종류": "글자 차이",
+    "원문 문단(0부터)": [
+     1730
+    ]
+   }
+  ]
+ },
+ "알려진 문제": {
+  "등록부에 없는 ID(본문 참조)": {
+   "S66_SICK_SON": 2,
+   "S66_OLD_COUPLE": 2,
+   "S66_HUSBAND": 1
+  },
+  "본문에서 안 쓰인 등록 ID": [
+   "BY_BR",
+   "BY_BW",
+   "S11_NOPA",
+   "S67_UNKNOWN"
+  ],
+  "who 없는 said": 0,
+  "who가 인물이 아닌 said": 2,
+  "well-formed": "통과"
+ },
+ "CIDOC CRM 트리플": 30301
+}
