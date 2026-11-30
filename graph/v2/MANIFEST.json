@@ -5,7 +5,7 @@
   "파일": "merged/무정_통합본_v2.xml",
   "sha256": "a0d31e0be5190bb7cebf8cbc6dc4f1c86d5aa397199f0485bad37b2d964b5fc9",
   "마지막으로 고친 커밋": "9949ad11bce40ebf043099c9dbf6940beae66083 2026-11-30 13:31:53 +0900 홍현영: v2 81–90장 발화 태깅 및 헤더 보완",
-  "설명": "통합본 v2의 2026-11-30 커밋 9949ad1에서 만든 판. v2는 계속 고치는 중이므로 이 그래프의 저본은 위 커밋과 sha256."
+  "설명": "통합본 v2를 2026-11-30에 동결한 판. 이후 수정은 통합본 v3에서."
  },
  "변환기": "merged/tools/tei2graph.py (CSV · Cypher), merged/tools/tei2crm.py (CIDOC CRM), merged/tools/make_graph_release.py",
  "노드": {
