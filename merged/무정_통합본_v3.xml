@@ -697,6 +697,11 @@
             <persName type="main">앓는 어린아이</persName>
             <note type="editorial">66장에서 형식이 상상하는 장면의 인물</note>
           </person>
+          <person xml:id="S66_SICK_SON" cert="low">
+            <persName type="main">앓는 외아들</persName>
+            <persName>아들</persName>
+            <note type="editorial">66장에서 형식이 상상하는 장면의 늙은 내외의 외아들</note>
+          </person>
           <personGrp xml:id="S66_CHILDREN" cert="low">
             <persName type="main">아이들</persName>
             <note type="editorial">66장에서 가난한 어머니가 잠들여 놓은 아이들</note>
