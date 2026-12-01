@@ -263,6 +263,7 @@
           </person>
           <person xml:id="GWH" sex="F" cert="medium">
             <persName type="main">계월화</persName>
+            <persName type="alias">계 월화</persName>
             <persName>월화</persName>
             <persName>솔이</persName>
             <note type="source-ids">구간 원 ID: 31-40:WH, 31-40:SI, 41-50:WH, 51-60:YC(월화 부분), 81-90:WH, 91-100:GWH, 121-126:WH</note>
@@ -284,6 +285,7 @@
           </person>
           <person xml:id="BMS" sex="M" cert="medium">
             <persName type="main">배명식</persName>
+            <persName type="alias">명식</persName>
             <persName>배학감</persName>
             <persName>학감</persName>
             <persName>배명식 씨</persName>
@@ -938,6 +940,10 @@
           <person xml:id="JP" cert="medium">
             <persName type="main">어떤 일본 부인</persName>
             <note type="source-ids">구간 원 ID: 61-70:JP</note>
+          </person>
+          <person xml:id="SOLI">
+            <persName type="main">솔이</persName>
+            <persName type="alias">솔이〔松伊〕</persName>
           </person>
           <person xml:id="LYRIC_SOL" cert="medium">
             <persName type="main">시조의 일인칭 화자</persName>
@@ -2518,11 +2524,11 @@
         <p>
           <persName ref="#PYC">영채</persName>는 그 동안 <rs type="person" ref="#GISAENG31">여러 기생</rs>을 보았다. 그러고 <rs type="person" ref="#GISAENG31">그네들</rs> 중에 어떠한 사람이 있는가 보았다. <persName ref="#PYC">영채</persName>가 ‘<said who="#PYC" aloud="true" direct="true">형님</said>’ 하고 정답게 지내던 자도 수십 인이요, ‘<said who="#PYC" aloud="true" direct="true">야, 네더냐</said>’ 하고 동무로 지내던 자도 수십 인이요, <persName ref="#PYC">영채</persName>더러 ‘<said who="#GISAENG31" aloud="true" direct="true">형님!</said>’ 하고 정답게 따르던 자도 몇 사람이 있었다.</p>
         <p>
-          <persName ref="#PYC">영채</persName>가 <placeName ref="#PL_PY">평양</placeName>서 기생이 되어 맨 처음 ‘<said who="#PYC" aloud="true" direct="true">형님</said>’ 하고 정들인 기생은 <persName ref="#GWH">계 월화</persName>라 하는 얼굴 곱고 소리 잘하는 사람이었다. 그때에 <placeName ref="#PL_PY">평양</placeName> 화류계에 풍류 남자들의 눈은 실로 이 <persName ref="#GWH">월화</persName> 한 사람에게 모였었다. <persName ref="#GWH">월화</persName>는 단율도 잘 짓고 묵화도 남 지지 아니하게 쳤다. 그래서 <persName ref="#GWH">월화</persName>는 매우 자존하는 마음이 있어서 여간한 남자는 가까이하지도 아니하였다. 그러므로 퇴맞은 남자들에게는 ‘<said who="#SUITORS31" aloud="true" direct="true">교만한 년</said>’ ‘<said who="#SUITORS31" aloud="true" direct="true">괘씸한 년</said>’이라는 책망도 듣고, 그 소위 <rs type="person" ref="#S31_MOTHER">어미</rs> 되는 <rs type="person" ref="#S31_MOTHER">노파</rs>에게는 ‘<said who="#S31_MOTHER" aloud="true" direct="true">손님께 공손하라</said>’는 경계도 들었다. 그러나 <persName ref="#GWH">월화</persName>는 <rs type="person" ref="#GWH">자기</rs>의 얼굴과 재주를 높이 믿었다. 그래서 <rs type="person" ref="#GWH">제</rs> 눈에 낮게 보이는 손님을 대할 때에는, “<said who="#GWH" aloud="true" direct="true">솔이 솔이 하니 무슨 솔이로만 여겼던가 / 천인 절벽에 낙락장송 <rs type="person" ref="#LYRIC_SOL">내</rs> 기로다 / 길 아래 초동의 낫이야 걸어 볼 줄 있으랴</said>” 하는 <persName ref="#GWH">솔이〔<foreign xml:lang="zh">松伊</foreign>〕</persName>가 지은 시조를 불렀다. 그래서 <rs type="person" ref="#GISAENG31">
-            <rs type="person" ref="#GWH">그</rs>의 친구들</rs>은 <persName ref="#GWH">월화</persName>를 ‘솔이’라고 별명을 지었다. 실로 <persName ref="#GWH">월화</persName>의 이상은 ‘<persName ref="#GWH">솔이</persName>’였었다. <persName ref="#PYC">영채</persName>가 <persName ref="#GWH">월화</persName>를 사랑하게 된 것도 이 때문이라. <persName ref="#PYC">영채</persName>의 눈에 <persName ref="#GWH">월화</persName>라는 기생은 족히 열녀전에 들어갈 만하다 하였다. 그러고 ‘<persName ref="#GWH">솔이</persName>’라는 기생이 어떠한 기생인지도 모르면서 <persName ref="#GWH">월화</persName>가 <persName ref="#GWH">솔이</persName>를 이상으로 하는 것을 보고 <rs type="person" ref="#PYC">자기</rs>도 그 모양으로 <persName ref="#GWH">솔이</persName>를 이상으로 하였다. <persName ref="#PYC">영채</persName>가 일찍 <persName ref="#GWH">월화</persName>에게 안기며, “<said who="#PYC" aloud="true" direct="true">
-            <rs type="person" ref="#GWH">형님</rs>! <rs type="person" ref="#GWH">형님</rs>과 <rs type="person" ref="#PYC">저</rs>와 <persName ref="#GWH">솔이</persName>와 <rs type="person" ref="#PYC #GWH #GWH">세 사람</rs>이 친구가 됩시다</said>” 한 일이 있었다. 그러고 <said who="#PYC" aloud="false" direct="true">
+          <persName ref="#PYC">영채</persName>가 <placeName ref="#PL_PY">평양</placeName>서 기생이 되어 맨 처음 ‘<said who="#PYC" aloud="true" direct="true">형님</said>’ 하고 정들인 기생은 <persName ref="#GWH">계 월화</persName>라 하는 얼굴 곱고 소리 잘하는 사람이었다. 그때에 <placeName ref="#PL_PY">평양</placeName> 화류계에 풍류 남자들의 눈은 실로 이 <persName ref="#GWH">월화</persName> 한 사람에게 모였었다. <persName ref="#GWH">월화</persName>는 단율도 잘 짓고 묵화도 남 지지 아니하게 쳤다. 그래서 <persName ref="#GWH">월화</persName>는 매우 자존하는 마음이 있어서 여간한 남자는 가까이하지도 아니하였다. 그러므로 퇴맞은 남자들에게는 ‘<said who="#SUITORS31" aloud="true" direct="true">교만한 년</said>’ ‘<said who="#SUITORS31" aloud="true" direct="true">괘씸한 년</said>’이라는 책망도 듣고, 그 소위 <rs type="person" ref="#S31_MOTHER">어미</rs> 되는 <rs type="person" ref="#S31_MOTHER">노파</rs>에게는 ‘<said who="#S31_MOTHER" aloud="true" direct="true">손님께 공손하라</said>’는 경계도 들었다. 그러나 <persName ref="#GWH">월화</persName>는 <rs type="person" ref="#GWH">자기</rs>의 얼굴과 재주를 높이 믿었다. 그래서 <rs type="person" ref="#GWH">제</rs> 눈에 낮게 보이는 손님을 대할 때에는, “<said who="#GWH" aloud="true" direct="true">솔이 솔이 하니 무슨 솔이로만 여겼던가 / 천인 절벽에 낙락장송 <rs type="person" ref="#LYRIC_SOL">내</rs> 기로다 / 길 아래 초동의 낫이야 걸어 볼 줄 있으랴</said>” 하는 <persName ref="#SOLI">솔이〔<foreign xml:lang="zh">松伊</foreign>〕</persName>가 지은 시조를 불렀다. 그래서 <rs type="person" ref="#GISAENG31">
+            <rs type="person" ref="#GWH">그</rs>의 친구들</rs>은 <persName ref="#GWH">월화</persName>를 ‘솔이’라고 별명을 지었다. 실로 <persName ref="#GWH">월화</persName>의 이상은 ‘<persName ref="#SOLI">솔이</persName>’였었다. <persName ref="#PYC">영채</persName>가 <persName ref="#GWH">월화</persName>를 사랑하게 된 것도 이 때문이라. <persName ref="#PYC">영채</persName>의 눈에 <persName ref="#GWH">월화</persName>라는 기생은 족히 열녀전에 들어갈 만하다 하였다. 그러고 ‘<persName ref="#SOLI">솔이</persName>’라는 기생이 어떠한 기생인지도 모르면서 <persName ref="#GWH">월화</persName>가 <persName ref="#SOLI">솔이</persName>를 이상으로 하는 것을 보고 <rs type="person" ref="#PYC">자기</rs>도 그 모양으로 <persName ref="#SOLI">솔이</persName>를 이상으로 하였다. <persName ref="#PYC">영채</persName>가 일찍 <persName ref="#GWH">월화</persName>에게 안기며, “<said who="#PYC" aloud="true" direct="true">
+            <rs type="person" ref="#GWH">형님</rs>! <rs type="person" ref="#GWH">형님</rs>과 <rs type="person" ref="#PYC">저</rs>와 <persName ref="#SOLI">솔이</persName>와 <rs type="person" ref="#PYC #GWH #SOLI">세 사람</rs>이 친구가 됩시다</said>” 한 일이 있었다. 그러고 <said who="#PYC" aloud="false" direct="true">
             <rs type="person" ref="#PYC">나</rs>도 반드시 <persName ref="#GWH">월화</persName>
-            <rs type="person" ref="#GWH">형님</rs>과 같이 <persName ref="#GWH">솔이</persName>가 되리라</said> 하였다. </p>
+            <rs type="person" ref="#GWH">형님</rs>과 같이 <persName ref="#SOLI">솔이</persName>가 되리라</said> 하였다. </p>
         <p>
           <persName ref="#GWH">월화</persName>의 얼굴과 재주를 보고 <rs type="person" ref="#SUITORS31">여러 남자</rs>가 침을 흘리며 모여들었다. 그러한 사람들 중에는 부자도 있고 미남자도 있었다. <rs type="person" ref="#SUITORS31">그 사람들</rs>은 다투어 옷을 잘 입고 금시계와 금반지를 끼고 아무리 하여서라도 <persName ref="#GWH">월화</persName>의 사랑을 얻으려 하였다. 그러나 <persName ref="#GWH">월화</persName>가 머릿속에 그리는 남자는 그러한 경박자는 아니었다. <persName ref="#GWH">월화</persName>는 이태백을 생각하고 고적(<foreign xml:lang="zh">高適</foreign>)과 왕창령(<foreign xml:lang="zh">王昌齡</foreign>) 같은 성당시대(<foreign xml:lang="zh">盛唐時代</foreign>)의 시인을 생각하고 양창곡(<foreign xml:lang="zh">楊昌曲</foreign>)과 이도령(<foreign xml:lang="zh">李道令</foreign>)을 생각하였다. 그러나 <persName ref="#GWH">월화</persName>의 주위에 모여드는 남자들 중에는 하나도 그러한 사람이 없고 다만 ‘<mentioned>돈</mentioned>’과 ‘<mentioned>육욕</mentioned>’이 있는 사람뿐이었다. <persName ref="#GWH">월화</persName>는 어느 요리점 같은 데 불려 갔다가 밤이 깊어 돌아오는 길에 <persName ref="#PYC">영채</persName>를 찾아와서는 흔히 눈물을 흘리며,</p>
         <p>“<said who="#GWH" aloud="true" direct="true">
