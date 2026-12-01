@@ -688,6 +688,11 @@
             <persName type="main">가난한 어머니</persName>
             <note type="editorial">66장에서 형식이 상상하는 장면의 인물</note>
           </person>
+          <person xml:id="S66_POOR_MOTHER_HUSBAND" cert="low">
+            <persName type="main">가난한 어머니의 남편</persName>
+            <persName>지아비</persName>
+            <note type="editorial">66장에서 형식이 상상하는 장면의 가난한 어머니의 남편</note>
+          </person>
           <person xml:id="S66_SICK_CHILD" cert="low">
             <persName type="main">앓는 어린아이</persName>
             <note type="editorial">66장에서 형식이 상상하는 장면의 인물</note>
