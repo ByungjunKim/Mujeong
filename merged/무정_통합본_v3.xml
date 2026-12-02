@@ -1049,11 +1049,6 @@
             <note type="source-ids">구간 원 ID: 111-120:YJ, 121-126:TAEMO</note>
             <note type="editorial">제120~121장에서 산기를 겪는 젊은 부인. 수재 가족 노파의 며느리이자 젊은 남자의 아내이다. 기존 YJ와 S121_TAEMO를 통합하였다.</note>
           </person>
-          <person xml:id="S11_NOPA" sex="F" cert="low">
-            <persName type="main">노파</persName>
-            <persName>주인 노파</persName>
-            <note type="source-ids">구간 원 ID: 11-20:NOPA</note>
-          </person>
           <person xml:id="AKHAN" sex="M" cert="low">
             <persName type="main">악한</persName>
             <persName>그 사람</persName>
