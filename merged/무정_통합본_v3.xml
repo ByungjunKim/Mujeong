@@ -5919,7 +5919,7 @@
         <p>“<said who="#KBU" aloud="true" direct="true">그러면 왜 휘 하고 한숨을 쉬어?</said>”</p>
         <p>“<said who="#PYC" aloud="true" direct="true">나도 왜 그런지 모르겠어</said>” 하고 <persName ref="#KBU">병욱</persName>의 무릎을 치며 웃는다.</p>
         <p>“<said who="#KBU" aloud="true" direct="true">그래도 아주 마음이 편치는 않을걸</said>” 하고 <persName ref="#KBU">병욱</persName>도 웃는다. <persName ref="#PYC">영채</persName>는 한참 생각하더니 <persName ref="#KBU">병욱</persName>의 손을 꼭 쥐며,</p>
-        <p>“<said who="#PYC" aloud="true" direct="true">참 그래요</said>” 하고 부끄러운 듯이 웃으며, “<said who="#PYC" aloud="true" direct="true">어째 마음이 좀 불쾌한 듯해요</said>” 하고 얼굴이 빨개진다. <persName ref="#KBU">병욱</persName>은 근 십년 기생으로 있던 <rs type="person" ref="#PYC">계집애</rs>가 어떻게 이처럼 규문 속에서 자라난 처녀와 같은가, 하고 속으로 감탄하였다. 그러고 지금 <persName ref="#PYC">영채</persName>의 감상이 어떠한지 그것이 알고 싶어서,</p>
+        <p>“<said who="#PYC" aloud="true" direct="true">참 그래요</said>” 하고 부끄러운 듯이 웃으며, “<said who="#PYC" aloud="true" direct="true">어째 마음이 좀 불쾌한 듯해요</said>” 하고 얼굴이 빨개진다. <persName ref="#KBU">병욱</persName>은 <said who="#KBU" aloud="false" direct="true">근 십년 기생으로 있던 <rs type="person" ref="#PYC">계집애</rs>가 어떻게 이처럼 규문 속에서 자라난 처녀와 같은가</said>, 하고 속으로 감탄하였다. 그러고 지금 <persName ref="#PYC">영채</persName>의 감상이 어떠한지 그것이 알고 싶어서,</p>
         <p>“<said who="#KBU" aloud="true" direct="true">그래 불쾌하다니 어떻게 불쾌하냐.</said>”</p>
         <p>“<said who="#PYC" aloud="true" direct="true">모르겠어요.</said>”</p>
         <p>“<said who="#KBU" aloud="true" direct="true">그렇게 어리광을 부리지 말고 바로 대답을 해라. 그러면 <rs type="person" ref="#KBU">내</rs> 맛나는 거 사주께</said>” 하고 <rs type="person" ref="#KBU #PYC">둘</rs>이 다 웃는다. <persName ref="#PYC">영채</persName>가,</p>
