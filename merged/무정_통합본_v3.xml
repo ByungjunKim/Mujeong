@@ -803,6 +803,10 @@
             <persName type="main">조부</persName>
             <note type="source-ids">구간 원 ID: 41-50:GF</note>
           </person>
+          <personGrp xml:id="LHS_GF_SONS">
+            <persName type="main">형식 조부의 아들들</persName>
+            <note type="editorial">제48장에서 '아들 형제'로 지칭되는 복수 인물. 형식의 조부의 아들들로서 먼저 사망한 것으로 서술된다. 정확한 인원과 구성원의 개별 신원은 미확정.</note>
+          </personGrp>
           <person xml:id="SERV" sex="F" cert="low">
             <persName type="main">계집 하인</persName>
             <persName>계집아이</persName>
