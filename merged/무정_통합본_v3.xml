@@ -401,6 +401,10 @@
             <note type="source-ids">구간 원 ID: 41-50:HNP, 91-100:HNP, 121-126:HNP, 81-90:NOPA(문맥별 분리)</note>
             <note type="editorial">명시적으로 '형식의 하숙집'이라 적힌 것만 자동으로 묶음</note>
           </person>
+          <person xml:id="HNP_HUSBAND" sex="M">
+            <persName type="main">형식의 하숙집 노파의 남편</persName>
+            <note type="editorial">제43장에서 형식의 하숙집 노파가 과거 밥상을 차려 주던 배우자로 회상하는 인물. 실명, 생사 및 다른 장의 등장 여부는 미확인.</note>
+          </person>
           <person xml:id="KHS" sex="M" cert="medium">
             <persName type="main">김현수</persName>
             <persName>현수</persName>
