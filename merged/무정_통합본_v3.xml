@@ -441,7 +441,8 @@
             <persName>자친</persName>
             <persName>어머님</persName>
             <persName>김병욱의 모친</persName>
-            <note type="source-ids">구간 원 ID: 81-90:BY_MO, 91-100:BUM</note>
+            <persName>어머니</persName>
+            <note type="source-ids">구간 원 ID: 81-90:BY_MO, 91-100:BUM, 101-110:MTH</note>
           </person>
           <person xml:id="KBU_F" sex="M" cert="medium">
             <persName type="main">병욱의 부친</persName>
@@ -449,7 +450,8 @@
             <persName>부친</persName>
             <persName>아버지</persName>
             <persName>김병욱의 부친</persName>
-            <note type="source-ids">구간 원 ID: 81-90:BY_FA, 91-100:BUF</note>
+            <persName>아버님</persName>
+            <note type="source-ids">구간 원 ID: 81-90:BY_FA, 91-100:BUF, 101-110:FTH</note>
           </person>
           <person xml:id="HSM" cert="medium">
             <persName type="main">함상모</persName>
@@ -499,7 +501,9 @@
             <persName>어머님</persName>
             <persName>김병욱의 조모</persName>
             <persName>김병국의 조모</persName>
-            <note type="source-ids">구간 원 ID: 81-90:BY_GM, 91-100:BUGM, 121-126:KIM_BG_GRANDMOTHER</note>
+            <persName>병욱의 할머니</persName>
+            <persName>할머니</persName>
+            <note type="source-ids">구간 원 ID: 81-90:BY_GM, 91-100:BUGM, 121-126:KIM_BG_GRANDMOTHER, 101-110:GM</note>
           </person>
           <person xml:id="KY" sex="F" cert="medium">
             <persName type="main">경애</persName>
@@ -1015,23 +1019,6 @@
           <person xml:id="MO" cert="medium">
             <persName type="main">형식의 어머니</persName>
             <note type="source-ids">구간 원 ID: 61-70:MO</note>
-          </person>
-          <person xml:id="S101_FTH" sex="M" cert="low">
-            <persName type="main">병욱의 아버지</persName>
-            <persName>아버님</persName>
-            <persName>아버지</persName>
-            <note type="source-ids">구간 원 ID: 101-110:FTH</note>
-          </person>
-          <person xml:id="S101_GM" sex="F" cert="low">
-            <persName type="main">병욱의 할머니</persName>
-            <persName>할머니</persName>
-            <note type="source-ids">구간 원 ID: 101-110:GM</note>
-          </person>
-          <person xml:id="S101_MTH" sex="F" cert="low">
-            <persName type="main">병욱의 어머니</persName>
-            <persName>어머님</persName>
-            <persName>어머니</persName>
-            <note type="source-ids">구간 원 ID: 101-110:MTH</note>
           </person>
           <person xml:id="FLOOD_NP" sex="F" cert="medium">
             <persName type="main">수재 가족의 노파</persName>
@@ -5620,13 +5607,13 @@
       </div>
       <div type="chapter" n="101" resp="#enc101-110" source="https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95/101%EC%9E%A5~120%EC%9E%A5">
         <head>101장</head>
-        <p>모레 떠난다고 하였으나 <persName ref="#KBU">병욱</persName>의 <rs ref="#S101_MTH" type="person">자친</rs>의 반대로 일주일 후에 떠나게 되었다. 만류하는 그 <rs ref="#S101_MTH" type="person">자친</rs>의 말은 이러하였다.</p>
-        <p>“<said who="#S101_MTH" direct="true" aloud="true">일년 동안이나 그립게 지내다가 만났는데 한 달이 못 되어서 간다고 그러느냐. <rs type="person" ref="#KBU">너</rs>는 <rs type="person" ref="#S101_MTH">내</rs>가 보고 싶지도 아니한 게로구나. 저 <placeName ref="#PL_MJ">무명밭</placeName>에 <rs type="person" ref="#KBU">너</rs> 줄 양으로 심은 참외와 수박 다 따먹고 가거라.</said>”</p>
+        <p>모레 떠난다고 하였으나 <persName ref="#KBU">병욱</persName>의 <rs ref="#KBU_M" type="person">자친</rs>의 반대로 일주일 후에 떠나게 되었다. 만류하는 그 <rs ref="#KBU_M" type="person">자친</rs>의 말은 이러하였다.</p>
+        <p>“<said who="#KBU_M" direct="true" aloud="true">일년 동안이나 그립게 지내다가 만났는데 한 달이 못 되어서 간다고 그러느냐. <rs type="person" ref="#KBU">너</rs>는 <rs type="person" ref="#KBU_M">내</rs>가 보고 싶지도 아니한 게로구나. 저 <placeName ref="#PL_MJ">무명밭</placeName>에 <rs type="person" ref="#KBU">너</rs> 줄 양으로 심은 참외와 수박 다 따먹고 가거라.</said>”</p>
         <p>이 말에는 반대할 수가 없었다. 그래서 한번은 <persName ref="#KBU">병욱</persName>이가 <persName ref="#PYC">영채</persName>더러,</p>
-        <p>“<said who="#KBU" direct="true" aloud="true">어떠니, <rs type="person" ref="#S101_MTH">어머님</rs>의 정이?</said>” 하고 눈에 눈물이 고였다. <persName ref="#PYC">영채</persName>도 <persName ref="#PJS">부친</persName>의 생각이 나서 소매로 눈을 씻었다.</p>
+        <p>“<said who="#KBU" direct="true" aloud="true">어떠니, <rs type="person" ref="#KBU_M">어머님</rs>의 정이?</said>” 하고 눈에 눈물이 고였다. <persName ref="#PYC">영채</persName>도 <persName ref="#PJS">부친</persName>의 생각이 나서 소매로 눈을 씻었다.</p>
         <p>날마다 낮밥때가 지나면 <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 집에서 한 삼 마장 되는 양지편 <placeName ref="#PL_MJ">무명밭</placeName>에 가서 참외와 수박을 따가지고 밭모퉁이에 가지런히 앉아서 여러 가지로 꿈 같은 장래를 말하면서 맛나게 먹었다. 어떤 때에는 <persName ref="#KBG_W">병국의 부인</persName>도 같이 나와서 삼인이 정좌(<foreign xml:lang="ko-Hani">鼎坐</foreign>)하여 해 가는 줄을 모르고 이야기를 하는 일도 있다. 마침 그 <placeName ref="#PL_MJ">무명밭</placeName>이 길체에 있으므로 그 곁으로 다니는 사람도 없이 아주 고요하다. 하루는 <persName ref="#KBG_W">병국의 부인</persName>이,</p>
         <p>“<said who="#KBG_W" direct="true" aloud="true">
-            <rs type="person" ref="#S101_FTH">아버님</rs>께서는 목화에 해롭다고 참외나 수박은 일절 넣지 말라는 것을 <rs type="person" ref="#S101_MTH">어머님</rs>께서 기어이 넣어야 된다고 하셔서 <rs type="person" ref="#KBG_W">나</rs>와 둘이서 이 참외와 수박을 심었지요</said>” 하였다.</p>
+            <rs type="person" ref="#KBU_F">아버님</rs>께서는 목화에 해롭다고 참외나 수박은 일절 넣지 말라는 것을 <rs type="person" ref="#KBU_M">어머님</rs>께서 기어이 넣어야 된다고 하셔서 <rs type="person" ref="#KBG_W">나</rs>와 둘이서 이 참외와 수박을 심었지요</said>” 하였다.</p>
         <p>
           <persName ref="#KBU">병욱</persName>은 밭고랑으로 거닐면서 아름답게 매어달린 참외와 수박을 한바탕 시찰하더니, 그 중에서 얼룩얼룩한 참외를 하나 따가지고 나오면서,</p>
         <p>“<said who="#KBU" direct="true" aloud="true">이놈은 어째서 이렇게 얼룩얼룩해요? 어째서 어떤 놈은 꺼멓고, 어떤 놈은 희고, 어떤 놈은 이렇게 얼룩얼룩할까. 암만 다니면서 보아도 꼭 같은 놈은 하나도 없으니…….</said>”</p>
@@ -5641,28 +5628,28 @@
         <p>“<said who="#KBU" direct="true" aloud="true">그렇고말고. 이렇게 넓은 자연 속에 있으면 몸과 마음이 온통 자유롭고 한가하고 하지마는 도회에 있으면…… 에구, 그 먼지, 그 구린내 나는 공기, 게다가 사람들의 마음까지 구린내가 나게 되지</said>” 하고 방금 구린내가 나는 듯이 얼굴을 징그리니, “<said who="#KBU" direct="true" aloud="true">그런데 여기는 이렇게 넓고 깨끗하지 않아요</said>” 하고 후―후― 깊이 숨을 들이쉰다. 과연 공기는 맑다. 풀의 향기가 사람을 취하게 할 듯이 이따금 후끈후끈 돌아온다.</p>
         <p>이렇게 즐겁고 이야기하고 놀다가 수박을 하나씩 따들고 돌아온다. 그것은 집에 있는 부모와 다른 가족에게 드리기 위함이라.</p>
         <p>
-          <persName ref="#KBU">병욱</persName>은 수박의 뚜께를 떼고 거기다가 꿀을 넣어 두었다가 아랫목에 누운 <rs type="person" ref="#S101_GM">조모</rs>께 드린다. <rs type="person" ref="#S101_GM">조모</rs>는 어린애 모양으로 쪼그라진 볼에 웃음을 띠며 맛나는 듯이 그것을 먹는다. <persName ref="#KBU">병욱</persName>은 기쁘게 보고 앉았다가 이따금 숟가락으로 수박 속을 파드린다. 거의 다 먹고 나서는 으레 <persName ref="#KBU">병욱</persName>을 보고 웃으며, “<said who="#S101_GM" direct="true" aloud="true">에그, 자라기도 자랐다. 저렇게 큰 것이 왜 시집가기를 싫어하는고</said>” 하고는 앉은 대로 몸을 한 걸음 끌어다가 <persName ref="#KBU">병욱</persName>의 등을 두드리고, “<said who="#S101_GM" direct="true" aloud="true">이제 네가 가면 다시는 보지 못할까 보다</said>” 하고 한숨을 쉰다. 그때마다 <persName ref="#KBU">병욱</persName>은,</p>
-        <p>“<said who="#KBU" direct="true" aloud="true">왜 그래요. <rs type="person" ref="#S101_GM">할머니</rs>께서는 아흔까지는 걱정 없어요</said>” 하고 크게 소리를 치면, 겨우 들리는 듯이 흥흥 하며,</p>
-        <p>“<said who="#S101_GM" direct="true" aloud="true">아흔까지!</said>” 하고 만다. 지금 일흔셋이니까 아흔까지면 아직도 십칠 년이 있다.</p>
+          <persName ref="#KBU">병욱</persName>은 수박의 뚜께를 떼고 거기다가 꿀을 넣어 두었다가 아랫목에 누운 <rs type="person" ref="#KBU_GM">조모</rs>께 드린다. <rs type="person" ref="#KBU_GM">조모</rs>는 어린애 모양으로 쪼그라진 볼에 웃음을 띠며 맛나는 듯이 그것을 먹는다. <persName ref="#KBU">병욱</persName>은 기쁘게 보고 앉았다가 이따금 숟가락으로 수박 속을 파드린다. 거의 다 먹고 나서는 으레 <persName ref="#KBU">병욱</persName>을 보고 웃으며, “<said who="#KBU_GM" direct="true" aloud="true">에그, 자라기도 자랐다. 저렇게 큰 것이 왜 시집가기를 싫어하는고</said>” 하고는 앉은 대로 몸을 한 걸음 끌어다가 <persName ref="#KBU">병욱</persName>의 등을 두드리고, “<said who="#KBU_GM" direct="true" aloud="true">이제 네가 가면 다시는 보지 못할까 보다</said>” 하고 한숨을 쉰다. 그때마다 <persName ref="#KBU">병욱</persName>은,</p>
+        <p>“<said who="#KBU" direct="true" aloud="true">왜 그래요. <rs type="person" ref="#KBU_GM">할머니</rs>께서는 아흔까지는 걱정 없어요</said>” 하고 크게 소리를 치면, 겨우 들리는 듯이 흥흥 하며,</p>
+        <p>“<said who="#KBU_GM" direct="true" aloud="true">아흔까지!</said>” 하고 만다. 지금 일흔셋이니까 아흔까지면 아직도 십칠 년이 있다.</p>
         <p>‘내가 그렇게 살까?’ 하는 듯하면서, ‘그렇게 살았으면’ 하는 듯도 하다.</p>
         <p>이따금 <rs type="person" ref="#KBU">손녀</rs>더러 바이올린을 해보라고 한다. <persName ref="#KBU">병욱</persName>은 시키는 대로 바이올린을 타면서 곁에 앉은 <persName ref="#PYC">영채</persName>더러,</p>
-        <p>“<said who="#KBU" direct="true" aloud="true">듣기는 <rs type="person" ref="#PYC">네</rs>가 해라. <rs type="person" ref="#S101_GM">할머니</rs>(는) 눈으로 들으시니까</said>” 하고 둘이서 웃으면 <rs type="person" ref="#S101_GM">조모</rs>는 무슨 일인지는 모르면서 <rs type="person" ref="#S101_GM">자기</rs>도 웃는다. 그러고는 <persName ref="#KBU">병욱</persName>이가 고개를 기울이고 활을 당기는 것을 물끄러미 보고 앉았다가는 오 분이 못 하여서 대개는 껌벅껌벅 존다. 그러면 젊은 두 처녀는 마주보고 웃으며 <rs type="person" ref="#KBU #PYC">자기네</rs>끼리만 즐거워한다.</p>
+        <p>“<said who="#KBU" direct="true" aloud="true">듣기는 <rs type="person" ref="#PYC">네</rs>가 해라. <rs type="person" ref="#KBU_GM">할머니</rs>(는) 눈으로 들으시니까</said>” 하고 둘이서 웃으면 <rs type="person" ref="#KBU_GM">조모</rs>는 무슨 일인지는 모르면서 <rs type="person" ref="#KBU_GM">자기</rs>도 웃는다. 그러고는 <persName ref="#KBU">병욱</persName>이가 고개를 기울이고 활을 당기는 것을 물끄러미 보고 앉았다가는 오 분이 못 하여서 대개는 껌벅껌벅 존다. 그러면 젊은 두 처녀는 마주보고 웃으며 <rs type="person" ref="#KBU #PYC">자기네</rs>끼리만 즐거워한다.</p>
       </div>
       <div type="chapter" n="102" resp="#enc101-110" source="https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95/101%EC%9E%A5~120%EC%9E%A5">
         <head>102장</head>
         <p>
-          <rs type="person" ref="#S101_MTH">모친</rs>은 멀리로 가려는 딸을 위하여서 여러 가지로 맛나는 것을 시킨다. 손수 쌀을 담가서 떡도 만들고 닭도 잡아 주고…… 그러고는 딸들이 맛나게 먹는 것을 우두커니 보고 앉았다. <rs type="person" ref="#S101_FTH">부친</rs>도 딸을 위해서 쇠갈비 한 짝을 사오고 <persName ref="#KBG">병국</persName>도 성내에 들어가서 과자와 귤과 사이다 같은 것을 사온다. 그러고 <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 <placeName ref="#PL_MJ">무명밭</placeName>에 가서 참외와 수박을 따다가 혹은 꿀을 두고, 혹은 사탕을 두어서, 혹은 하룻밤을 재우기도 하고, 혹은 우물에 넣어 식히기도 하여 내어놓는다. 한번은 <persName ref="#PYC">영채</persName>가 홀로 꿀 버무린 수박을 <rs type="person" ref="#S101_FTH">부친</rs>께 드렸다. <rs type="person" ref="#S101_FTH">부친</rs>은 좀 의외인 듯이 그것을 받아서 숟가락으로 맛나게 떠넣으며,</p>
-        <p>“<said who="#S101_FTH" direct="true" aloud="true">응, 고맙다</said>” 하였다. <persName ref="#PYC">영채</persName>는 또 돌아가신 <persName ref="#PJS">아버지</persName>를 생각하였다.</p>
+          <rs type="person" ref="#KBU_M">모친</rs>은 멀리로 가려는 딸을 위하여서 여러 가지로 맛나는 것을 시킨다. 손수 쌀을 담가서 떡도 만들고 닭도 잡아 주고…… 그러고는 딸들이 맛나게 먹는 것을 우두커니 보고 앉았다. <rs type="person" ref="#KBU_F">부친</rs>도 딸을 위해서 쇠갈비 한 짝을 사오고 <persName ref="#KBG">병국</persName>도 성내에 들어가서 과자와 귤과 사이다 같은 것을 사온다. 그러고 <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 <placeName ref="#PL_MJ">무명밭</placeName>에 가서 참외와 수박을 따다가 혹은 꿀을 두고, 혹은 사탕을 두어서, 혹은 하룻밤을 재우기도 하고, 혹은 우물에 넣어 식히기도 하여 내어놓는다. 한번은 <persName ref="#PYC">영채</persName>가 홀로 꿀 버무린 수박을 <rs type="person" ref="#KBU_F">부친</rs>께 드렸다. <rs type="person" ref="#KBU_F">부친</rs>은 좀 의외인 듯이 그것을 받아서 숟가락으로 맛나게 떠넣으며,</p>
+        <p>“<said who="#KBU_F" direct="true" aloud="true">응, 고맙다</said>” 하였다. <persName ref="#PYC">영채</persName>는 또 돌아가신 <persName ref="#PJS">아버지</persName>를 생각하였다.</p>
         <p>한번은 <persName ref="#KBU">병욱</persName>이가 <persName ref="#KBG">병국</persName>에게 수박을 주며 농담같이,</p>
         <p>“<said who="#KBU" direct="true" aloud="true">이것은 <persName ref="#PYC">영채</persName>가 <rs type="person" ref="#KBG">오빠</rs> 드린다고 특별히 만든 것이야요</said>” 하였다. 곁에 섰던 <persName ref="#PYC">영채</persName>는 얼굴을 붉혔다.</p>
         <p>
           <rs type="person" ref="#KBG_W">병국의 부인</rs>은 두 누이가 떠나는 것을 진정으로 섭섭하여 한다. 또 새로 정들인 <persName ref="#PYC">영채</persName>를 한 달이 못 하여서 작별하게 되는 것도 슬펐다. <rs type="person" ref="#KBG_W">자기</rs>도 누이들과 같이 훨훨 <placeName ref="#PL_SEL">서울</placeName>이나 <placeName ref="#PL_L19">동경</placeName>으로 가보고도 싶었으나 불가능한 줄을 안다. 그래서 미상불 부러운 생각도 있지마는, 또 그는 <rs type="person" ref="#KBG_W">자기</rs>의 분정에 만족할 줄 아는 수양이 있으므로 누이들은 저러할 사람이요, 나는 이러할 사람이라고 곧 단념을 하므로 그렇게 괴로워하지도 아니한다.</p>
-        <p>이렇게 매우 분주한 연락 속에 긴 듯하던 일주일도 꿈같이 지나고 말았다. 오늘은 떠난다 하여 짐을 묶으며 옷을 갈아입으며 할 때에는 보내는 사람은 보내기가 싫고 가는 사람은 가기가 싫다. 아랫목에 누워 있는 <rs type="person" ref="#S101_GM">조모</rs>라든지, 나는 모른다 하는 듯이 담배만 피우는 <rs type="person" ref="#S101_FTH">부친</rs>이라든지, 고추장이며 암치 같은 반찬을 싸주는 <rs type="person" ref="#S101_MTH">모친</rs>이라든지, 시어머니를 도우며 말없이 있는 <rs type="person" ref="#KBG_W">형수</rs>라든지, 두루마기를 입고 (파나마를 젖혀 쓴 대로 대소 짐을 묶고) 분주하는 <persName ref="#KBG">병국</persName>이라든지, 이리 왔다 저리 갔다하며 활발하게 웃고 다니는 <persName ref="#KBU">병욱</persName>이라든지, 또 이 모든 것을 구경하는 듯이 우두커니 섰는 <persName ref="#PYC">영채</persName>라든지…… 누구누구를 물론하고 가슴 저 구석에는 말할 수 없는 적막과 슬픔이 있다.</p>
+        <p>이렇게 매우 분주한 연락 속에 긴 듯하던 일주일도 꿈같이 지나고 말았다. 오늘은 떠난다 하여 짐을 묶으며 옷을 갈아입으며 할 때에는 보내는 사람은 보내기가 싫고 가는 사람은 가기가 싫다. 아랫목에 누워 있는 <rs type="person" ref="#KBU_GM">조모</rs>라든지, 나는 모른다 하는 듯이 담배만 피우는 <rs type="person" ref="#KBU_F">부친</rs>이라든지, 고추장이며 암치 같은 반찬을 싸주는 <rs type="person" ref="#KBU_M">모친</rs>이라든지, 시어머니를 도우며 말없이 있는 <rs type="person" ref="#KBG_W">형수</rs>라든지, 두루마기를 입고 (파나마를 젖혀 쓴 대로 대소 짐을 묶고) 분주하는 <persName ref="#KBG">병국</persName>이라든지, 이리 왔다 저리 갔다하며 활발하게 웃고 다니는 <persName ref="#KBU">병욱</persName>이라든지, 또 이 모든 것을 구경하는 듯이 우두커니 섰는 <persName ref="#PYC">영채</persName>라든지…… 누구누구를 물론하고 가슴 저 구석에는 말할 수 없는 적막과 슬픔이 있다.</p>
         <p>
-          <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 <rs type="person" ref="#S101_GM">조모</rs>, <rs type="person" ref="#S101_FTH">부친</rs>, <rs type="person" ref="#S101_MTH">모친</rs>의 순서로 하직하는 절을 하였다. <rs type="person" ref="#S101_GM">조모</rs>는 또 한번, “<said who="#S101_GM" direct="true" aloud="true">이제는 다시 못 볼 것 같다</said>” 하고 희미한 눈에 눈물이 고이며 <persName ref="#KBG">병국</persName>에게 붙들려 대문까지 나왔다. <rs type="person" ref="#S101_FTH">부친</rs>은 절을 받고 “<said who="#S101_FTH" direct="true" aloud="true">응</said>” 할 뿐이요 다른 말이 없고, <rs type="person" ref="#S101_MTH">모친</rs>은,</p>
-        <p>“<said who="#S101_MTH" direct="true" aloud="true">가서 공부들 잘해 가지고 오너라. 겨울방학에도 오려무나. <persName ref="#PYC">영채</persName>도 내년에 오너라</said>” 하고 <persName ref="#PYC">영채</persName>의 적삼 등을 펴주었다.</p>
+          <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 <rs type="person" ref="#KBU_GM">조모</rs>, <rs type="person" ref="#KBU_F">부친</rs>, <rs type="person" ref="#KBU_M">모친</rs>의 순서로 하직하는 절을 하였다. <rs type="person" ref="#KBU_GM">조모</rs>는 또 한번, “<said who="#KBU_GM" direct="true" aloud="true">이제는 다시 못 볼 것 같다</said>” 하고 희미한 눈에 눈물이 고이며 <persName ref="#KBG">병국</persName>에게 붙들려 대문까지 나왔다. <rs type="person" ref="#KBU_F">부친</rs>은 절을 받고 “<said who="#KBU_F" direct="true" aloud="true">응</said>” 할 뿐이요 다른 말이 없고, <rs type="person" ref="#KBU_M">모친</rs>은,</p>
+        <p>“<said who="#KBU_M" direct="true" aloud="true">가서 공부들 잘해 가지고 오너라. 겨울방학에도 오려무나. <persName ref="#PYC">영채</persName>도 내년에 오너라</said>” 하고 <persName ref="#PYC">영채</persName>의 적삼 등을 펴주었다.</p>
         <p>동네 사람들에게 ‘<said who="#S102_VILLAGERS" direct="true" aloud="true">잘 가거라</said>’ ‘<said who="#S102_DEPARTING_PARTY" direct="true" aloud="true">잘 있으오</said>’ 하는 인사를 필하고 일행이 동구를 나설 때는 정히 오후 일시경, 내리쬐는 팔월 볕이 모닥불을 퍼붓는 듯하다.</p>
-        <p>일행은 앞서거니 뒤서거니 미진한 정담을 말하면서 간다. 혹 한데 모여서기도 하고, 혹 두 사람씩 한떼가 되어 십여 보를 떨어지기도 하고, 혹 한 사람이 앞서 가다가 길가에 풀잎을 뜯으면서 뒤를 돌아보기도 한다. 흔히 <rs type="person" ref="#S101_MTH">모친</rs>과 <persName ref="#KBU">병욱</persName>이가 한떼가 되고, <rs type="person" ref="#KBG_W">병국의 부인</rs>과 <persName ref="#PYC">영채</persName>가 한떼가 되고, <rs type="person" ref="#S101_FTH">부친</rs>과 <persName ref="#KBG">병국</persName>은 대개 말없이 따로 떨어져서 간다. 짐 진 총각은 이따금 작심대로 지게를 버티고 서서 뒤에 오는 일행을 기다리더니 얼른 <rs type="place" ref="#PL_JG_3">정거장</rs>에 가서 지게를 벗어 놓고 쉬고 싶은 생각이 나서 먼저 달아난다. 사람 아니 탄 마차와 인력거가 떨거덕떨거덕 소리를 내며 마주 오기도 하고 앞서 지나가기도 한다. 일행의 얼굴을 더위로 뻘겋게 데이고 이마에서는 구슬땀이 떨어진다. 남자들은 부채를 부치고 여자들은 수건으로 땀을 씻는다.</p>
+        <p>일행은 앞서거니 뒤서거니 미진한 정담을 말하면서 간다. 혹 한데 모여서기도 하고, 혹 두 사람씩 한떼가 되어 십여 보를 떨어지기도 하고, 혹 한 사람이 앞서 가다가 길가에 풀잎을 뜯으면서 뒤를 돌아보기도 한다. 흔히 <rs type="person" ref="#KBU_M">모친</rs>과 <persName ref="#KBU">병욱</persName>이가 한떼가 되고, <rs type="person" ref="#KBG_W">병국의 부인</rs>과 <persName ref="#PYC">영채</persName>가 한떼가 되고, <rs type="person" ref="#KBU_F">부친</rs>과 <persName ref="#KBG">병국</persName>은 대개 말없이 따로 떨어져서 간다. 짐 진 총각은 이따금 작심대로 지게를 버티고 서서 뒤에 오는 일행을 기다리더니 얼른 <rs type="place" ref="#PL_JG_3">정거장</rs>에 가서 지게를 벗어 놓고 쉬고 싶은 생각이 나서 먼저 달아난다. 사람 아니 탄 마차와 인력거가 떨거덕떨거덕 소리를 내며 마주 오기도 하고 앞서 지나가기도 한다. 일행의 얼굴을 더위로 뻘겋게 데이고 이마에서는 구슬땀이 떨어진다. 남자들은 부채를 부치고 여자들은 수건으로 땀을 씻는다.</p>
         <p>언제까지 가도 끝이 없을 듯하던 이야기도 거의 다 없어지고 이제는 말없이 탄탄한 신작로로 태양을 마주보며 걸어나간다. 길가 원두막에서 수심가, 난봉가가 졸린 듯이 울려 나오더니, 일행이 지나가는 것을 보고 고요하게 되며, 원두막 문으로 중대가리며, 감투 쓴 대가리, 수건 쓴 대가리, 크다란 총각의 대가리가 쑥쑥 나오며 무어라고 쑤군쑤군하다가 일행이 수십 보를 지나가자, 하하 하고 웃는 소리가 들린다. 일행은 그저 말없이 <rs type="place" ref="#PL_JG_3">정거장</rs>을 향하고 간다.</p>
         <p>
           <persName ref="#PYC">영채</persName>는 좌우에 새로 이삭 나온 조밭을 보며 지나간 일 삭간의 일을 생각한다. 몸은 비록 가만히 있었으나 정신상으로는 실로 큰 변동이 있었다. 전과는 다른 아주 새로운 사람이 되었다 하리만한 큰 변동이 있었다. 죽으러 가노라고 가던 길에 우연히 <persName ref="#KBU">병욱</persName>을 만난 일과, <persName ref="#KBU">병욱</persName>의 집에서 칠팔 년 만에 비로소 가정의 즐거움을 다시 본 것과, <rs type="person" ref="#PYC">자기</rs>가 지금껏 괴로워하던 옥 같은 세상 밖에도 넓고 자유롭고 즐거운 세상이 있음을 깨달은 것과, 또 <persName ref="#KBG">병국</persName>에게 대하여 불타는 듯하는 사랑을 느낀 것을 두루 생각하다가 마침내 <rs type="person" ref="#PYC">자기</rs>가 이제는 <placeName ref="#PL_L19">일본 동경</placeName>으로 유학하러 감을 생각하매, 일신의 운명의 뜻밖에 변하여 가는 것이 하도 신기하여 혼자 빙그레 웃었다.</p>
@@ -5671,11 +5658,11 @@
       <div type="chapter" n="103" resp="#enc101-110" source="https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95/101%EC%9E%A5~120%EC%9E%A5">
         <head>103장</head>
         <p>
-          <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 차에 올라서 차창으로 전송하는 일행을 내다본다. <persName ref="#KBG">병국</persName>도 <placeName ref="#PL_SR">사리원</placeName>까지 갈 일이 있다 하여 같이 올랐으나, <rs type="person" ref="#KBG">자기</rs>는 오늘 저녁에 돌아올 길인 고로 걸상에 앉은 대로 바깥을 내다보지도 아니한다. <rs type="person" ref="#S101_MTH">모친</rs>은 차창에 붙어서,</p>
-        <p>“<said who="#S101_MTH" direct="true" aloud="true">얘, 조심해 가거라</said>“를 두 번이나 하고,</p>
-        <p>“<said who="#S101_MTH" direct="true" aloud="true">얘, 한 달에 두 번씩은 꼭꼭 편지를 해라</said>“를 서너 번이나 하였다. <rs type="person" ref="#KBG_W">병국의 부인</rs>은 바로 <rs type="person" ref="#S101_MTH">시어머니</rs>의 곁에 붙어 서서 <persName ref="#KBG">병국</persName>(<persName ref="#KBU">병욱</persName>)과 <persName ref="#PYC">영채</persName>를 번갈아 본다. 더위에 붉게 된 그 조고마하고 말끔한 얼굴이 아름답게 보인다. 떨렁떨렁 하는 종소리가 나고 차장의 호각 소리가 날 적에 <rs type="person" ref="#KBG_W">병국의 부인</rs>은 차창을 짚은 <persName ref="#PYC">영채</persName>의 손을 꼭 누르며,</p>
-        <p>“<said who="#KBG_W" direct="true" aloud="true">가거든 편지 주셔요</said>” 한다. 그 눈에는 눈물이 있다. 그것을 마주보는 <persName ref="#PYC">영채</persName>의 눈에도 눈물이 있다. 헌병들이 흘끗흘끗 이 광경을 보고 벤또 파는 아이의 외치는 소리가 없어지자, 고동 소리와 함께 차가 움직이기를 시작한다. <rs type="person" ref="#S101_MTH">모친</rs>은 또 한번,</p>
-        <p>“<said who="#S101_MTH" direct="true" aloud="true">부디 조심해 가거라</said>“를 부르며 눈을 한번 끔벅 한다. <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 차창으로 머리를 내밀고 손수건을 두른다. <rs type="person" ref="#S101_MTH">모친</rs>도 수건을 두르건마는 <rs type="person" ref="#KBG_W">병국의 부인</rs>은 가만히 서서 보기만 한다. <rs type="person" ref="#S101_FTH">부친</rs>도 한번 팔을 들어 두르더니 돌아서 나간다. 덜컥 소리가 나고, 차가 휘돌더니 <placeName ref="#PL_JG_3">정거장</placeName>에 선 사람 그림자가 아주 아니 보이게 된다. 두 사람은 그래도 두어 번 더 수건을 내어두르고는 도로 제자리에 앉는다. 앉아서 한참은 멍멍하니 피차에 말이 없다. 차의 속력이 점점 빨라지며 시원한 바람이 불어 들어온다. <persName ref="#KBG">병국</persName>은 맞은편 줄 걸상에 모으로 앉아서 두 사람을 건너다보며 부채질을 한다. 차 속에는 <rs type="person" ref="#S103_WESTERN_PASSENGER">선교사</rs>인 듯한 늙은 <rs type="person" ref="#S103_WESTERN_PASSENGER">서양 사람</rs> 하나와 금줄 두 줄 두른 뚱뚱한 <rs type="person" ref="#S103_OFFICIAL_PASSENGER">관리</rs> 하나와, 그 밖에 일복 입은 사람 이삼 인뿐이다. 그네들은 모두 다 흰옷 입은 이등객을 이상히 여기는 듯이 시선을 이리로 돌린다. <persName ref="#KBG">병국</persName>은 건너편에 앉은 <rs type="person" ref="#KBU">누이</rs>에게 말이 들리게 하기 위하여 몸을 앞으로 숙이며,</p>
+          <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 차에 올라서 차창으로 전송하는 일행을 내다본다. <persName ref="#KBG">병국</persName>도 <placeName ref="#PL_SR">사리원</placeName>까지 갈 일이 있다 하여 같이 올랐으나, <rs type="person" ref="#KBG">자기</rs>는 오늘 저녁에 돌아올 길인 고로 걸상에 앉은 대로 바깥을 내다보지도 아니한다. <rs type="person" ref="#KBU_M">모친</rs>은 차창에 붙어서,</p>
+        <p>“<said who="#KBU_M" direct="true" aloud="true">얘, 조심해 가거라</said>“를 두 번이나 하고,</p>
+        <p>“<said who="#KBU_M" direct="true" aloud="true">얘, 한 달에 두 번씩은 꼭꼭 편지를 해라</said>“를 서너 번이나 하였다. <rs type="person" ref="#KBG_W">병국의 부인</rs>은 바로 <rs type="person" ref="#KBU_M">시어머니</rs>의 곁에 붙어 서서 <persName ref="#KBG">병국</persName>(<persName ref="#KBU">병욱</persName>)과 <persName ref="#PYC">영채</persName>를 번갈아 본다. 더위에 붉게 된 그 조고마하고 말끔한 얼굴이 아름답게 보인다. 떨렁떨렁 하는 종소리가 나고 차장의 호각 소리가 날 적에 <rs type="person" ref="#KBG_W">병국의 부인</rs>은 차창을 짚은 <persName ref="#PYC">영채</persName>의 손을 꼭 누르며,</p>
+        <p>“<said who="#KBG_W" direct="true" aloud="true">가거든 편지 주셔요</said>” 한다. 그 눈에는 눈물이 있다. 그것을 마주보는 <persName ref="#PYC">영채</persName>의 눈에도 눈물이 있다. 헌병들이 흘끗흘끗 이 광경을 보고 벤또 파는 아이의 외치는 소리가 없어지자, 고동 소리와 함께 차가 움직이기를 시작한다. <rs type="person" ref="#KBU_M">모친</rs>은 또 한번,</p>
+        <p>“<said who="#KBU_M" direct="true" aloud="true">부디 조심해 가거라</said>“를 부르며 눈을 한번 끔벅 한다. <persName ref="#KBU">병욱</persName>과 <persName ref="#PYC">영채</persName>는 차창으로 머리를 내밀고 손수건을 두른다. <rs type="person" ref="#KBU_M">모친</rs>도 수건을 두르건마는 <rs type="person" ref="#KBG_W">병국의 부인</rs>은 가만히 서서 보기만 한다. <rs type="person" ref="#KBU_F">부친</rs>도 한번 팔을 들어 두르더니 돌아서 나간다. 덜컥 소리가 나고, 차가 휘돌더니 <placeName ref="#PL_JG_3">정거장</placeName>에 선 사람 그림자가 아주 아니 보이게 된다. 두 사람은 그래도 두어 번 더 수건을 내어두르고는 도로 제자리에 앉는다. 앉아서 한참은 멍멍하니 피차에 말이 없다. 차의 속력이 점점 빨라지며 시원한 바람이 불어 들어온다. <persName ref="#KBG">병국</persName>은 맞은편 줄 걸상에 모으로 앉아서 두 사람을 건너다보며 부채질을 한다. 차 속에는 <rs type="person" ref="#S103_WESTERN_PASSENGER">선교사</rs>인 듯한 늙은 <rs type="person" ref="#S103_WESTERN_PASSENGER">서양 사람</rs> 하나와 금줄 두 줄 두른 뚱뚱한 <rs type="person" ref="#S103_OFFICIAL_PASSENGER">관리</rs> 하나와, 그 밖에 일복 입은 사람 이삼 인뿐이다. 그네들은 모두 다 흰옷 입은 이등객을 이상히 여기는 듯이 시선을 이리로 돌린다. <persName ref="#KBG">병국</persName>은 건너편에 앉은 <rs type="person" ref="#KBU">누이</rs>에게 말이 들리게 하기 위하여 몸을 앞으로 숙이며,</p>
         <p>“<said who="#KBG" direct="true" aloud="true">나는 네 덕분에 (이등을) 이등을 처음 탄다</said>” 하고 웃는다.</p>
         <p>“<said who="#KBU" direct="true" aloud="true">그렇게 이등이 부러우시거든 더러 타십시오그려</said>” 하고 <persName ref="#KBU">병욱</persName>도 웃는다.</p>
         <p>“<said who="#KBG" direct="true" aloud="true">우리와 같은 아무것도 아니 하는 사람들이 삼등도 아까운데 이등을 어떻게 타니? 죄송스러워서…….</said>”</p>
