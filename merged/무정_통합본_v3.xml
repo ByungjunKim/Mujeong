@@ -383,12 +383,10 @@
             <persName type="main">윤순애</persName>
             <persName>순애</persName>
             <persName>이애</persName>
-            <persName>박순애</persName>
             <persName>순애야</persName>
             <persName>순애는</persName>
             <persName>얘 순애야</persName>
             <note type="source-ids">구간 원 ID: 1-10:YSA, 11-20:SUN, 21-30:SA, 31-40:SA, 41-50:SA, 71-80:PSA, 81-90:SA, 91-100:YSA, 101-110:PSA</note>
-            <note type="editorial">선형의 동무. 71–80·101–110은 '박순애'로 등록 → 성 확인 필요</note>
           </person>
           <person xml:id="HNP" sex="F" cert="medium">
             <persName type="main">형식의 하숙집 노파</persName>
