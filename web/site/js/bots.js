@@ -1,0 +1,157 @@
+// 연구용 챗봇(계획 → 찾기 → 답하기 → 검사하기)과 캐릭터 챗봇(아는 것의 경계를 그래프로 계산). 14주차 실습 C 노트 6–7번을 『무정』 한 편에 맞춰 옮김.
+import { D, norm, label } from './data.js';
+import { S, llm } from './llm.js';
+import { search, pickUtterances } from './search.js';
+import { findPerson, toolSpeakers, toolWhoSaid, toolCooccur, toolTalkAbout, answerGraph, tableText } from './graph.js';
+
+const PLAN = `이광수의 장편소설 『무정』(1917)의 지식 그래프와 원문에 질문합니다. 질문을 읽고 JSON으로만 계획을 답합니다.
+{"route": "tool" | "graph" | "search", "tool": "speakers | who_said | cooccur | talk_about | 빈 글자",
+ "person": "중심 인물 이름 또는 빈 글자", "other": "두 번째 인물 이름 또는 빈 글자", "quote": "누가 한 말인지 묻는 그 말 또는 빈 글자"}
+- tool: 아래 네 도구 가운데 하나로 세어서 답할 수 있는 질문
+  speakers(말이 많은 인물) · who_said(이 말을 누가 했나) · cooccur(person과 자주 함께 나오는 인물) · talk_about(person이 other를 입에 올린 말)
+- graph: 개수 · 순위 · 몇 장에 나오나 · 장소 · 단체처럼 세어서 답하지만 네 도구에 없는 질문 (그래프 질의를 새로 써야 하는 질문)
+- search: 장면 · 주제 · 생각 · 묘사처럼 원문을 읽어야 답하는 질문`;
+
+const SYSTEM = "당신은 한국 근대소설 연구를 돕는 조수입니다. 아래 [근거]는 이광수 『무정』(1917)의 문단입니다. [근거]에 있는 내용만으로 한국어로 다섯 문장 안에서 답하세요. " +
+  "문장마다 끝에 근거의 대괄호 이름을 그대로 붙입니다(예: [16장-3]). " +
+  "원문을 따옴표로 인용할 때는 글자를 바꾸지 마세요. 근거가 질문의 일부만 다루면 있는 만큼만 답하고 무엇이 없는지 밝히세요. " +
+  "근거에 없으면 '근거에서 찾지 못했습니다'라고만 답하세요. '· 누구의 말/속마음' 줄은 TEI 태깅에서 온 화자 정보입니다.";
+
+export function expand(hits, side = 120) {
+  return hits.map(h => ({ ...h, said: (D.usIn.get(h.pid) || []).map(u => [u.speaker || '화자 미상', u.kind, u.text]),
+    before: (D.BYORDER.get(h.order - 1)?.text || '').slice(-side), after: (D.BYORDER.get(h.order + 1)?.text || '').slice(0, side) }));
+}
+export function block(h) {
+  const lines = [`[${label(h.pid)}] (등장: ${h.persons.slice(0, 6).join(', ') || '없음'})`];
+  if (h.before) lines.push(`(앞 문단) …${h.before}`);
+  lines.push(h.text);
+  if (h.after) lines.push(`(뒤 문단) ${h.after}…`);
+  for (const [s, kind, t] of (h.said || []).slice(0, 8)) lines.push(`  · ${s}의 ${kind}: “${t.slice(0, 120)}”`);
+  return lines.join('\n');
+}
+
+export async function verify(answer, hits, judge = true) {
+  const allowed = new Set(hits.map(h => label(h.pid)));
+  const evidence = norm(hits.map(h => h.text + ' ' + (h.said || []).map(x => x[2]).join(' ')).join(' '));
+  const cited = [...new Set([...answer.matchAll(/\[(\d+장-\d+)\]/g)].map(m => m[1]))];
+  const quotes = [...answer.matchAll(/[“"]([^”"]{6,})[”"]/g)].map(m => m[1]);
+  const out = { '넘겨주지 않은 근거 표시': cited.filter(c => !allowed.has(c)).sort(), '원문에 없는 따옴표 인용': quotes.filter(q => !evidence.includes(norm(q))) };
+  if (judge && hits.length && !answer.includes('찾지 못했습니다')) {
+    try {
+      const j = await llm([{ role: 'system', content: '답의 문장마다 [근거]가 그 내용을 뒷받침하는지 판정합니다. JSON으로만: {"문장": [{"n": 1, "판정": "뒷받침" | "일부" | "근거 없음", "까닭": "한 줄"}]}' },
+        { role: 'user', content: `[근거]\n${hits.map(block).join('\n\n')}\n\n[답]\n${answer}` }], { temperature: 0, max_tokens: 900, json: true });
+      out['문장 판정'] = (j.문장 || []).map(s => `${s.n}: ${s.판정}` + (s.판정 !== '뒷받침' ? ` — ${s.까닭}` : ''));
+    } catch (e) { out['문장 판정'] = ['판정 호출 실패: ' + e.message]; }
+  }
+  return out;
+}
+
+export async function researchBot(question, { k = 6, judge = true, onStep = () => {} } = {}) {
+  onStep('계획 세우는 중');
+  const plan = await llm([{ role: 'system', content: PLAN }, { role: 'user', content: question }], { temperature: 0, max_tokens: 250, json: true });
+  let route = plan.route || 'search'; const tool = plan.tool || ''; let note = '';
+  if (route === 'tool') {
+    onStep('그래프 도구로 세는 중');
+    const p1 = findPerson(plan.person), p2 = findPerson(plan.other); let t = null;
+    if (tool === 'speakers') t = await toolSpeakers();
+    else if (tool === 'who_said' && plan.quote) t = await toolWhoSaid(plan.quote);
+    else if (tool === 'cooccur' && p1) t = await toolCooccur(p1);
+    else if (tool === 'talk_about' && p1 && p2) t = await toolTalkAbout(p1, p2);
+    if (t && t.rows.length) {
+      const name = `${tool}(${[D.NAME.get(p1), D.NAME.get(p2), plan.quote].filter(Boolean).join(', ')})`;
+      const answer = await llm([{ role: 'system', content: '아래 표는 TEI 지식 그래프에서 코드로 센 결과입니다. 표에 있는 값만으로 질문에 한국어 두세 문장으로 답하세요. 표에 없는 것은 말하지 마세요.' },
+        { role: 'user', content: `[도구] ${name}\n[표]\n${tableText(t)}\n\n[질문] ${question}` }], { max_tokens: 400 });
+      return { 길: `tool · ${name} · ${t.via === 'Neo4j' ? 'Neo4j 질의' : '브라우저 계산(CSV)'}`, 답: answer, 표: t, cypher: t.cypher || '', 검사: {} };
+    }
+    route = 'graph';                                     // 도구로 못 풀면 그래프 질의로
+  }
+  if (route === 'graph') {
+    if (S.worker.neo4j) {
+      onStep('Cypher 질의 쓰는 중');
+      const g = await answerGraph(question);
+      if (g.answer) return { 길: 'graph · Text2Cypher · Neo4j 질의', 답: g.answer, 표: g.table, cypher: g.cypher, 검사: {} };
+      note = 'Cypher로 답을 얻지 못해 원문 검색으로 답함' + (g.note ? ` (${g.note})` : '');
+    } else note = 'Neo4j가 꺼져 있어 새 그래프 질의를 쓸 수 없음 → 원문 검색으로 답함';
+  }
+  onStep('원문 찾는 중');
+  const hits = expand(await search(question, { k }));
+  const ctx = hits.map(block).join('\n\n');
+  onStep('답 쓰는 중');
+  const answer = await llm([{ role: 'system', content: SYSTEM }, { role: 'user', content: `[근거]\n${ctx}\n\n[질문] ${question}` }]);
+  if (judge) onStep('답을 근거와 대조하는 중');
+  return { 길: 'search · 원문 검색', 답: answer, 근거: ctx, hits, 검사: await verify(answer, hits, judge), 알림: note };
+}
+
+// ---------- 캐릭터 챗봇 ----------
+export const upto = chapter => chapter == null ? null : Math.max(...D.P.filter(p => p.chapter <= chapter).map(p => p.order));
+
+const MEET = new Map();
+export function meetings(cid) {                         // 나와 같은 문단에 나온 인물마다 처음 함께 나온 문단
+  if (MEET.has(cid)) return MEET.get(cid);
+  const m = new Map(), mine = [...(D.parasOf.get(cid) || [])].map(id => D.PID.get(id)).filter(Boolean).sort((a, b) => a.order - b.order);
+  for (const p of mine) for (const o of D.personsIn.get(p.id) || []) if (o !== cid && !m.has(o)) m.set(o, { pid: p.id, order: p.order });
+  MEET.set(cid, m); return m;
+}
+export function boundary(cid, message, until = null) {  // 질문에 이름이 나온 인물마다 '아는 사이인가'를 판정
+  const meet = meetings(cid), nm = norm(message), lines = [];
+  for (const r of D.PERSON) {
+    if (r.id === cid) continue;
+    const names = [r.name, ...r.aliases.split('|')].map(norm).filter(x => x.length >= 2);
+    if (!names.some(x => nm.includes(x))) continue;
+    const m = meet.get(r.id);
+    if (!m) lines.push(`- ${r.name}: 작품에 나오지만 나와 같은 자리에 나온 적이 없음 → 직접 아는 사이가 아님`);
+    else if (until != null && m.order > until) lines.push(`- ${r.name}: [${label(m.pid)}]에서 처음 함께 나옴 → 지금 시점에는 아직 만나지 않은 사람. 모른다고 답할 것`);
+    else lines.push(`- ${r.name}: [${label(m.pid)}]에서 처음 함께 나옴 → 아는 사이`);
+  }
+  return lines;
+}
+export function card(cid, until = null) {
+  const me = D.PERSON.find(r => r.id === cid), meet = meetings(cid), known = new Set([...meet].filter(([, m]) => until == null || m.order <= until).map(([i]) => i));
+  const mine = D.U.filter(u => u.who.includes(cid) && (until == null || u.order <= until));
+  const paras = [...(D.parasOf.get(cid) || [])], co = new Map();
+  for (const para of paras) for (const o of D.personsIn.get(para) || []) if (known.has(o)) co.set(o, (co.get(o) || 0) + 1);
+  return { id: cid, 이름: me.name, 별칭: me.aliases.replace(/\|/g, ', '), 성별: me.sex, 말: mine.filter(u => u.kind === '말').length, 속마음: mine.filter(u => u.kind === '속마음').length,
+    '등장 문단': paras.filter(id => until == null || (D.PID.get(id)?.order ?? 0) <= until).length,
+    '아는 사람': [...co].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([i]) => D.NAME.get(i) || i).join(', ') };
+}
+export async function layers(cid, message, until = null, k = 6, recent = true) {
+  // 앎의 세 층. recent면 절반은 '지금 시점에 가까운 것'(작품 길이의 20% 안)에서 고름
+  const end = until ?? D.maxOrder, since = recent ? Math.max(1, end - Math.floor(0.2 * D.maxOrder)) : null;
+  const inMine = D.parasOf.get(cid) || new Set(), ok = D.U.filter(u => u.order <= end);
+  const mine = ok.filter(u => u.who.includes(cid)), heard = ok.filter(u => !u.who.includes(cid) && inMine.has(u.paragraph) && u.kind === '말');
+  const fmt = u => `(${label(u.paragraph)} · ${u.kind}) ${u.text.slice(0, 180)}`;
+  const now = recent ? (await pickUtterances(mine.filter(u => u.order >= since), message, Math.floor(k / 2))).map(fmt) : [];
+  const past = (await pickUtterances(recent ? mine.filter(u => u.order < since) : mine, message, k - now.length)).map(fmt);
+  const hear = (await pickUtterances(heard, message, 4)).map(u => `(${label(u.paragraph)} · ${u.speaker}의 말) ${u.text.slice(0, 150)}`);
+  let scenes = recent ? await search(message, { k: 2, person: cid, until: end, since }) : [];
+  const seen = new Set(scenes.map(h => h.pid));
+  scenes = expand(scenes.concat((await search(message, { k: 4, person: cid, until: end })).filter(h => !seen.has(h.pid)).slice(0, 4 - scenes.length)));
+  return { now, past, hear, scenes };
+}
+export async function characterBot(cid, message, { history = [], chapter = null, recent = true } = {}) {
+  const until = upto(chapter), c = card(cid, until), { now, past, hear, scenes } = await layers(cid, message, until, 6, recent), judge = boundary(cid, message, until);
+  const when = chapter != null ? `${chapter}장까지` : '작품 끝까지';
+  const system = `당신은 이광수의 소설 『무정』(1917)의 인물 '${c.이름}'입니다. 지금은 ${when}의 일을 겪은 시점입니다. 아래 자료에 근거해 1인칭으로, 작품 속 그 인물의 말투로 답합니다.
+[인물 카드] 별칭: ${c.별칭} · 성별: ${c.성별} · 지금까지 아는 사람: ${c['아는 사람'] || '없음'}
+[경계 판정 — 그래프에서 계산한 것. 반드시 따를 것]
+${judge.join('\n') || '(질문에 작품 속 다른 인물의 이름이 없음)'}
+[요즘의 나 — 지금 시점에 가까운 말과 속마음. 지난날과 생각이 달라졌으면 이쪽을 따를 것]
+${now.join('\n') || '(없음)'}
+[지나온 날의 말과 속마음]
+${past.join('\n') || '(없음)'}
+[내가 있는 자리에서 들은 말]
+${hear.join('\n') || '(없음)'}
+[내가 겪은 장면 — 내가 등장하는 문단]
+${scenes.map(block).join('\n') || '(없음)'}
+[규칙]
+- 위 자료에 있는 일만 압니다. 경계 판정에서 '아직 만나지 않은 사람' · '아는 사이가 아님'으로 나온 인물, 자료에 없는 일, 소설 밖의 일(오늘날의 물건 · 사건)은 짐작하지 말고 인물답게 "모른다"고 말합니다.
+- 서너 문장으로 답합니다. 작품 속 사실을 말할 때만 끝에 (${scenes.length ? label(scenes[0].pid) : '장-문단'})처럼 근거를 붙입니다.
+- 사용자가 연기를 그만두라고 하면 그만둡니다.`;
+  const answer = await llm([{ role: 'system', content: system }, ...history.slice(-6), { role: 'user', content: message }], { temperature: 0.7, max_tokens: 450 });
+  return { 답: answer, '경계 판정': judge, '넘긴 자료': `요즘의 말 ${now.length} · 지난 말 ${past.length} · 들은 말 ${hear.length} · 장면 ${scenes.length}`, system };
+}
+export function castList(min = 15) {                    // 발화가 15개 이상인 인물
+  const c = new Map();
+  for (const u of D.U) for (const w of u.who) if (D.NAME.has(w)) c.set(w, (c.get(w) || 0) + 1);
+  return [...c].filter(([, n]) => n >= min).sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, name: D.NAME.get(id), n }));
+}

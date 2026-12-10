@@ -1,0 +1,9 @@
+# 『무정』 시연 페이지의 중계 Worker. 비밀 값(Neo4j 접속 정보, 시연용 키)은 여기 적지 않고 워크플로가 Cloudflare 비밀 값으로 넣음.
+name = "mujeong-demo"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+# 이 Worker를 부를 수 있는 페이지 주소(쉼표로 여러 개). 브라우저의 다른 사이트에서 부르는 것을 막음.
+ALLOWED_ORIGINS = "https://byungjunkim.github.io"
