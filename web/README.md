@@ -57,8 +57,8 @@ node web/tools/check_search.mjs graph/v3/          # 글자 검색 점검 (질�
 
 ## 확인한 것과 확인하지 못한 것 (2026-12-10)
 - 확인함(모의 LLM · 모의 Worker로 브라우저에서 실행): 데이터 읽기, 글자 검색(scikit-learn `TfidfVectorizer`와 점수 일치), 그래프 도구 4개의 값, 연구용 · 캐릭터 · 견주기 흐름, 답 검사, 시연 코드 · 방문자 키 경로, Worker의 읽기 전용 거름 · 접속 코드 · 만료 처리
+- 검색 점검(GitHub 러너, 브라우저와 같은 ONNX q8 질문 벡터 × PyTorch 문서 벡터, 『무정』 질문 10개의 위 5개 문단): 뜻만 9/10 · 글자만 7/10 · 섞기 1:1 6/10 · 1:0.5 7/10 · 1:0.3 7/10. 이 질문들에서는 뜻 검색만 쓰는 쪽이 가장 좋았음. 기본값은 1:0.3(`site/js/config.js`의 `W_SPARSE`, 0으로 두면 뜻 검색만). 질문 10개로 잰 값이라 참고용
 - 확인하지 못함(만든 환경에서 해당 서비스에 접속할 수 없었음)
   - DeepSeek 실제 호출과 답의 품질, 브라우저에서 `api.deepseek.com`을 직접 부를 수 있는지(CORS). 막혀 있으면 Worker를 거치도록 해 둠 → Worker가 없으면 방문자 키로도 쓸 수 없음
-  - 브라우저의 ONNX(q8) 질문 벡터와 PyTorch로 만든 문서 벡터가 잘 맞는지 → 배포 워크플로의 '검색 재 보기' 단계가 실행 요약에 결과를 적음
   - Aura의 Query API(`/db/neo4j/query/v2`) 실제 응답, Worker 실제 배포, 워크플로 실제 실행
 - Neo4j 질의 주소(`/cypher`)는 접속 코드 없이 열려 있음. 쓰기 낱말(CREATE · MERGE · DELETE · SET · CALL 등)이 든 질의를 거르고 Query API에 `accessMode: Read`로 보내지만, 넣어 둔 자료는 공개 자료(CC BY)뿐이어야 함

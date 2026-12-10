@@ -6,6 +6,8 @@ export const CONFIG = {
   WORKER_URL: '',                      // Cloudflare Worker 주소. 비어 있으면 Neo4j · 시연 모드 없이 작동
   DEEPSEEK_URL: 'https://api.deepseek.com/chat/completions',
   MODEL: 'deepseek-flash',
+  // 검색에서 글자(TF-IDF) 쪽 가중치. 2026-12-10 점검(질문 10개, 위 5개): 뜻만 9/10 · 1:1 6/10 · 1:0.5 7/10 · 1:0.3 7/10 · 글자만 7/10
+  W_SPARSE: 0.3,
   EMBED_MODEL: 'Xenova/multilingual-e5-small',   // rag/ 벡터를 만든 intfloat/multilingual-e5-small의 ONNX 판
   TRANSFORMERS: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',
 };

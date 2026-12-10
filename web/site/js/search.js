@@ -65,7 +65,7 @@ export function sparseU() { return XU || (XU = new CharTfidf(D.U.map(u => u.text
 
 function topIdx(idx, score, n) { return idx.map((i, j) => [i, score[j]]).sort((a, b) => b[1] - a[1]).slice(0, n); }
 
-export async function search(q, { k = 6, person = null, until = null, since = null, mode = 'hybrid', wSparse = 1.0, pool = 50 } = {}) {
+export async function search(q, { k = 6, person = null, until = null, since = null, mode = 'hybrid', wSparse = CONFIG.W_SPARSE, pool = 50 } = {}) {
   const idx = [];
   D.chunks.forEach((c, i) => {
     if (until != null && c.order > until) return;
@@ -108,7 +108,7 @@ export const GOLD_MJ = [['영채가 죽기로 마음먹고 남긴 편지에는 �
 
 export async function evalSearch() {
   const rows = [];
-  for (const [name, opt] of [['dense (뜻)', { mode: 'dense' }], ['sparse (글자)', { mode: 'sparse' }], ['hybrid (1 : 1)', {}], ['hybrid (뜻 1 : 글자 0.3)', { wSparse: 0.3 }]]) {
+  for (const [name, opt] of [['dense (뜻)', { mode: 'dense' }], ['sparse (글자)', { mode: 'sparse' }], ['hybrid (뜻 1 : 글자 1)', { wSparse: 1 }], ['hybrid (뜻 1 : 글자 0.3, 기본값)', { wSparse: 0.3 }]]) {
     if (opt.mode === 'dense' && EMB.state !== 'ready') { rows.push({ 방식: name, '정답 장을 찾은 질문': '모델 없음', '맞은 문단 합': '-' }); continue; }
     let found = 0, sum = 0;
     for (const [q, a, b] of GOLD_MJ) { const n = (await search(q, { k: 5, ...opt })).filter(h => a <= h.ch && h.ch <= b).length; found += n > 0; sum += n; }
