@@ -1,0 +1,40 @@
+# Cloudflare Worker(web/worker)를 올리고 Neo4j 접속 정보를 Worker 비밀 값으로 넣음.
+# 필요한 저장소 비밀 값: CLOUDFLARE_API_TOKEN · CLOUDFLARE_ACCOUNT_ID · NEO4J_URI · NEO4J_USERNAME · NEO4J_PASSWORD (· NEO4J_DATABASE)
+name: Worker 배포
+on:
+  push:
+    branches: [main]
+    paths: ['web/worker/**', '.github/workflows/worker.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: worker
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Cloudflare 비밀 값이 있는지 보기
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::저장소 비밀 값 CLOUDFLARE_API_TOKEN · CLOUDFLARE_ACCOUNT_ID 가 필요함 (web/README.md 참고)"; exit 1; fi
+      - run: npm install --no-save --silent wrangler@4
+      - run: npx wrangler deploy
+      - name: Neo4j 접속 정보 넣기
+        env:
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+          NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
+        run: |
+          for name in NEO4J_URI NEO4J_USERNAME NEO4J_PASSWORD NEO4J_DATABASE; do
+            if [ -n "${!name}" ]; then printf '%s' "${!name}" | npx wrangler secret put "$name" > /dev/null && echo "$name 넣음"; else echo "$name 없음(건너뜀)"; fi
+          done

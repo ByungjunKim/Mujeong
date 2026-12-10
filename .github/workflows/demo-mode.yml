@@ -1,0 +1,57 @@
+# 시연 모드 켜기 · 끄기. 직접 눌러서만 실행됨(Actions → 시연 모드 → Run workflow).
+# 켜기: 저장소 비밀 값 DEEPSEEK_API_KEY · DEMO_CODE 를 Worker 비밀 값으로 넣음. 정한 시간이 지나면 Worker가 스스로 닫음.
+# 끄기: Worker에서 키와 접속 코드를 지움. 꺼져 있는 동안에는 키가 Cloudflare에 없음.
+# 접속 코드는 실행 입력값으로 받지 않음(실행 입력값은 공개 저장소에서 누구나 볼 수 있음).
+name: 시연 모드
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 켜기(on) 또는 끄기(off)
+        type: choice
+        options: ['on', 'off']
+        default: 'off'
+      hours:
+        description: 켜 둘 시간(켜기일 때만). 지나면 자동으로 닫힘
+        default: '6'
+permissions:
+  contents: read
+concurrency: worker
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --no-save --silent wrangler@4
+      - name: 켜기
+        if: inputs.mode == 'on'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEMO_CODE: ${{ secrets.DEMO_CODE }}
+          HOURS: ${{ inputs.hours }}
+        run: |
+          if [ -z "$DEEPSEEK_API_KEY" ] || [ -z "$DEMO_CODE" ]; then echo "::error::저장소 비밀 값 DEEPSEEK_API_KEY · DEMO_CODE 가 필요함"; exit 1; fi
+          if [ "${#DEMO_CODE}" -lt 8 ]; then echo "::error::DEMO_CODE는 8글자 이상으로 정하기"; exit 1; fi
+          case "$HOURS" in ''|*[!0-9]*) echo "::error::hours는 숫자"; exit 1;; esac
+          if [ "$HOURS" -lt 1 ] || [ "$HOURS" -gt 72 ]; then echo "::error::hours는 1–72"; exit 1; fi
+          UNTIL=$(( $(date +%s) + HOURS * 3600 ))
+          printf '%s' "$UNTIL" | npx wrangler secret put DEMO_UNTIL > /dev/null
+          printf '%s' "$DEMO_CODE" | npx wrangler secret put DEMO_CODE > /dev/null
+          printf '%s' "$DEEPSEEK_API_KEY" | npx wrangler secret put DEEPSEEK_API_KEY > /dev/null
+          echo "시연 모드 켬. $(TZ=Asia/Seoul date -d "@$UNTIL" '+%Y-%m-%d %H:%M') (한국 시간)에 자동으로 닫힘. 끝나면 '끄기'로 키를 지우기." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 끄기
+        if: inputs.mode == 'off'
+        run: |
+          for name in DEEPSEEK_API_KEY DEMO_CODE DEMO_UNTIL; do npx wrangler secret delete "$name" > /dev/null 2>&1 || true; done
+          left=$(npx wrangler secret list --format json | grep -cE '"(DEEPSEEK_API_KEY|DEMO_CODE)"' || true)
+          if [ "$left" != "0" ]; then echo "::error::Worker에 시연용 비밀 값이 아직 남아 있음. Cloudflare 대시보드에서 직접 지우기"; exit 1; fi
+          echo "시연 모드 끔. Worker에 DeepSeek 키와 접속 코드가 없음을 확인함." | tee -a "$GITHUB_STEP_SUMMARY"

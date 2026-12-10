@@ -1,0 +1,64 @@
+# web — 『무정』 챗봇 웹 시연
+
+- 14주차 실습 C의 연구용 · 캐릭터 챗봇(Colab + Neo4j)을 『무정』 한 편에 맞춰 웹 페이지로 옮긴 것
+- 주소: <https://byungjunkim.github.io/Mujeong/> (아래 1번을 한 뒤부터 열림)
+- 자료: [`graph/v3/`](../graph/v3/)(그래프)와 `rag/v3/`(벡터, [`rag/README.md`](../rag/README.md))
+- 언어모델: DeepSeek `deepseek-flash`, 생각(thinking) 끔
+
+## 구조
+| 곳 | 하는 일 | 폴더 |
+|---|---|---|
+| 브라우저 (GitHub Pages) | 그래프 CSV · 벡터 읽기, 하이브리드 검색, 그래프 도구 4개, 연구용 · 캐릭터 챗봇의 흐름, DeepSeek 호출 | [`site/`](site/) |
+| Cloudflare Worker | Neo4j 읽기 질의 중계(접속 정보 보관), 시연 모드일 때만 DeepSeek 호출 대행 | [`worker/`](worker/) |
+| Neo4j AuraDB | 그래프 v3 보관. Cypher 질의(Text2Cypher 포함) | [`tools/load_aura.py`](tools/load_aura.py)로 적재 |
+
+- 검색: 뜻(`multilingual-e5-small` 벡터) + 글자(2–3글자 조각 TF-IDF)를 순위 역수 합(RRF)으로 섞음. 질문 벡터는 브라우저에서 [transformers.js](https://huggingface.co/docs/transformers.js)로 계산(처음 한 번 모델 약 118MB를 받음). 모델을 받지 못하면 글자 검색만 씀
+- Neo4j가 켜져 있을 때: 말 많은 인물 · 함께 나오는 인물 · 누가 누구를 입에 올렸나는 Cypher로 세고, 도구에 없는 구조 질문은 Text2Cypher로 질의를 새로 씀
+- Neo4j가 꺼져 있을 때: 같은 CSV에서 브라우저가 도구 4개를 계산. Text2Cypher만 쓸 수 없고(원문 검색으로 대신 답함) 나머지는 그대로 작동
+- 화면 위쪽 표시줄에서 지금 상태(검색 방식 · Neo4j · LLM)를 볼 수 있음
+
+## 키를 두는 곳
+| 값 | 두는 곳 | 저장소 · 페이지 코드에 |
+|---|---|---|
+| 방문자의 DeepSeek 키 | 방문자 브라우저 탭(sessionStorage). 탭을 닫으면 사라짐 | 없음 |
+| Neo4j 접속 정보 | GitHub 저장소 비밀 값 → Worker 비밀 값 | 없음 |
+| 시연용 DeepSeek 키 · 접속 코드 | GitHub 저장소 비밀 값. **시연 모드를 켠 동안에만** Worker 비밀 값으로 복사, 끄면 Worker에서 지움 | 없음 |
+
+- 브라우저에서 DeepSeek을 직접 부르지 못하는 환경(CORS)이면 방문자 키를 Worker가 받아 그대로 전달함. Worker는 키를 저장하거나 기록하지 않음
+
+## 처음 한 번 설치
+1. **GitHub Pages 켜기**: 저장소 Settings → Pages → Source를 **GitHub Actions**로. 그 뒤 Actions → `시연 페이지 배포` → Run workflow (또는 main에 `web/site/`를 고친 커밋이 들어가면 자동 실행)
+   - 여기까지만 해도 페이지는 작동함(방문자 키 · 브라우저 계산). 아래는 Neo4j와 시연 모드를 붙일 때
+2. **Neo4j 넣기**: [Aura 콘솔](https://console.neo4j.io)에서 인스턴스를 켜고, 저장소 Settings → Secrets and variables → Actions → Secrets에 `NEO4J_URI`(예: `neo4j+s://xxxx.databases.neo4j.io`) · `NEO4J_USERNAME` · `NEO4J_PASSWORD` 넣기. Actions → `Neo4j에 그래프 넣기` → confirm에 `yes`
+   - **주의: 그 데이터베이스에 있던 것을 모두 지우고 『무정』 그래프 v3을 넣음.** Aura Free는 인스턴스가 하나이므로 14주차 실습 C의 34편 그래프가 들어 있다면 지워짐(실습 노트에서 다시 넣을 수 있음)
+3. **Worker 올리기**: Cloudflare 무료 계정을 만들고, [API 토큰](https://dash.cloudflare.com/profile/api-tokens)을 'Edit Cloudflare Workers' 템플릿으로 발급. 저장소 Secrets에 `CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` 넣고 Actions → `Worker 배포` 실행
+   - 실행 기록 끝에 나오는 주소(`https://mujeong-demo.<계정 이름>.workers.dev`)를 저장소 Settings → Secrets and variables → Actions → **Variables**에 `WORKER_URL`로 넣고 `시연 페이지 배포`를 다시 실행
+   - Cloudflare에서 workers.dev 하위 주소를 아직 정하지 않았다면 대시보드의 Workers & Pages에서 먼저 정해야 할 수 있음
+4. **시연 모드 준비**(쓸 때만): 저장소 Secrets에 `DEEPSEEK_API_KEY`(시연용 키) · `DEMO_CODE`(8글자 이상의 접속 코드) 넣어 두기
+
+## 시연할 때
+1. 전날: Aura 콘솔에서 인스턴스가 Running인지 확인. 멈춰 있으면 Resume (Aura Free는 쓰기 질의가 3일 없으면 자동으로 멈추고, 멈춘 채 30일이 지나면 지워짐 → 지워졌으면 '처음 한 번 설치' 2번을 다시)
+2. 시연 직전: Actions → `시연 모드` → mode `on`, hours에 켜 둘 시간. 청중에게 접속 코드를 알려 주면 설정 창에 '시연 접속 코드' 칸이 나타남
+3. 끝난 뒤: Actions → `시연 모드` → mode `off`. Worker에서 키와 코드가 지워졌는지 워크플로가 확인함. 잊더라도 정한 시간이 지나면 Worker가 시연 모드를 닫음(이때는 키가 Worker에 남아 있으므로 `off`를 실행해 지우기)
+- 접속 코드를 바꾸려면 `DEMO_CODE` 비밀 값을 고치고 `on`을 다시 실행
+- 시연 모드에서는 모델(`deepseek-flash`) · 출력 길이(1,000토큰 이하) · 입력 길이(60,000자 이하)를 Worker가 정함. 호출 횟수 상한은 없으므로 코드는 그 자리의 청중에게만 알리고 DeepSeek 쪽 잔액을 작게 두기
+
+## 그래프 · 벡터를 새 판으로 바꿀 때
+- 통합본 v3을 동결하면 `python merged/tools/make_graph_release.py v3 --raw ../KNoTE/rawdata`로 `graph/v3/`을 다시 만들어 커밋 → 페이지 배포가 벡터를 새로 만듦 → `Neo4j에 그래프 넣기`를 다시 실행
+- 판 이름을 바꾸면(v4 등) `site/js/config.js`의 `VERSION`, 워크플로의 `VER` · `graph/v3` 경로를 함께 고치기
+
+## 컴퓨터에서 열어 보기
+```
+mkdir -p _site/data/graph && cp -r web/site/. _site/ && cp graph/v3/*.csv graph/v3/MANIFEST.json _site/data/graph/
+python -m http.server 8000 --directory _site      # http://localhost:8000
+node web/tools/check_search.mjs graph/v3/          # 글자 검색 점검 (질문 10개)
+```
+- 벡터(`_site/data/rag/`)가 없으면 글자 검색만으로 작동
+
+## 확인한 것과 확인하지 못한 것 (2026-12-10)
+- 확인함(모의 LLM · 모의 Worker로 브라우저에서 실행): 데이터 읽기, 글자 검색(scikit-learn `TfidfVectorizer`와 점수 일치), 그래프 도구 4개의 값, 연구용 · 캐릭터 · 견주기 흐름, 답 검사, 시연 코드 · 방문자 키 경로, Worker의 읽기 전용 거름 · 접속 코드 · 만료 처리
+- 검색 점검(GitHub 러너, 브라우저와 같은 ONNX q8 질문 벡터 × PyTorch 문서 벡터, 『무정』 질문 10개의 위 5개 문단): 뜻만 9/10 · 글자만 7/10 · 섞기 1:1 6/10 · 1:0.5 7/10 · 1:0.3 7/10. 이 질문들에서는 뜻 검색만 쓰는 쪽이 가장 좋았음. 기본값은 1:0.3(`site/js/config.js`의 `W_SPARSE`, 0으로 두면 뜻 검색만). 질문 10개로 잰 값이라 참고용
+- 확인하지 못함(만든 환경에서 해당 서비스에 접속할 수 없었음)
+  - DeepSeek 실제 호출과 답의 품질, 브라우저에서 `api.deepseek.com`을 직접 부를 수 있는지(CORS). 막혀 있으면 Worker를 거치도록 해 둠 → Worker가 없으면 방문자 키로도 쓸 수 없음
+  - Aura의 Query API(`/db/neo4j/query/v2`) 실제 응답, Worker 실제 배포, 워크플로 실제 실행
+- Neo4j 질의 주소(`/cypher`)는 접속 코드 없이 열려 있음. 쓰기 낱말(CREATE · MERGE · DELETE · SET · CALL 등)이 든 질의를 거르고 Query API에 `accessMode: Read`로 보내지만, 넣어 둔 자료는 공개 자료(CC BY)뿐이어야 함

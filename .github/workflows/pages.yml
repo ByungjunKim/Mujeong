@@ -1,0 +1,100 @@
+# 시연 페이지(web/site)를 GitHub Pages에 올림.
+# rag/v3/ 이 저장소에 없으면 여기서 그래프 v3으로 벡터를 만들어 씀(만든 것은 캐시 · 아티팩트로 남김).
+# PR에서는 만들어 보기만 하고 올리지 않음.
+name: 시연 페이지 배포
+on:
+  push:
+    branches: [main]
+    paths: ['web/site/**', 'web/tools/**', 'graph/v3/**', 'rag/v3/**', 'rag/tools/**', '.github/workflows/pages.yml']
+  pull_request:
+    paths: ['web/site/**', 'web/tools/**', 'graph/v3/**', 'rag/v3/**', 'rag/tools/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  VER: v3
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: 벡터 꾸러미가 저장소에 있는지 보기
+        id: rag
+        run: |
+          if [ -f "rag/$VER/chunks.json.gz" ]; then echo "dir=rag/$VER" >> "$GITHUB_OUTPUT"; echo "have=true" >> "$GITHUB_OUTPUT"
+          else echo "dir=_rag" >> "$GITHUB_OUTPUT"; echo "have=false" >> "$GITHUB_OUTPUT"; fi
+      - name: 앞서 만든 벡터 꾸러미 찾기
+        id: cache
+        if: steps.rag.outputs.have == 'false'
+        uses: actions/cache@v5
+        with:
+          path: _rag
+          key: rag-${{ env.VER }}-${{ hashFiles('graph/v3/nodes_Paragraph.csv', 'graph/v3/nodes_Utterance.csv', 'graph/v3/nodes_Person.csv', 'graph/v3/rels_MENTIONED_IN_Person_Paragraph.csv', 'rag/tools/build_vectors.py') }}
+      - uses: actions/setup-python@v6
+        if: steps.rag.outputs.have == 'false' && steps.cache.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - name: 벡터 만들기 (multilingual-e5-small, CPU)
+        if: steps.rag.outputs.have == 'false' && steps.cache.outputs.cache-hit != 'true'
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q sentence-transformers pandas numpy
+          python rag/tools/build_vectors.py "graph/$VER/" _rag
+      - name: 페이지 모으기
+        env:
+          RAG: ${{ steps.rag.outputs.dir }}
+          WORKER_URL: ${{ vars.WORKER_URL }}
+        run: |
+          mkdir -p _site/data/graph _site/data/rag
+          cp -r web/site/. _site/
+          cp graph/$VER/*.csv graph/$VER/MANIFEST.json _site/data/graph/
+          cp "$RAG"/*.npy "$RAG"/MANIFEST.json _site/data/rag/
+          python3 - <<'PY'
+          import gzip, json, os, re
+          chunks = json.load(gzip.open(os.environ["RAG"] + "/chunks.json.gz", "rt", encoding="utf-8"))
+          for c in chunks: c.pop("embed_text", None)                    # 임베딩 때만 쓰는 글은 페이지에 싣지 않음
+          json.dump(chunks, open("_site/data/rag/chunks.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+          url = os.environ.get("WORKER_URL", "").strip().rstrip("/")
+          if url and not re.fullmatch(r"https://[A-Za-z0-9.-]+", url): raise SystemExit("저장소 변수 WORKER_URL은 https://… 꼴의 주소여야 함")
+          p = "_site/js/config.js"; s = open(p, encoding="utf-8").read()
+          s2 = s.replace("WORKER_URL: ''", f"WORKER_URL: '{url}'"); assert url == "" or s2 != s
+          open(p, "w", encoding="utf-8").write(s2)
+          print("Worker 주소:", url or "(없음: Neo4j · 시연 모드 없이 작동)")
+          PY
+          du -sh _site _site/data/*
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: 검색 재 보기 (브라우저와 같은 ONNX 모델의 질문 벡터로)
+        continue-on-error: true
+        env:
+          RAG: ${{ steps.rag.outputs.dir }}
+        run: |
+          npm install --no-save --silent @huggingface/transformers@3.8.1
+          { echo '### 검색 점검 (『무정』 질문 10개, 위 5개 문단)'; echo '```'; node web/tools/check_search.mjs "graph/$VER/" "$RAG/" --dense; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 만든 벡터 꾸러미 남기기
+        if: steps.rag.outputs.have == 'false'
+        uses: actions/upload-artifact@v6
+        with:
+          name: rag-${{ env.VER }}
+          path: _rag
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: _site
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

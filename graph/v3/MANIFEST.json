@@ -1,0 +1,72 @@
+{
+ "이름": "『무정』 그래프 v3",
+ "만든 날": "2026-12-10",
+ "저본": {
+  "파일": "merged/무정_통합본_v3.xml",
+  "sha256": "af09bdecb23c07c7583e7c35ef6993f822c2eeb62f65a2523c48f73ca08ef675",
+  "마지막으로 고친 커밋": "43e11589c30b3527b100a5efe7a63cd67005e929 2026-12-08 21:17:44 +0900 Merge pull request #2 from ByungjunKim/review/hong-v3-81-90",
+  "설명": "통합본 v3의 2026-12-10 커밋 43e1158에서 만든 판. v3는 계속 고치는 중이므로 이 그래프의 저본은 위 커밋과 sha256."
+ },
+ "변환기": "merged/tools/tei2graph.py (CSV · Cypher), merged/tools/tei2crm.py (CIDOC CRM), merged/tools/make_graph_release.py",
+ "노드": {
+  "Person": 181,
+  "Place": 140,
+  "Org": 40,
+  "Object": 4,
+  "Chapter": 126,
+  "Paragraph": 1977,
+  "Utterance": 2022
+ },
+ "노드 합계": 4490,
+ "관계": {
+  "IN-Paragraph-Chapter": 1977,
+  "MENTIONED_IN-Place-Paragraph": 882,
+  "MENTIONED_IN-Person-Paragraph": 9048,
+  "IN-Utterance-Paragraph": 2022,
+  "THINKS-Person-Utterance": 446,
+  "SAYS-Person-Utterance": 1599,
+  "MENTIONED_IN-Org-Paragraph": 117,
+  "REFERS_TO-Utterance-Person": 794,
+  "SAYS-Org-Utterance": 2,
+  "MENTIONED_IN-Object-Paragraph": 15
+ },
+ "관계 합계": 16902,
+ "파일별 행 수": {
+  "nodes_Chapter.csv": 126,
+  "nodes_Object.csv": 4,
+  "nodes_Org.csv": 40,
+  "nodes_Paragraph.csv": 1977,
+  "nodes_Person.csv": 181,
+  "nodes_Place.csv": 140,
+  "nodes_Utterance.csv": 2022,
+  "rels_IN_Paragraph_Chapter.csv": 1977,
+  "rels_IN_Utterance_Paragraph.csv": 2022,
+  "rels_MENTIONED_IN_Object_Paragraph.csv": 15,
+  "rels_MENTIONED_IN_Org_Paragraph.csv": 117,
+  "rels_MENTIONED_IN_Person_Paragraph.csv": 9048,
+  "rels_MENTIONED_IN_Place_Paragraph.csv": 882,
+  "rels_REFERS_TO_Utterance_Person.csv": 794,
+  "rels_SAYS_Org_Utterance.csv": 2,
+  "rels_SAYS_Person_Utterance.csv": 1599,
+  "rels_THINKS_Person_Utterance.csv": 446
+ },
+ "검사": {
+  "well-formed": "통과",
+  "충돌 표식": 0,
+  "중복 xml:id": [],
+  "등록부에 없는 ID": {}
+ },
+ "알려진 문제": {
+  "등록부에 없는 ID(본문 참조)": {},
+  "본문에서 안 쓰인 등록 ID": [
+   "BY_BR",
+   "BY_BW",
+   "S51_NP",
+   "S67_UNKNOWN"
+  ],
+  "who 없는 said": 0,
+  "who가 인물이 아닌 said": 2,
+  "well-formed": "통과"
+ },
+ "CIDOC CRM 트리플": 30780
+}
