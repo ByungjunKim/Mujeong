@@ -23,10 +23,10 @@ if (dense && V) {
   const emb = async q => (await ex('query: ' + q, { pooling: 'mean', normalize: true })).data;
   const dn = async q => { const v = await emb(q), s = new Array(V.n); for (let i = 0; i < V.n; i++) { let x = 0; for (let j = 0; j < V.d; j++) x += V.data[i * V.d + j] * v[j]; s[i] = x; } return s; };
   await report('dense (뜻, 브라우저와 같은 ONNX q8 질문 벡터)', async q => top(await dn(q)));
-  await report('hybrid (RRF 1 : 1)', async q => {
-    const rank = s => new Map([...s.entries()].sort((a, b) => b[1] - a[1]).slice(0, 50).map(([i], r) => [i, 1 / (60 + r)]));
-    const a = rank(await dn(q)), b = rank(Array.from(X.scores(q))), sc = new Array(chunks.length).fill(0);
-    for (const m of [a, b]) for (const [i, v] of m) sc[i] += v;
+  const rank = (s, w) => new Map([...s.entries()].sort((a, b) => b[1] - a[1]).slice(0, 50).map(([i], r) => [i, w / (60 + r)]));
+  for (const w of [1, 0.5, 0.3]) await report(`hybrid (RRF 뜻 1 : 글자 ${w})`, async q => {
+    const sc = new Array(chunks.length).fill(0);
+    for (const m of [rank(await dn(q), 1), rank(Array.from(X.scores(q)), w)]) for (const [i, v] of m) sc[i] += v;
     return top(sc);
   });
 }
