@@ -76,7 +76,13 @@ async function handleLlm(req, env, cors) {
   if (code) {
     const demo = await demoState(env);
     if (!demo) return json({ error: '시연 모드가 꺼져 있음' }, 403, cors);
-    if (!same(code, demo.code)) return json({ error: '접속 코드가 맞지 않음' }, 403, cors);
+    // 짧은 코드를 하나씩 대 보는 것을 막음: 10분에 20번 넘게 틀리면 그 10분 동안 시연 모드 호출을 모두 거절
+    const slot = 'codefail:' + Math.floor(Date.now() / 600000), fails = env.STATE ? Number(await env.STATE.get(slot)) || 0 : 0;
+    if (fails >= 20) return json({ error: '접속 코드를 여러 번 틀려 시연 모드가 잠시 잠김. 10분 뒤에 다시' }, 429, cors);
+    if (!same(code, demo.code)) {
+      if (env.STATE) await env.STATE.put(slot, String(fails + 1), { expirationTtl: 1200 });
+      return json({ error: '접속 코드가 맞지 않음' }, 403, cors);
+    }
     key = demo.key;
   } else if (/^Bearer\s+\S+/.test(auth)) key = auth.replace(/^Bearer\s+/, '');
   else return json({ error: 'API 키 또는 접속 코드가 필요함' }, 401, cors);
@@ -104,7 +110,7 @@ async function handleAdmin(req, env, cors) {
   if (b.action === 'on') {
     const key = String(b.key || '').trim(), code = String(b.code || '').trim(), hours = Number(b.hours) || 0;
     if (!/^sk-\S{10,}$/.test(key)) return json({ error: 'DeepSeek 키는 sk-로 시작하는 값' }, 400, cors);
-    if (code.length < 8 || code.length > 64) return json({ error: '접속 코드는 8–64글자' }, 400, cors);
+    if (code.length < 4 || code.length > 64) return json({ error: '접속 코드는 4–64글자' }, 400, cors);
     if (!(hours >= 0.5 && hours <= 72)) return json({ error: '켜 둘 시간은 0.5–72' }, 400, cors);
     const until = now + Math.round(hours * 3600);
     await env.STATE.put('demo', JSON.stringify({ key, code, until }), { expiration: until });
