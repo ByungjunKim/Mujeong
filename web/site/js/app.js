@@ -18,6 +18,16 @@ function renderStatus() {
     w.neo4j ? b('ok', 'Neo4j 켜짐: Cypher 질의 사용') : b('off', 'Neo4j 꺼짐: 브라우저 계산으로 대체', w.note),
     mode === 'own' ? b('ok', 'LLM: 내 API 키') : mode === 'demo' ? b('ok', 'LLM: 시연 모드') : b('warn', 'LLM: API 키 필요'),
   ].join('');
+  // 위쪽 띠: 시연 모드가 켜져 있으면 알리고, 키도 접속 코드도 없으면 바로 넣을 칸을 보임(확인을 누르면 닫힘)
+  const bar = $('#demo-bar'); bar.hidden = !w.demo;
+  if (w.demo) { bar.className = 'demo-bar' + (mode === 'demo' ? ' using' : ''); bar.textContent = mode === 'demo' ? '● 시연 모드 켜짐 · 접속 코드로 사용 중 (API 키 없이 쓰는 중)' : mode === 'own' ? '● 시연 모드 켜짐 · 지금은 내 API 키로 사용 중' : '● 시연 모드 켜짐 · 안내받은 접속 코드를 아래에 넣으면 API 키 없이 쓸 수 있음'; }
+  const kb = $('#key-bar'), want = mode === 'none' ? (w.demo ? 'code' : 'key') : '';
+  if (kb.dataset.want !== want) {
+    kb.dataset.want = want; kb.hidden = !want; $('#kb-input').value = '';
+    $('#kb-title').textContent = want === 'code' ? '시연 접속 코드' : 'DeepSeek API 키';
+    $('#kb-input').placeholder = want === 'code' ? '안내받은 코드' : 'sk-…';
+    $('#kb-hint').innerHTML = want === 'code' ? '내 API 키로 쓰려면 오른쪽 위 설정에서' : '키는 이 탭에만 두고 탭을 닫으면 지워짐 · <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">키 발급</a>';
+  }
   $('#demo-box').hidden = !w.demo;
   $('#admin-box').hidden = !(w.admin && new URLSearchParams(location.search).has('admin'));   // 주소 끝에 ?admin 을 붙였을 때만 보임
   $('#usage').textContent = S.usage.calls ? `이번 탭에서 호출 ${S.usage.calls}회 · 입력 ${(S.usage.miss + S.usage.hit).toLocaleString()} · 출력 ${S.usage.out.toLocaleString()} 토큰 · 어림 비용 $${cost().toFixed(4)} 이하(비싼 시간대 값으로 계산)` : '';
@@ -30,6 +40,11 @@ $$('.tabs button').forEach(btn => btn.onclick = () => {
 });
 $('#btn-settings').onclick = () => { $('#in-key').value = S.key; $('#in-code').value = S.code; renderStatus(); $('#settings').showModal(); };
 $('#btn-close').onclick = () => { setKey($('#in-key').value); setCode($('#in-code').value); $('#settings').close(); renderStatus(); };
+$('#key-bar').onsubmit = e => {
+  e.preventDefault(); const v = $('#kb-input').value.trim(); if (!v) return;
+  if ($('#key-bar').dataset.want === 'code') setCode(v); else setKey(v);
+  renderStatus();
+};
 $('#btn-eval').onclick = async () => {
   $('#eval-out').textContent = '재는 중…';
   const rows = await evalSearch();

@@ -51,7 +51,7 @@ export async function llm(messages, { temperature = 0.3, max_tokens = 900, json 
   if (json) body.response_format = { type: 'json_object' };
   const mode = llmMode(); let j;
   if (mode === 'none') throw new Error('DeepSeek API 키를 먼저 넣어 주세요(오른쪽 위 설정).');
-  if (mode === 'demo') j = await post(S.worker.url + '/llm', { 'X-Demo-Code': S.code }, body);
+  if (mode === 'demo') { try { j = await post(S.worker.url + '/llm', { 'X-Demo-Code': S.code }, body); } catch (e) { if (/접속 코드가 맞지/.test(e.message)) setCode(''); throw e; } }   // 틀린 코드는 지워서 위쪽 칸이 다시 나오게
   else {
     if (S.direct !== false) {
       try { j = await post(CONFIG.DEEPSEEK_URL, { Authorization: 'Bearer ' + S.key }, body); S.direct = true; }
