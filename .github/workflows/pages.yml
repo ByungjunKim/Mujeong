@@ -9,6 +9,11 @@ on:
   pull_request:
     paths: ['web/site/**', 'web/tools/**', 'graph/v3/**', 'rag/v3/**', 'rag/tools/**', '.github/workflows/pages.yml']
   workflow_dispatch:
+    inputs:
+      e2e:
+        description: '예시 질문을 실제 DeepSeek으로 끝까지 돌려 보기 (저장소 비밀 값 DEEPSEEK_API_KEY 사용, 1센트 안팎)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -75,6 +80,14 @@ jobs:
         run: |
           npm install --no-save --silent @huggingface/transformers@3.8.1
           { echo '### 검색 점검 (『무정』 질문 10개, 위 5개 문단)'; echo '```'; node web/tools/check_search.mjs "graph/$VER/" "$RAG/" --dense; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 예시 질문 끝까지 돌려 보기 (직접 실행하고 e2e를 켰을 때만)
+        if: github.event_name == 'workflow_dispatch' && inputs.e2e
+        continue-on-error: true
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          npm install --no-save --silent playwright@1.66.0 && npx playwright install --with-deps chromium > /dev/null
+          { echo '### 예시 질문 끝까지 (실제 DeepSeek · 임베딩 모델 · Worker)'; echo '```'; node web/tools/e2e_examples.cjs _site; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: 만든 벡터 꾸러미 남기기
         if: steps.rag.outputs.have == 'false'
         uses: actions/upload-artifact@v6
