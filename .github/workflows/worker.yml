@@ -1,5 +1,6 @@
 # Cloudflare Worker(web/worker)를 올리고 Neo4j 접속 정보를 Worker 비밀 값으로 넣음.
 # 필요한 저장소 비밀 값: CLOUDFLARE_API_TOKEN · CLOUDFLARE_ACCOUNT_ID · NEO4J_URI · NEO4J_USERNAME · NEO4J_PASSWORD (· NEO4J_DATABASE)
+# 페이지에서 시연 모드를 켜고 끄려면: DEMO_ADMIN_PASSWORD (12글자 이상)
 name: Worker 배포
 on:
   push:
@@ -27,14 +28,24 @@ jobs:
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::저장소 비밀 값 CLOUDFLARE_API_TOKEN · CLOUDFLARE_ACCOUNT_ID 가 필요함 (web/README.md 참고)"; exit 1; fi
       - run: npm install --no-save --silent wrangler@4
+      - name: 시연 모드 상태를 둘 KV 준비 (없으면 만들고, 그 ID를 설정에 붙임)
+        run: |
+          TITLE=mujeong-demo-state
+          find_id() { npx wrangler kv namespace list | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const n=a.find(x=>x.title===process.argv[1]||x.title.endsWith("-"+process.argv[1]));console.log(n?n.id:"")})' "$TITLE"; }
+          ID=$(find_id)
+          if [ -z "$ID" ]; then npx wrangler kv namespace create "$TITLE" > /dev/null; ID=$(find_id); fi
+          if [ -z "$ID" ]; then echo "::error::KV 네임스페이스를 만들지 못함(API 토큰에 Workers KV Storage 편집 권한이 있는지 확인)"; exit 1; fi
+          printf '\n[[kv_namespaces]]\nbinding = "STATE"\nid = "%s"\n' "$ID" >> wrangler.toml
       - run: npx wrangler deploy
-      - name: Neo4j 접속 정보 넣기
+      - name: Neo4j 접속 정보 · 운영자 비밀번호 넣기
         env:
           NEO4J_URI: ${{ secrets.NEO4J_URI }}
           NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
           NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
           NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
+          ADMIN_PASSWORD: ${{ secrets.DEMO_ADMIN_PASSWORD }}
         run: |
-          for name in NEO4J_URI NEO4J_USERNAME NEO4J_PASSWORD NEO4J_DATABASE; do
+          if [ -n "$ADMIN_PASSWORD" ] && [ "${#ADMIN_PASSWORD}" -lt 12 ]; then echo "::error::DEMO_ADMIN_PASSWORD는 12글자 이상으로 정하기"; exit 1; fi
+          for name in NEO4J_URI NEO4J_USERNAME NEO4J_PASSWORD NEO4J_DATABASE ADMIN_PASSWORD; do
             if [ -n "${!name}" ]; then printf '%s' "${!name}" | npx wrangler secret put "$name" > /dev/null && echo "$name 넣음"; else echo "$name 없음(건너뜀)"; fi
           done
