@@ -40,3 +40,9 @@ code { background: #f1ece1; padding: 1px 5px; border-radius: 4px; font-size: 13p
 .intro { background: #f4f0e7; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 0 0 14px; font-size: 14px; }
 .intro summary { color: var(--accent); font-weight: 600; }
 .intro ul { margin: 8px 0 2px; padding-left: 18px; } .intro li { margin: 4px 0; }
+
+.demo-bar { margin: 10px 0 0; padding: 8px 14px; border-radius: 8px; background: #fff3cd; border: 1px solid #e0b93f; color: #6b4e00; font-weight: 600; font-size: 14px; }
+.demo-bar.using { background: #e3f3e6; border-color: #8fc59b; color: #1d5a2b; }
+.key-bar { margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.key-bar input { flex: 1 1 220px; min-width: 0; }
+.key-bar[hidden], .demo-bar[hidden] { display: none; }
