@@ -112,17 +112,17 @@
     </ul>
   </details>
   <div class="row wrap">
-    <label class="inline"><input type="radio" name="cmp" value="cast" checked> 인물 비교</label>
-    <label class="inline"><input type="radio" name="cmp" value="time"> 시점 비교</label>
+    <label class="inline"><input type="radio" name="cmp" value="cast" checked> 인물 비교 <span class="hint">여러 인물에게 같은 질문</span></label>
+    <label class="inline"><input type="radio" name="cmp" value="time"> 시점 비교 <span class="hint">한 인물에게 여러 시점에서</span></label>
   </div>
-  <div id="cmp-cast"><div id="cast-box" class="checks"></div></div>
+  <div id="cmp-cast"><p class="hint">비교할 인물 고르기(최대 4명)</p><div id="cast-box" class="checks"></div></div>
   <div id="cmp-time" hidden class="row wrap">
-    <label>인물 <select id="sel-time"></select></label>
-    <label>시점(장, 쉼표로) <input id="in-chapters" value="30, 60, 100, 126"></label>
+    <label>대상 인물(한 명) <select id="sel-time"></select></label>
+    <label>비교할 시점(장 번호, 쉼표로 구분, 최대 4개) <input id="in-chapters" value="30, 60, 100, 126"></label>
   </div>
   <form id="f-compare" class="ask">
     <textarea id="q-compare" rows="2" placeholder="예: 혼인은 누구의 뜻으로 정해야 한다고 생각하십니까?"></textarea>
-    <div class="row"><span class="hint">고른 수만큼 호출(최대 4)</span><button type="submit">비교하기</button></div>
+    <div class="row"><span class="hint">고른 인물 또는 시점의 수만큼 호출(최대 4)</span><button type="submit">비교하기</button></div>
   </form>
   <div id="out-compare"></div>
 </section>
