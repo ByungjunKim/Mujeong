@@ -15,23 +15,27 @@ function corsFor(req, env) {
   return { ok, headers: ok ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Demo-Code', 'Access-Control-Max-Age': '86400', Vary: 'Origin' } : {} };
 }
 
-function neo4jUrl(env) {
-  if (!env.NEO4J_URI || !env.NEO4J_USERNAME || !env.NEO4J_PASSWORD) return null;
-  const host = env.NEO4J_URI.replace(/^[a-z0-9+]+:\/\//i, '').replace(/[:/].*$/, '');
-  return `https://${host}/db/${env.NEO4J_DATABASE || 'neo4j'}/query/v2`;
-}
+// 데이터베이스 이름: 정해 주지 않으면 'neo4j' → 주소의 첫 마디(인스턴스 ID) → 사용자 이름 순서로 있는 것을 찾아 기억함
+const neo4jHost = env => env.NEO4J_URI.replace(/^[a-z0-9+]+:\/\//i, '').replace(/[:/].*$/, '');
+let dbName = null;
 async function runCypher(env, statement, parameters = {}, ms = 15000) {
-  const url = neo4jUrl(env);
-  if (!url) return { ok: false, status: 503, error: 'Neo4j 접속 정보가 설정되지 않음' };
-  let r;
-  try {
-    r = await fetch(url, { method: 'POST', signal: AbortSignal.timeout(ms),
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: 'Basic ' + btoa(`${env.NEO4J_USERNAME}:${env.NEO4J_PASSWORD}`) },
-      body: JSON.stringify({ statement, parameters, accessMode: 'Read' }) });
-  } catch (e) { return { ok: false, status: 503, error: 'Neo4j에 닿지 않음(꺼져 있거나 멈춘 상태)' }; }
-  const j = await r.json().catch(() => null);
-  if (!r.ok || !j || j.errors?.length) return { ok: false, status: r.status >= 500 || !j ? 503 : 400, error: j?.errors?.[0]?.message || `Neo4j 응답 ${r.status}` };
-  return { ok: true, fields: j.data?.fields || [], values: j.data?.values || [] };
+  if (!env.NEO4J_URI || !env.NEO4J_USERNAME || !env.NEO4J_PASSWORD) return { ok: false, status: 503, error: 'Neo4j 접속 정보가 설정되지 않음' };
+  const host = neo4jHost(env), names = dbName ? [dbName] : [...new Set([env.NEO4J_DATABASE, 'neo4j', host.split('.')[0], env.NEO4J_USERNAME].filter(Boolean))];
+  let last = { ok: false, status: 503, error: 'Neo4j 데이터베이스를 찾지 못함' };
+  for (const db of names) {
+    let r;
+    try {
+      r = await fetch(`https://${host}/db/${db}/query/v2`, { method: 'POST', signal: AbortSignal.timeout(ms),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: 'Basic ' + btoa(`${env.NEO4J_USERNAME}:${env.NEO4J_PASSWORD}`) },
+        body: JSON.stringify({ statement, parameters, accessMode: 'Read' }) });
+    } catch (e) { return { ok: false, status: 503, error: 'Neo4j에 닿지 않음(꺼져 있거나 멈춘 상태)' }; }
+    const j = await r.json().catch(() => null);
+    if (j?.errors?.some(e => /DatabaseNotFound/.test(e.code || ''))) continue;
+    dbName = db;
+    if (!r.ok || !j || j.errors?.length) return { ok: false, status: r.status >= 500 || !j ? 503 : 400, error: j?.errors?.[0]?.message || `Neo4j 응답 ${r.status}` };
+    return { ok: true, fields: j.data?.fields || [], values: j.data?.values || [] };
+  }
+  return last;
 }
 
 let healthCache = { at: 0, neo4j: false };                 // 같은 Worker 인스턴스 안에서 30초 동안 다시 묻지 않음
