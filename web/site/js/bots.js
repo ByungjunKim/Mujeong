@@ -184,7 +184,7 @@ export function boundary(cid, message, until = null) {  // 질문에 이름이 �
     const m = meet.get(r.id), t = firstTalk(cid, r.id);
     if (!m) lines.push(`- ${r.name}: 작품에 나오지만 나와 같은 자리에 나온 적이 없음 → 직접 아는 사이가 아님`);
     else if (until != null && m.order > until) lines.push(`- ${r.name}: [${label(m.pid)}]에서 처음 함께 나옴 → 지금 시점에는 아직 만나지 않은 사람. 모른다고 답할 것`);
-    else if (t && (until == null || t.order <= until)) lines.push(`- ${r.name}: [${label(m.pid)}]에서 처음 함께 나오고 [${label(t.pid)}]에서 처음 말을 주고받음 → 아는 사이`);
+    else if (t && (until == null || t.order <= until)) lines.push(`- ${r.name}: ${t.order > m.order ? `[${label(m.pid)}]에서 처음 함께 나오고 ` : ''}[${label(t.pid)}]에서 처음 말을 주고받음 → 아는 사이`);
     else lines.push(`- ${r.name}: [${label(m.pid)}]에서 같은 문단에 함께 나오지만, 지금 시점까지 둘이 말을 주고받는 장면은 태깅에 없음${t ? `(처음 말을 주고받는 곳은 [${label(t.pid)}])` : ''} → 이름이나 소문으로 아는 것일 수 있음. 직접 만났다고 단정하지 말고 아래 자료에 있는 사실만 말할 것`);
   }
   return lines;
