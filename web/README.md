@@ -12,7 +12,7 @@
 | Cloudflare Worker | Neo4j 읽기 질의 중계(접속 정보 보관), 시연 모드일 때만 DeepSeek 호출 대행 | [`worker/`](worker/) |
 | Neo4j AuraDB | 그래프 v3 보관. Cypher 질의(Text2Cypher 포함) | [`tools/load_aura.py`](tools/load_aura.py)로 적재 |
 
-- 검색: 뜻(`multilingual-e5-small` 벡터) + 글자(2–3글자 조각 TF-IDF)를 순위 역수 합(RRF)으로 섞음. 질문 벡터는 브라우저에서 [transformers.js](https://huggingface.co/docs/transformers.js)로 계산(처음 한 번 모델 약 118MB를 받음). 모델을 받지 못하면 글자 검색만 씀
+- 검색: 뜻 검색(`multilingual-e5-small` 벡터). 질문 벡터는 브라우저에서 [transformers.js](https://huggingface.co/docs/transformers.js)로 계산(처음 한 번 모델 약 118MB를 받음). 모델을 받지 못하면 글자 검색(2–3글자 조각 TF-IDF)으로 대신함. 섞는 비율은 `W_SPARSE`
 - Neo4j가 켜져 있을 때: 말 많은 인물 · 함께 나오는 인물 · 누가 누구를 입에 올렸나는 Cypher로 세고, 도구에 없는 구조 질문은 Text2Cypher로 질의를 새로 씀
 - Neo4j가 꺼져 있을 때: 같은 CSV에서 브라우저가 도구 4개를 계산. Text2Cypher만 쓸 수 없고(원문 검색으로 대신 답함) 나머지는 그대로 작동
 - 화면 위쪽 표시줄에서 지금 상태(검색 방식 · Neo4j · LLM)를 볼 수 있음
@@ -36,7 +36,7 @@
 3. **Worker 올리기**: Cloudflare 무료 계정을 만들고, [API 토큰](https://dash.cloudflare.com/profile/api-tokens)을 'Edit Cloudflare Workers' 템플릿으로 발급. 저장소 Secrets에 `CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` 넣고 Actions → `Worker 배포` 실행
    - 실행 기록 끝에 나오는 주소(`https://mujeong-demo.<계정 이름>.workers.dev`)를 저장소 Settings → Secrets and variables → Actions → **Variables**에 `WORKER_URL`로 넣고 `시연 페이지 배포`를 다시 실행
    - Cloudflare에서 workers.dev 하위 주소를 아직 정하지 않았다면 대시보드의 Workers & Pages에서 먼저 정해야 할 수 있음
-4. **시연 모드 준비**(쓸 때만): 저장소 Secrets에 `DEEPSEEK_API_KEY`(시연용 키) · `DEMO_CODE`(8글자 이상의 접속 코드) 넣어 두기
+4. **시연 모드 준비**(쓸 때만): 저장소 Secrets에 `DEEPSEEK_API_KEY`(시연용 키) · `DEMO_CODE`(4글자 이상의 접속 코드) 넣어 두기
 
 ## 시연할 때
 1. 전날: Aura 콘솔에서 인스턴스가 Running인지 확인. 멈춰 있으면 Resume (Aura Free는 쓰기 질의가 3일 없으면 자동으로 멈추고, 멈춘 채 30일이 지나면 지워짐 → 지워졌으면 '처음 한 번 설치' 2번을 다시)
@@ -49,6 +49,7 @@
 - 쓰는 법: 시연 페이지 주소 끝에 `?admin`을 붙여 열고 → 설정 → '시연 모드 관리 (운영자)'에서 운영자 비밀번호 · 시연용 DeepSeek 키 · 접속 코드 · 켜 둘 시간을 넣고 '켜기'. 끝나면 '끄기'
 - 키는 Worker의 KV에만 들어가고 브라우저로 돌아오지 않음. 정한 시간이 지나면 KV가 스스로 지움(끄기를 잊어도 키가 남지 않음)
 - 끄기는 길어도 1분쯤 안에 모든 곳에 반영됨(KV가 퍼지는 시간)
+- 접속 코드는 4글자 이상. 짧은 코드를 하나씩 대 보는 것을 막으려고, 10분에 20번 넘게 틀린 코드가 들어오면 그 10분 동안 시연 모드 호출을 모두 거절함(이때는 맞는 코드를 가진 청중도 잠시 못 씀)
 - 운영자 비밀번호를 10분에 10번 틀리면 그 10분 동안 잠김(누가 일부러 잠가도 워크플로 방식은 쓸 수 있음)
 - 이 방식에서는 저장소 Secrets의 `DEEPSEEK_API_KEY` · `DEMO_CODE`가 필요 없음. 워크플로 방식(위)과 함께 두어도 됨
 - 시연 모드에서는 모델(`deepseek-flash`) · 출력 길이(1,000토큰 이하) · 입력 길이(60,000자 이하)를 Worker가 정함. 호출 횟수 상한은 없으므로 코드는 그 자리의 청중에게만 알리고 DeepSeek 쪽 잔액을 작게 두기
@@ -67,7 +68,7 @@ node web/tools/check_search.mjs graph/v3/          # 글자 검색 점검 (질�
 
 ## 확인한 것과 확인하지 못한 것 (2026-12-10)
 - 확인함(모의 LLM · 모의 Worker로 브라우저에서 실행): 데이터 읽기, 글자 검색(scikit-learn `TfidfVectorizer`와 점수 일치), 그래프 도구 4개의 값, 연구용 · 캐릭터 · 견주기 흐름, 답 검사, 시연 코드 · 방문자 키 경로, Worker의 읽기 전용 거름 · 접속 코드 · 만료 처리
-- 검색 점검(GitHub 러너, 브라우저와 같은 ONNX q8 질문 벡터 × PyTorch 문서 벡터, 『무정』 질문 10개의 위 5개 문단): 뜻만 9/10 · 글자만 7/10 · 섞기 1:1 6/10 · 1:0.5 7/10 · 1:0.3 7/10. 이 질문들에서는 뜻 검색만 쓰는 쪽이 가장 좋았음. 기본값은 1:0.3(`site/js/config.js`의 `W_SPARSE`, 0으로 두면 뜻 검색만). 질문 10개로 잰 값이라 참고용
+- 검색 점검(GitHub 러너, 브라우저와 같은 ONNX q8 질문 벡터 × PyTorch 문서 벡터, 『무정』 질문 10개의 위 5개 문단): 뜻만 9/10 · 글자만 7/10 · 섞기 1:1 6/10 · 1:0.5 7/10 · 1:0.3 7/10. 이 질문들에서는 뜻 검색만 쓰는 쪽이 가장 좋았음. 그래서 기본값은 뜻 검색만(`site/js/config.js`의 `W_SPARSE: 0`, 0보다 크게 두면 그 비율로 글자 검색을 섞음). 임베딩 모델을 받는 동안에는 첫 질문이 모델을 기다리고, 받지 못하면 글자 검색으로 대신하며 답에 알림을 붙임. 질문 10개로 잰 값이라 참고용
 - 확인하지 못함(만든 환경에서 해당 서비스에 접속할 수 없었음)
   - DeepSeek 실제 호출과 답의 품질, 브라우저에서 `api.deepseek.com`을 직접 부를 수 있는지(CORS). 막혀 있으면 Worker를 거치도록 해 둠 → Worker가 없으면 방문자 키로도 쓸 수 없음
   - Aura의 Query API(`/db/neo4j/query/v2`) 실제 응답, Worker 실제 배포, 워크플로 실제 실행

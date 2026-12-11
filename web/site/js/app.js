@@ -14,7 +14,7 @@ function renderStatus() {
   const mode = llmMode(), w = S.worker;
   $('#status').innerHTML = [
     D.ready ? b('ok', `그래프 ${CONFIG.VERSION}: 문단 ${D.P.length.toLocaleString()} · 발화 ${D.U.length.toLocaleString()} · 인물 ${D.PERSON.length}`) : b('warn', dataNote),
-    EMB.state === 'ready' ? b('ok', '검색: 뜻 + 글자', EMB.note) : EMB.state === 'loading' ? b('warn', EMB.note) : b('off', '검색: 글자만', EMB.note || D.ragNote || ''),
+    EMB.state === 'ready' ? b('ok', '검색: 뜻(임베딩)', EMB.note) : EMB.state === 'loading' ? b('warn', EMB.note) : b('off', '검색: 글자만', EMB.note || D.ragNote || ''),
     w.neo4j ? b('ok', 'Neo4j 켜짐: Cypher 질의 사용') : b('off', 'Neo4j 꺼짐: 브라우저 계산으로 대체', w.note),
     mode === 'own' ? b('ok', 'LLM: 내 API 키') : mode === 'demo' ? b('ok', 'LLM: 시연 모드') : b('warn', 'LLM: API 키 필요'),
   ].join('');

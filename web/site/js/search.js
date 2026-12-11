@@ -4,8 +4,12 @@ import { D } from './data.js';
 
 export const EMB = { state: 'off', note: '', extractor: null };      // off → loading → ready | failed
 
-export async function loadEmbedder(onState = () => {}) {
-  if (EMB.state === 'loading' || EMB.state === 'ready') return;
+let loading = null;
+export function loadEmbedder(onState = () => {}) { return loading || (loading = loadEmbedder1(onState)); }
+// 모델을 받는 중이면 끝날 때까지 기다림(첫 질문이 글자 검색만으로 답해지지 않게)
+export async function embedderSettled() { if (loading) await loading; return EMB.state === 'ready'; }
+async function loadEmbedder1(onState) {
+  if (EMB.state === 'ready') return;
   if (!D.V) { EMB.state = 'failed'; EMB.note = '벡터 꾸러미가 없어 임베딩 모델을 받지 않음'; onState(EMB); return; }
   EMB.state = 'loading'; EMB.note = '임베딩 모델 받는 중(처음 한 번, 약 118MB)'; onState(EMB);
   try {
@@ -76,9 +80,10 @@ export async function search(q, { k = 6, person = null, until = null, since = nu
   if (!idx.length) return [];
   const score = new Map(), qv = mode !== 'sparse' ? await embedQ(q) : null;
   if (qv && D.V) topIdx(idx, idx.map(i => dot(D.V, i, qv)), pool).forEach(([i], r) => score.set(i, (score.get(i) || 0) + 1 / (60 + r)));
-  if (mode !== 'dense' || !qv) {
+  if (!qv || (mode !== 'dense' && wSparse > 0)) {
     const s = X.scores(q);
-    topIdx(idx, idx.map(i => s[i]), pool).forEach(([i, v], r) => { if (v > 0) score.set(i, (score.get(i) || 0) + wSparse / (60 + r)); });
+    const w = qv ? wSparse : 1;
+    topIdx(idx, idx.map(i => s[i]), pool).forEach(([i, v], r) => { if (v > 0) score.set(i, (score.get(i) || 0) + w / (60 + r)); });
   }
   const hits = [], seen = new Set();
   for (const [i, sc] of [...score].sort((a, b) => b[1] - a[1])) {
@@ -108,7 +113,7 @@ export const GOLD_MJ = [['영채가 죽기로 마음먹고 남긴 편지에는 �
 
 export async function evalSearch() {
   const rows = [];
-  for (const [name, opt] of [['dense (뜻)', { mode: 'dense' }], ['sparse (글자)', { mode: 'sparse' }], ['hybrid (뜻 1 : 글자 1)', { wSparse: 1 }], ['hybrid (뜻 1 : 글자 0.3, 기본값)', { wSparse: 0.3 }]]) {
+  for (const [name, opt] of [['dense (뜻, 기본값)', { mode: 'dense' }], ['sparse (글자)', { mode: 'sparse' }], ['hybrid (뜻 1 : 글자 1)', { wSparse: 1 }], ['hybrid (뜻 1 : 글자 0.3)', { wSparse: 0.3 }]]) {
     if (opt.mode === 'dense' && EMB.state !== 'ready') { rows.push({ 방식: name, '정답 장을 찾은 질문': '모델 없음', '맞은 문단 합': '-' }); continue; }
     let found = 0, sum = 0;
     for (const [q, a, b] of GOLD_MJ) { const n = (await search(q, { k: 5, ...opt })).filter(h => a <= h.ch && h.ch <= b).length; found += n > 0; sum += n; }

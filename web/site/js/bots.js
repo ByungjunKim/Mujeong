@@ -1,7 +1,7 @@
 // 연구용 챗봇(계획 → 찾기 → 답하기 → 검사하기)과 캐릭터 챗봇(아는 것의 경계를 그래프로 계산). 14주차 실습 C 노트 6–7번을 『무정』 한 편에 맞춰 옮김.
 import { D, norm, label } from './data.js';
 import { S, llm } from './llm.js';
-import { search, pickUtterances } from './search.js';
+import { search, pickUtterances, embedderSettled, EMB } from './search.js';
 import { findPerson, toolSpeakers, toolWhoSaid, toolCooccur, toolTalkAbout, answerGraph, tableText } from './graph.js';
 
 const PLAN = `이광수의 장편소설 『무정』(1917)의 지식 그래프와 원문에 질문합니다. 질문을 읽고 JSON으로만 계획을 답합니다.
@@ -73,6 +73,8 @@ export async function researchBot(question, { k = 6, judge = true, onStep = () =
       note = 'Cypher로 답을 얻지 못해 원문 검색으로 답함' + (g.note ? ` (${g.note})` : '');
     } else note = 'Neo4j가 꺼져 있어 새 그래프 질의를 쓸 수 없음 → 원문 검색으로 답함';
   }
+  if (EMB.state === 'loading') onStep('임베딩 모델 받는 중(처음 한 번, 약 118MB)');
+  if (!(await embedderSettled())) note = [note, '임베딩 모델을 쓸 수 없어 글자 검색만으로 찾음 → 정확도가 낮을 수 있음'].filter(Boolean).join(' / ');
   onStep('원문 찾는 중');
   const hits = expand(await search(question, { k }));
   const ctx = hits.map(block).join('\n\n');
@@ -129,6 +131,7 @@ export async function layers(cid, message, until = null, k = 6, recent = true) {
   return { now, past, hear, scenes };
 }
 export async function characterBot(cid, message, { history = [], chapter = null, recent = true } = {}) {
+  await embedderSettled();
   const until = upto(chapter), c = card(cid, until), { now, past, hear, scenes } = await layers(cid, message, until, 6, recent), judge = boundary(cid, message, until);
   const when = chapter != null ? `${chapter}장까지` : '작품 끝까지';
   const system = `당신은 이광수의 소설 『무정』(1917)의 인물 '${c.이름}'입니다. 지금은 ${when}의 일을 겪은 시점입니다. 아래 자료에 근거해 1인칭으로, 작품 속 그 인물의 말투로 답합니다.

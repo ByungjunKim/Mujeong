@@ -7,7 +7,8 @@ export const CONFIG = {
   DEEPSEEK_URL: 'https://api.deepseek.com/chat/completions',
   MODEL: 'deepseek-flash',
   // 검색에서 글자(TF-IDF) 쪽 가중치. 2026-12-10 점검(질문 10개, 위 5개): 뜻만 9/10 · 1:1 6/10 · 1:0.5 7/10 · 1:0.3 7/10 · 글자만 7/10
-  W_SPARSE: 0.3,
+  // → 뜻 검색만 쓰는 0이 기본값. 임베딩 모델을 쓸 수 없을 때만 글자 검색으로 대신함
+  W_SPARSE: 0,
   EMBED_MODEL: 'Xenova/multilingual-e5-small',   // rag/ 벡터를 만든 intfloat/multilingual-e5-small의 ONNX 판
   TRANSFORMERS: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',
 };
