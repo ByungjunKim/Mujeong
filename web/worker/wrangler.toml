@@ -6,4 +6,5 @@ workers_dev = true
 
 [vars]
 # 이 Worker를 부를 수 있는 페이지 주소(쉼표로 여러 개). 브라우저의 다른 사이트에서 부르는 것을 막음.
-ALLOWED_ORIGINS = "https://byungjunkim.github.io"
+# 이 저장소의 Pages는 계정의 사용자 지정 도메인(byungjunkim.com)으로 열림
+ALLOWED_ORIGINS = "https://byungjunkim.com,https://www.byungjunkim.com,http://byungjunkim.com,http://www.byungjunkim.com,https://byungjunkim.github.io"

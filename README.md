@@ -50,7 +50,7 @@ Mujeong/
 - **그래프 v3** (2026-12-10): 아직 고치는 중인 통합본 v3의 커밋 43e1158에서 만든 그래프(노드 4,490 · 관계 16,902). 웹 시연용. v3을 동결하면 그 판으로 다시 만들기
 
 ## 웹 시연
-- 주소: <https://byungjunkim.github.io/Mujeong/> (GitHub Pages를 켠 뒤부터 열림)
+- 주소: <https://byungjunkim.com/Mujeong/> (GitHub Pages를 켠 뒤부터 열림)
 - 연구용 질의응답(계획 → 그래프 도구 · Cypher · 원문 검색 → 근거만으로 답하기 → 답 검사) · 캐릭터와 대화(시점 경계) · 인물 · 시점 견주기
 - 방문자가 자기 DeepSeek API 키를 넣어 쓰는 것이 기본. 저장소에는 어떤 키도 없음
 - Neo4j(AuraDB)는 켜져 있을 때만 쓰고, 꺼져 있으면 같은 CSV에서 브라우저가 계산
