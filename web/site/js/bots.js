@@ -156,16 +156,36 @@ export function meetings(cid) {                         // 나와 같은 문단�
   for (const p of mine) for (const o of D.personsIn.get(p.id) || []) if (o !== cid && !m.has(o)) m.set(o, { pid: p.id, order: p.order });
   MEET.set(cid, m); return m;
 }
+// 둘이 처음 말을 주고받은 곳: 한쪽이 소리 내어 말한 문단에 다른 쪽이 나오고, 그 앞뒤 두 문단 안에서 둘 다 말을 함
+const TALK = new Map(), SPOKE = new Map();
+function spoke(cid) {
+  if (!SPOKE.has(cid)) SPOKE.set(cid, new Set(D.U.filter(u => u.kind === '말' && u.who.includes(cid)).map(u => u.order)));
+  return SPOKE.get(cid);
+}
+export function firstTalk(a, b) {
+  const key = a < b ? a + '|' + b : b + '|' + a; if (TALK.has(key)) return TALK.get(key);
+  const sa = spoke(a), sb = spoke(b), near = (set, o) => [-2, -1, 0, 1, 2].some(d => set.has(o + d));
+  const inA = new Set([...(D.parasOf.get(a) || [])].map(id => D.PID.get(id)?.order)), inB = new Set([...(D.parasOf.get(b) || [])].map(id => D.PID.get(id)?.order));
+  const cand = [...sa].filter(o => inB.has(o)).concat([...sb].filter(o => inA.has(o))).filter(o => near(sa, o) && near(sb, o)).sort((x, y) => x - y);
+  const r = cand.length ? { pid: D.BYORDER.get(cand[0]).id, order: cand[0] } : null;
+  TALK.set(key, r); return r;
+}
+// 여러 인물이 함께 쓰는 별칭(선생 · 처녀 등)과 '어떤 사람' 같은 막연한 별칭은 이름 찾기에 쓰지 않음
+let ALIAS = null;
+function namesOf(r) {
+  if (!ALIAS) { ALIAS = new Map(); for (const p of D.PERSON) for (const a of new Set(p.aliases.split('|').map(norm))) if (a) ALIAS.set(a, (ALIAS.get(a) || 0) + 1); }
+  return [norm(r.name), ...r.aliases.split('|').filter(a => !/^(어떤|한|그|이|저)\s/.test(a.trim())).map(norm).filter(a => ALIAS.get(a) === 1)].filter(x => x.length >= 2);
+}
 export function boundary(cid, message, until = null) {  // 질문에 이름이 나온 인물마다 '아는 사이인가'를 판정
   const meet = meetings(cid), nm = norm(message), lines = [];
   for (const r of D.PERSON) {
     if (r.id === cid) continue;
-    const names = [r.name, ...r.aliases.split('|')].map(norm).filter(x => x.length >= 2);
-    if (!names.some(x => nm.includes(x))) continue;
-    const m = meet.get(r.id);
+    if (!namesOf(r).some(x => nm.includes(x))) continue;
+    const m = meet.get(r.id), t = firstTalk(cid, r.id);
     if (!m) lines.push(`- ${r.name}: 작품에 나오지만 나와 같은 자리에 나온 적이 없음 → 직접 아는 사이가 아님`);
     else if (until != null && m.order > until) lines.push(`- ${r.name}: [${label(m.pid)}]에서 처음 함께 나옴 → 지금 시점에는 아직 만나지 않은 사람. 모른다고 답할 것`);
-    else lines.push(`- ${r.name}: [${label(m.pid)}]에서 처음 함께 나옴 → 아는 사이`);
+    else if (t && (until == null || t.order <= until)) lines.push(`- ${r.name}: ${t.order > m.order ? `[${label(m.pid)}]에서 처음 함께 나오고 ` : ''}[${label(t.pid)}]에서 처음 말을 주고받음 → 아는 사이`);
+    else lines.push(`- ${r.name}: [${label(m.pid)}]에서 같은 문단에 함께 나오지만, 지금 시점까지 둘이 말을 주고받는 장면은 태깅에 없음${t ? `(처음 말을 주고받는 곳은 [${label(t.pid)}])` : ''} → 이름이나 소문으로 아는 것일 수 있음. 직접 만났다고 단정하지 말고 아래 자료에 있는 사실만 말할 것`);
   }
   return lines;
 }
