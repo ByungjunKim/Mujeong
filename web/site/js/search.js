@@ -6,7 +6,7 @@ export const EMB = { state: 'off', note: '', extractor: null };      // off → 
 
 let loading = null;
 export function loadEmbedder(onState = () => {}) { return loading || (loading = loadEmbedder1(onState)); }
-// 모델을 받는 중이면 끝날 때까지 기다림(첫 질문이 글자 검색만으로 답해지지 않게)
+// 모델을 받는 중이면 끝날 때까지 기다림(첫 질문이 문자열 검색만으로 답해지지 않게)
 export async function embedderSettled() { if (loading) await loading; return EMB.state === 'ready'; }
 async function loadEmbedder1(onState) {
   if (EMB.state === 'ready') return;
@@ -20,7 +20,7 @@ async function loadEmbedder1(onState) {
     });
     EMB.state = 'ready'; EMB.note = 'E5-small (브라우저에서 실행)';
   } catch (e) {
-    EMB.state = 'failed'; EMB.note = '임베딩 모델을 받지 못함 → 글자 검색만 사용 (' + String(e.message || e).slice(0, 80) + ')';
+    EMB.state = 'failed'; EMB.note = '임베딩 모델을 받지 못함 → 문자열 검색만 사용 (' + String(e.message || e).slice(0, 80) + ')';
   }
   onState(EMB);
 }

@@ -14,7 +14,7 @@ function renderStatus() {
   const mode = llmMode(), w = S.worker;
   $('#status').innerHTML = [
     D.ready ? b('ok', `그래프 ${CONFIG.VERSION}: 문단 ${D.P.length.toLocaleString()} · 발화 ${D.U.length.toLocaleString()} · 인물 ${D.PERSON.length}`) : b('warn', dataNote),
-    EMB.state === 'ready' ? b('ok', '검색: 뜻(임베딩)', EMB.note) : EMB.state === 'loading' ? b('warn', EMB.note) : b('off', '검색: 글자만', EMB.note || D.ragNote || ''),
+    EMB.state === 'ready' ? b('ok', '검색: 의미 검색(임베딩)', EMB.note) : EMB.state === 'loading' ? b('warn', EMB.note) : b('off', '검색: 문자열 검색만', EMB.note || D.ragNote || ''),
     w.neo4j ? b('ok', 'Neo4j 켜짐: Cypher 질의 사용') : b('off', 'Neo4j 꺼짐: 브라우저 계산으로 대체', w.note),
     mode === 'own' ? b('ok', 'LLM: 내 API 키') : mode === 'demo' ? b('ok', 'LLM: 시연 모드') : b('warn', 'LLM: API 키 필요'),
   ].join('');
@@ -50,7 +50,7 @@ $('#key-bar').onsubmit = e => {
   renderStatus(); toast('반영함 · ' + modeText());
 };
 $('#btn-eval').onclick = async () => {
-  $('#eval-out').textContent = '재는 중…';
+  $('#eval-out').textContent = '점검 중…';
   const rows = await evalSearch();
   $('#eval-out').innerHTML = tableHTML({ cols: Object.keys(rows[0]), rows }) + '<p class="hint">질문 10개마다 위 5개 문단 가운데 정답 장 범위에 든 문단을 셈.</p>';
 };
@@ -79,12 +79,12 @@ $$('#ex-research button').forEach(b => b.onclick = () => { $('#q-research').valu
 
 function researchHTML(q, o) {
   const chk = Object.entries(o.검사 || {}).map(([k, v]) => `<li class="${v.length && k !== '문장 판정' ? 'bad' : ''}">${esc(k)}: ${v.length ? (k === '문장 판정' ? '<ul>' + v.map(x => `<li class="${/근거 없음/.test(x) ? 'bad' : ''}">${esc(x)}</li>`).join('') + '</ul>' : esc(v.join(' / '))) : '없음'}</li>`).join('');
-  return `<div class="q">${esc(q)}</div><div class="path">길: ${esc(o.길)}</div>
+  return `<div class="q">${esc(q)}</div><div class="path">경로: ${esc(o.길)}</div>
     ${o.알림 ? `<div class="note">${esc(o.알림)}</div>` : ''}
     <div class="answer">${esc(o.답)}</div>
     ${chk ? `<details open class="check"><summary>검사</summary><ul>${chk}</ul></details>` : ''}
     ${o.표 ? `<details open><summary>그래프에서 센 표</summary>${tableHTML(o.표)}${o.cypher ? `<pre>${esc(o.cypher)}</pre>` : ''}</details>` : ''}
-    ${o.근거 ? `<details><summary>모델에 넘긴 근거 (문단 ${o.hits.length}개)</summary><pre>${esc(o.근거)}</pre></details>` : ''}`;
+    ${o.근거 ? `<details><summary>모델에 제공한 근거 (문단 ${o.hits.length}개)</summary><pre>${esc(o.근거)}</pre></details>` : ''}`;
 }
 $('#f-research').onsubmit = e => {
   e.preventDefault(); const q = $('#q-research').value.trim(); if (!q) return;
@@ -120,7 +120,7 @@ $('#f-char').onsubmit = e => {
       needReady(); const o = await characterBot(cid, q, { history, chapter: chapter(), recent: $('#recent').checked });
       history.push({ role: 'user', content: q }, { role: 'assistant', content: o.답 });
       d.innerHTML = `<div class="who">${esc(name)} · ${esc($('#ch-label').textContent)}</div><div class="answer">${esc(o.답)}</div><div class="meta">${esc(o['넘긴 자료'])}</div>
-        <details><summary>경계 판정 · 넘긴 자료 보기</summary><pre>${esc(o['경계 판정'].join('\n') || '(질문에 작품 속 다른 인물의 이름이 없음)')}</pre><pre>${esc(o.system)}</pre></details>`;
+        <details><summary>경계 판정 · 제공한 자료 보기</summary><pre>${esc(o['경계 판정'].join('\n') || '(질문에 작품 속 다른 인물의 이름이 없음)')}</pre><pre>${esc(o.system)}</pre></details>`;
     } catch (err) { d.innerHTML = `<div class="err">${esc(err.message)}</div>`; }
   });
 };

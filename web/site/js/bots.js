@@ -70,7 +70,7 @@ export async function verify(answer, hits, judge = true) {
   const evidence = norm(hits.map(h => h.text + ' ' + (h.said || []).map(x => x[2]).join(' ')).join(' '));
   const cited = [...new Set([...answer.matchAll(/\[(\d+장-\d+)\]/g)].map(m => m[1]))];
   const quotes = [...answer.matchAll(/[“"]([^”"]{6,})[”"]/g)].map(m => m[1]);
-  const out = { '넘겨주지 않은 근거 표시': cited.filter(c => !allowed.has(c)).sort(), '원문에 없는 따옴표 인용': quotes.filter(q => !evidence.includes(norm(q))) };
+  const out = { '제공되지 않은 근거 인용': cited.filter(c => !allowed.has(c)).sort(), '원문에 없는 따옴표 인용': quotes.filter(q => !evidence.includes(norm(q))) };
   if (judge && hits.length && !notFound(answer)) {
     try {
       const j = await llm([{ role: 'system', content: '답의 문장마다 [근거]가 그 내용을 뒷받침하는지 판정합니다. JSON으로만: {"문장": [{"n": 1, "판정": "뒷받침" | "일부" | "근거 없음", "까닭": "한 줄"}]}' },
@@ -109,7 +109,7 @@ export async function researchBot(question, { k = 8, judge = true, onStep = () =
     } else note = 'Neo4j가 꺼져 있어 새 그래프 질의를 쓸 수 없음 → 원문 검색으로 답함';
   }
   if (EMB.state === 'loading') onStep('임베딩 모델 받는 중(처음 한 번, 약 118MB)');
-  if (!(await embedderSettled())) note = [note, '임베딩 모델을 쓸 수 없어 글자 검색만으로 찾음 → 정확도가 낮을 수 있음'].filter(Boolean).join(' / ');
+  if (!(await embedderSettled())) note = [note, '임베딩 모델을 쓸 수 없어 문자열 검색만으로 찾음 → 정확도가 낮을 수 있음'].filter(Boolean).join(' / ');
   onStep('원문 찾는 중');
   const more = (Array.isArray(plan.queries) ? plan.queries : []).filter(q => typeof q === 'string' && q.trim() && q.trim() !== question).slice(0, 2);
   let hits = expand(await searchMany([question, ...more], k)), ctx = hits.map(block).join('\n\n'), way = 'search · 원문 검색';
@@ -213,7 +213,7 @@ ${scenes.map(block).join('\n') || '(없음)'}
 - 서너 문장으로 답합니다. 작품 속 사실을 말할 때만 끝에 (${scenes.length ? label(scenes[0].pid) : '장-문단'})처럼 근거를 붙입니다.
 - 사용자가 연기를 그만두라고 하면 그만둡니다.`;
   const answer = await llm([{ role: 'system', content: system }, ...history.slice(-6), { role: 'user', content: message }], { temperature: 0.7, max_tokens: 450 });
-  return { 답: answer, '경계 판정': judge, '넘긴 자료': `요즘의 말 ${now.length} · 지난 말 ${past.length} · 들은 말 ${hear.length} · 장면 ${scenes.length}`, system };
+  return { 답: answer, '경계 판정': judge, '넘긴 자료': `최근 발화 ${now.length} · 이전 발화 ${past.length} · 들은 말 ${hear.length} · 장면 ${scenes.length}`, system };
 }
 export function castList(min = 15) {                    // 발화가 15개 이상인 인물
   const c = new Map();
