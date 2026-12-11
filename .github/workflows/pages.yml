@@ -14,6 +14,10 @@ on:
         description: '예시 질문을 실제 DeepSeek으로 끝까지 돌려 보기 (저장소 비밀 값 DEEPSEEK_API_KEY 사용, 1센트 안팎)'
         type: boolean
         default: false
+      e2e_research:
+        description: 'e2e에서 연구용 질문도 돌리기 (false면 캐릭터 · 비교만)'
+        type: boolean
+        default: true
 permissions:
   contents: read
 concurrency:
@@ -85,6 +89,7 @@ jobs:
         continue-on-error: true
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          E2E_RESEARCH: ${{ inputs.e2e_research }}
         run: |
           npm install --no-save --silent playwright@1.66.0 && npx playwright install --with-deps chromium > /dev/null
           { echo '### 예시 질문 끝까지 (실제 DeepSeek · 임베딩 모델 · Worker)'; echo '```'; node web/tools/e2e_examples.cjs _site; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
