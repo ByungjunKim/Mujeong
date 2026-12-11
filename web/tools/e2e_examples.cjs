@@ -26,13 +26,33 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
     return { 자료: D.ready, 임베딩: ok ? EMB.state : '못 받음', Worker: JSON.stringify(S.worker).replace(/https:\/\/[^"]+/, '(주소)') };
   });
   console.log('상태:', JSON.stringify(st));
+  const gold = await p.evaluate(async () => (await import('./js/search.js')).GOLD_MJ), rows = [];
+  const run = (q, opt) => p.evaluate(async ([q, opt]) => {
+    const { researchBot } = await import('./js/bots.js'), { label } = await import('./js/data.js'), { S } = await import('./js/llm.js');
+    const t0 = performance.now(), c0 = S.usage.calls, i0 = S.usage.miss + S.usage.hit, h0 = S.usage.hit;
+    try { const r = await researchBot(q, opt); return { 길: r.길, 알림: r.알림 || '', 답: r.답, 검사: r.검사, 근거: (r.hits || []).map(h => label(h.pid)).join(' '), cypher: r.cypher || '', 직접호출: S.direct,
+      초: +((performance.now() - t0) / 1000).toFixed(1), 호출: S.usage.calls - c0, 입력토큰: S.usage.miss + S.usage.hit - i0, 캐시토큰: S.usage.hit - h0 }; }
+    catch (e) { return { 오류: e.message }; }
+  }, [q, opt]);
+  const brief = (q, o) => {                                                  // 정답 장(느슨한 범위)의 문단이 근거에 몇 개 들어갔는지, 문장 판정
+    const g = gold.find(x => x[0] === q), n = g ? (o.근거 || '').split(' ').filter(l => { const c = +l.split('장')[0]; return g[1] <= c && c <= g[2]; }).length : null;
+    const v = (o.검사 || {})['문장 판정'] || [];
+    return { 정답장문단: n, 초: o.초, 호출: o.호출, 입력토큰: o.입력토큰, 캐시토큰: o.캐시토큰, 못찾음: /찾지 못했습니다/.test(o.답 || '') && (o.답 || '').length < 60, 뒷받침: `${v.filter(x => / 뒷받침$/.test(x)).length}/${v.length}`, 길: o.길 };
+  };
   for (const q of (process.env.E2E_RESEARCH === 'false' && !qs.length ? [] : list)) {
-    const o = await p.evaluate(async q => {
-      const { researchBot } = await import('./js/bots.js'), { label } = await import('./js/data.js'), { S } = await import('./js/llm.js');
-      try { const r = await researchBot(q, {}); return { 길: r.길, 알림: r.알림 || '', 답: r.답, 검사: r.검사, 근거: (r.hits || []).map(h => label(h.pid)).join(' '), cypher: r.cypher || '', 직접호출: S.direct }; }
-      catch (e) { return { 오류: e.message }; }
-    }, q);
+    const o = await run(q, {});
     console.log(`\n■ ${q}`); for (const [k, v] of Object.entries(o)) if (v !== '' && v != null) console.log(`  ${k}: ${typeof v === 'string' ? v.replace(/\n/g, '\n      ') : JSON.stringify(v)}`);
+    if (o.길 && o.길.startsWith('search') && process.env.E2E_COMPARE !== '0') {      // 같은 질문을 장 색인 없이(이전 방식) 한 번 더
+      const old = await run(q, { pick: false });
+      console.log(`  (이전 방식) 길: ${old.길 || old.오류}\n  (이전 방식) 답: ${(old.답 || '').replace(/\n/g, ' ')}`);
+      rows.push([q, brief(q, old), brief(q, o)]);
+    }
+  }
+  if (rows.length) {
+    console.log('\n===== 장 색인 전후 (원문 검색으로 답한 질문) =====');
+    for (const [q, a, b] of rows) console.log(`- ${q}\n    이전: ${JSON.stringify(a)}\n    이후: ${JSON.stringify(b)}`);
+    const sum = (i, k) => rows.reduce((s, r) => s + (r[i][k] || 0), 0), n = rows.length, gq = rows.filter(r => r[1].정답장문단 != null);
+    for (const [name, i] of [['이전', 1], ['이후', 2]]) console.log(`${name}: 질문 ${n}개 · 평균 ${(sum(i, '초') / n).toFixed(1)}초 · 평균 호출 ${(sum(i, '호출') / n).toFixed(1)} · 평균 입력 ${Math.round(sum(i, '입력토큰') / n)}토큰(캐시 ${Math.round(sum(i, '캐시토큰') / n)}) · 못 찾음 ${rows.filter(r => r[i].못찾음).length} · 정답 장이 근거에 든 질문 ${gq.filter(r => r[i].정답장문단 > 0).length}/${gq.length} · 정답 장 문단 합 ${gq.reduce((s, r) => s + r[i].정답장문단, 0)}`);
   }
   if (!qs.length && process.env.E2E_CHARACTER !== '0') {                     // 캐릭터와 대화 · 인물 비교 · 시점 비교
     const P = { 형식: '이형식', 영채: '박영채', 선형: '김선형', 병욱: '김병욱', 우선: '신우선' };

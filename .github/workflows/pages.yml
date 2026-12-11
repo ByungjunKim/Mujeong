@@ -68,6 +68,7 @@ jobs:
           cp -r web/site/. _site/
           cp graph/$VER/*.csv graph/$VER/MANIFEST.json _site/data/graph/
           cp "$RAG"/*.npy "$RAG"/MANIFEST.json _site/data/rag/
+          if [ -f "web/data/chapter_notes_$VER.json" ]; then cp "web/data/chapter_notes_$VER.json" _site/data/rag/chapter_notes.json; fi   # 장 요약 색인(장 고르기용)
           python3 - <<'PY'
           import gzip, json, os, re
           chunks = json.load(gzip.open(os.environ["RAG"] + "/chunks.json.gz", "rt", encoding="utf-8"))
