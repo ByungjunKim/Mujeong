@@ -4,7 +4,7 @@ import { CONFIG } from './config.js';
 export const S = {
   key: sessionStorage.getItem('mj_key') || '',        // 방문자 키: 탭을 닫으면 사라짐. 저장소 · 서버에 보내 두지 않음
   code: sessionStorage.getItem('mj_code') || '',      // 시연 접속 코드
-  worker: { url: CONFIG.WORKER_URL.replace(/\/$/, ''), ok: false, neo4j: false, demo: false, note: '' },
+  worker: { url: CONFIG.WORKER_URL.replace(/\/$/, ''), ok: false, neo4j: false, demo: false, admin: false, note: '' },
   direct: null,                                       // 브라우저 → DeepSeek 직접 호출이 되는지 (null = 아직 모름)
   usage: { calls: 0, miss: 0, hit: 0, out: 0 },
 };
@@ -18,9 +18,17 @@ export async function checkWorker() {
   try {
     const r = await fetch(w.url + '/health', { signal: AbortSignal.timeout(20000) });
     const j = await r.json();
-    Object.assign(w, { ok: true, neo4j: !!j.neo4j, demo: !!j.demo, note: j.note || '' });
+    Object.assign(w, { ok: true, neo4j: !!j.neo4j, demo: !!j.demo, admin: !!j.admin, note: j.note || '' });
   } catch (e) { Object.assign(w, { ok: false, neo4j: false, demo: false, note: 'Worker에 닿지 않음' }); }
   return w;
+}
+
+// 운영자: 시연 모드 켜기 · 끄기 · 상태. 비밀번호와 키는 이 호출에만 쓰고 브라우저에 저장하지 않음
+export async function adminDemo(password, body) {
+  const r = await fetch(S.worker.url + '/admin/demo', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Password': password }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ('요청 실패 ' + r.status));
+  return j;
 }
 
 export async function cypher(statement, parameters = {}) {     // Neo4j 읽기 질의 → [{열: 값}]

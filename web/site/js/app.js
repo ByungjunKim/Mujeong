@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { D, loadData } from './data.js';
-import { S, setKey, setCode, checkWorker, llmMode, cost } from './llm.js';
+import { S, setKey, setCode, checkWorker, llmMode, cost, adminDemo } from './llm.js';
 import { EMB, loadEmbedder, buildSparse, evalSearch } from './search.js';
 import { researchBot, characterBot, card, castList } from './bots.js';
 
@@ -19,6 +19,7 @@ function renderStatus() {
     mode === 'own' ? b('ok', 'LLM: 내 API 키') : mode === 'demo' ? b('ok', 'LLM: 시연 모드') : b('warn', 'LLM: API 키 필요'),
   ].join('');
   $('#demo-box').hidden = !w.demo;
+  $('#admin-box').hidden = !(w.admin && new URLSearchParams(location.search).has('admin'));   // 주소 끝에 ?admin 을 붙였을 때만 보임
   $('#usage').textContent = S.usage.calls ? `이번 탭에서 호출 ${S.usage.calls}회 · 입력 ${(S.usage.miss + S.usage.hit).toLocaleString()} · 출력 ${S.usage.out.toLocaleString()} 토큰 · 어림 비용 $${cost().toFixed(4)} 이하(비싼 시간대 값으로 계산)` : '';
 }
 
@@ -33,6 +34,17 @@ $('#btn-eval').onclick = async () => {
   $('#eval-out').textContent = '재는 중…';
   const rows = await evalSearch();
   $('#eval-out').innerHTML = tableHTML({ cols: Object.keys(rows[0]), rows }) + '<p class="hint">질문 10개마다 위 5개 문단 가운데 정답 장 범위에 든 문단을 셈.</p>';
+};
+
+// 운영자: 시연 모드 관리
+for (const action of ['on', 'off', 'status']) $('#ad-' + action).onclick = async () => {
+  const out = $('#ad-out'); out.textContent = '요청 중…';
+  try {
+    const j = await adminDemo($('#ad-pw').value, action === 'on' ? { action, key: $('#ad-key').value, code: $('#ad-code').value, hours: Number($('#ad-hours').value) } : { action });
+    out.textContent = j.demo ? `시연 모드 켜짐. ${new Date(j.until * 1000).toLocaleString('ko-KR')}에 자동으로 꺼지고 키가 지워짐.` + (j.source === 'workflow' ? ' (GitHub 워크플로로 켠 상태라 끄기도 워크플로에서)' : '') : '시연 모드 꺼짐. Worker에 시연용 키 없음.';
+    if (action === 'on') $('#ad-key').value = '';
+    await checkWorker(); renderStatus();
+  } catch (e) { out.textContent = '실패: ' + e.message; }
 };
 
 async function busy(form, fn) {
