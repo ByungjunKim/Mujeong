@@ -22,6 +22,7 @@
   <span class="hint" id="kb-hint"></span>
 </form>
 <div id="status" class="status"></div>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <dialog id="settings">
   <h2>설정</h2>
@@ -47,7 +48,7 @@
   <details><summary>검색 점검 (질문 10개로 재 보기)</summary>
     <button id="btn-eval" class="ghost">재 보기</button><div id="eval-out"></div>
   </details>
-  <div class="row end"><button id="btn-close">닫기</button></div>
+  <div class="row end"><button type="button" class="ghost" id="btn-cancel">취소</button><button type="button" id="btn-close">확인</button></div>
 </dialog>
 
 <nav class="tabs">
