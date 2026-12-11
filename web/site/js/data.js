@@ -86,9 +86,11 @@ export async function loadData(onStep = () => {}) {
   } catch (e) {
     ragNote = '벡터 꾸러미 없음 → 글자 검색만 사용'; V = VU = null;
   }
+  let NOTES = null;                                      // 장 요약 색인(있으면): 질문이 가리키는 장을 고르는 데만 씀
+  try { const r = await fetch(CONFIG.RAG + 'chapter_notes.json'); if (r.ok) { const j = await r.json(); NOTES = new Map(Object.entries(j).filter(([k, v]) => /^\d+$/.test(k) && v.summary).map(([k, v]) => [+k, v])); if (!NOTES.size) NOTES = null; } } catch (e) { NOTES = null; }
   if (!chunks) chunks = P.map(p => ({ pid: p.id, ch: p.chapter, order: p.order, part: 1, parts: 1, text: p.text }));
   for (const c of chunks) { c.person_ids = personsIn.get(c.pid) || []; c.persons = c.person_ids.map(i => NAME.get(i) || i); }
-  Object.assign(D, { ready: true, P, U, PERSON, NAME, PID, BYORDER, MENTION, parasOf, personsIn, refersTo, usIn, chunks, V, VU, ragNote, MANIFEST,
+  Object.assign(D, { ready: true, P, U, PERSON, NAME, PID, BYORDER, MENTION, parasOf, personsIn, refersTo, usIn, chunks, V, VU, ragNote, MANIFEST, NOTES,
                      maxOrder: P[P.length - 1].order, maxChapter: Math.max(...P.map(p => p.chapter)) });
   return D;
 }

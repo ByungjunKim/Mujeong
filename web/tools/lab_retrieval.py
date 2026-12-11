@@ -28,7 +28,7 @@ def summarize(c):
             err = type(e).__name__; time.sleep(3 * (t + 1))
     return c, {"summary": "", "keywords": [], "error": err}
 
-if NOTES and os.path.exists(NOTES): notes = {int(k): v for k, v in json.load(open(NOTES, encoding="utf-8")).items()}
+if NOTES and os.path.exists(NOTES): notes = {int(k): v for k, v in json.load(open(NOTES, encoding="utf-8")).items() if k.isdigit()}
 else:
     with cf.ThreadPoolExecutor(8) as ex: notes = dict(ex.map(summarize, CH))
     print("===NOTES-BEGIN==="); print(json.dumps({str(c): notes[c] for c in CH}, ensure_ascii=False)); print("===NOTES-END===")

@@ -7,11 +7,26 @@ import { findPerson, toolSpeakers, toolWhoSaid, toolCooccur, toolTalkAbout, answ
 const PLAN = `이광수의 장편소설 『무정』(1917)의 지식 그래프와 원문에 질문합니다. 질문을 읽고 JSON으로만 계획을 답합니다.
 {"route": "tool" | "graph" | "search", "tool": "speakers | who_said | cooccur | talk_about | 빈 글자",
  "person": "중심 인물 이름 또는 빈 글자", "other": "두 번째 인물 이름 또는 빈 글자", "quote": "누가 한 말인지 묻는 그 말 또는 빈 글자",
- "queries": ["route가 search일 때만: 같은 것을 찾는 다른 검색 문장 최대 2개. 원문에 나올 법한 낱말(유서 · 편지 · 장소 · 인물 이름 등)로 바꿔 쓰기. 질문에 없는 사실을 지어 넣지 않기"]}
+ "queries": ["route가 search일 때만: 같은 것을 찾는 다른 검색 문장 최대 2개. 원문에 나올 법한 낱말(유서 · 편지 · 장소 · 인물 이름 등)로 바꿔 쓰기. 질문에 없는 사실을 지어 넣지 않기"]CHAPTERS}
 - tool: 아래 네 도구 가운데 하나로 세어서 답할 수 있는 질문
   speakers(말이 많은 인물) · who_said(이 말을 누가 했나) · cooccur(person과 자주 함께 나오는 인물) · talk_about(person이 other를 입에 올린 말)
 - graph: 개수 · 순위 · 몇 장에 나오나 · 장소 · 단체처럼 세어서 답하지만 네 도구에 없는 질문 (그래프 질의를 새로 써야 하는 질문)
 - search: 장면 · 주제 · 생각 · 묘사처럼 원문을 읽어야 답하는 질문`;
+const PLAN_CH = `,
+ "chapters": [route가 search일 때만: 위 [장 색인]을 보고 답이 적혀 있을 장 번호를 가능성이 높은 순서로 최대 3개. 편지 · 연설 · 노래의 내용을 물으면 그것이 실제로 읽히거나 말해지는 장. 짐작이 안 되면 빈 배열]`;
+let DIGEST = null;                                       // 장 색인: 늘 같은 글을 맨 앞에 두어 DeepSeek 캐시에 걸리게 함
+const digest = () => DIGEST ??= D.NOTES ? '[장 색인] 『무정』 126장의 장별 요약입니다. 장을 고르는 데만 쓰고, 여기 적힌 내용으로 답하지 않습니다.\n' +
+  [...D.NOTES].sort((a, b) => a[0] - b[0]).map(([c, v]) => `${c}장: ${v.summary} (${(v.keywords || []).join(', ')})`).join('\n') + '\n\n' : '';
+// 고른 장을 통째로 읽기(한 장은 1,850~3,455자). 이미 찾은 문단은 빼고, 모두 합쳐 budget 자까지
+export function readChapters(chs, have, budget = 10000) {
+  const out = []; let n = 0;
+  for (const c of chs) for (const q of D.P.filter(p => p.chapter === c)) {
+    if (have.has(q.id) || (n += q.text.length) > budget) continue;
+    out.push({ pid: q.id, ch: q.chapter, order: q.order, text: q.text, persons: (D.personsIn.get(q.id) || []).map(i => D.NAME.get(i) || i),
+      said: (D.usIn.get(q.id) || []).map(u => [u.speaker || '화자 미상', u.kind, u.text]), read: true });
+  }
+  return out;
+}
 
 const SYSTEM = "당신은 한국 근대소설 연구를 돕는 조수입니다. 아래 [근거]는 이광수 『무정』(1917)의 문단입니다. [근거]에 있는 내용만으로 한국어로 다섯 문장 안에서 답하세요. " +
   "문장마다 끝에 근거의 대괄호 이름을 그대로 붙입니다(예: [16장-3]). " +
@@ -81,9 +96,10 @@ export async function verify(answer, hits, judge = true) {
   return out;
 }
 
-export async function researchBot(question, { k = 8, judge = true, onStep = () => {} } = {}) {
+export async function researchBot(question, { k = 8, judge = true, pick = true, onStep = () => {} } = {}) {
   onStep('계획 세우는 중');
-  const plan = await llm([{ role: 'system', content: PLAN }, { role: 'user', content: question }], { temperature: 0, max_tokens: 350, json: true });
+  const idx = pick ? digest() : '';
+  const plan = await llm([{ role: 'system', content: idx + PLAN.replace('CHAPTERS', idx ? PLAN_CH : '') }, { role: 'user', content: question }], { temperature: 0, max_tokens: 350, json: true });
   let route = plan.route || 'search'; const tool = plan.tool || ''; let note = '';
   if (route === 'tool') {
     onStep('그래프 도구로 세는 중');
@@ -115,8 +131,14 @@ export async function researchBot(question, { k = 8, judge = true, onStep = () =
   let hits = expand(await searchMany([question, ...more], k)), ctx = hits.map(block).join('\n\n'), way = 'search · 원문 검색';
   if (more.length) way += ` · 바꿔 쓴 검색 문장 ${more.length}개`;
   const first = hits, have = new Set(hits.map(h => h.pid)), used = new Set();
-  onStep('찾은 문단으로 답할 수 있는지 보는 중');                  // 편지처럼 여러 문단에 걸친 내용은 앞뒤를 이어 읽어야 나옴
-  try {
+  const chs = idx ? [...new Set((Array.isArray(plan.chapters) ? plan.chapters : []).map(Number).filter(c => D.NOTES.has(c)))].slice(0, 3) : [];
+  const whole = chs.length ? readChapters(chs, have) : [];
+  if (whole.length) {                                                       // 장 색인으로 고른 장을 통째로 읽음 → 이어 읽기 판단 호출을 건너뜀
+    whole.forEach(h => have.add(h.pid)); hits = hits.concat(whole);
+    ctx += `\n\n(장 색인으로 고른 장: ${chs.map(c => c + '장').join(', ')})\n` + whole.map(block).join('\n\n');
+    way += ` · 장 색인으로 고른 장(${chs.map(c => c + '장').join(', ')})`;
+  } else try {
+    onStep('찾은 문단으로 답할 수 있는지 보는 중');                // 편지처럼 여러 문단에 걸친 내용은 앞뒤를 이어 읽어야 나옴
     const loc = await llm([{ role: 'system', content: LOCATE }, { role: 'user', content: `[근거]\n${ctx}\n\n[질문] ${question}` }], { temperature: 0, max_tokens: 200, json: true });
     const spans = [];
     for (const r of (loc.enough === false && Array.isArray(loc.read) ? loc.read : []).slice(0, 2)) {
