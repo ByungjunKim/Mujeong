@@ -6,19 +6,36 @@ import base64, csv, json, os, re, sys, urllib.request, urllib.error
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "graph/v3/"
 host = re.sub(r"[:/].*$", "", re.sub(r"^[a-z0-9+]+://", "", os.environ["NEO4J_URI"].strip(), flags=re.I))
-URL = f"https://{host}/db/{os.environ.get('NEO4J_DATABASE') or 'neo4j'}/query/v2"
+# 데이터베이스 이름: 정해 주지 않으면 'neo4j' → 주소의 첫 마디(인스턴스 ID) → 사용자 이름 순서로 있는 것을 찾음
+DBS = list(dict.fromkeys(x for x in [os.environ.get('NEO4J_DATABASE'), 'neo4j', host.split('.')[0], os.environ['NEO4J_USERNAME']] if x))
+URL = None
 AUTH = "Basic " + base64.b64encode(f"{os.environ['NEO4J_USERNAME']}:{os.environ['NEO4J_PASSWORD']}".encode()).decode()
 
-def q(statement, **parameters):
-    req = urllib.request.Request(URL, data=json.dumps({"statement": statement, "parameters": parameters}).encode(),
+def call(db, statement, parameters):
+    req = urllib.request.Request(f"https://{host}/db/{db}/query/v2", data=json.dumps({"statement": statement, "parameters": parameters}).encode(),
                                  headers={"Content-Type": "application/json", "Accept": "application/json", "Authorization": AUTH})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
-            out = json.load(r)
+            return json.load(r)
     except urllib.error.HTTPError as e:
-        sys.exit(f"Neo4j 응답 {e.code}: {e.read().decode(errors='replace')[:300]}")
+        body = e.read().decode(errors="replace")
+        if "DatabaseNotFound" in body:
+            return None
+        sys.exit(f"Neo4j 응답 {e.code}: {body[:300]}")
     except urllib.error.URLError as e:
         sys.exit(f"Neo4j에 닿지 않음(꺼져 있거나 멈춘 상태인지 Aura 콘솔에서 확인): {e.reason}")
+
+def q(statement, **parameters):
+    global URL
+    if URL is None:                                   # 처음 한 번: 있는 데이터베이스 이름 찾기
+        for db in DBS:
+            if call(db, "RETURN 1", {}) is not None:
+                URL = db; break
+        else:
+            sys.exit("데이터베이스를 찾지 못함. 저장소 비밀 값 NEO4J_DATABASE에 Aura의 데이터베이스 이름을 넣기")
+    out = call(URL, statement, parameters)
+    if out is None:
+        sys.exit("데이터베이스를 찾지 못함")
     if out.get("errors"):
         sys.exit(f"Neo4j 오류: {out['errors'][0].get('message', '')[:300]}")
     return out["data"]["values"]

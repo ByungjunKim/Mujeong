@@ -25,4 +25,5 @@ jobs:
           NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
         run: |
           if [ -z "$NEO4J_URI" ] || [ -z "$NEO4J_USERNAME" ] || [ -z "$NEO4J_PASSWORD" ]; then echo "::error::저장소 비밀 값 NEO4J_URI · NEO4J_USERNAME · NEO4J_PASSWORD 가 필요함"; exit 1; fi
-          python3 web/tools/load_aura.py graph/v3/ | tee -a "$GITHUB_STEP_SUMMARY"
+          set -o pipefail
+          python3 web/tools/load_aura.py graph/v3/ 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
