@@ -39,11 +39,15 @@ $$('.tabs button').forEach(btn => btn.onclick = () => {
   $$('main > section').forEach(s => s.hidden = s.id !== 'tab-' + btn.dataset.tab);
 });
 $('#btn-settings').onclick = () => { $('#in-key').value = S.key; $('#in-code').value = S.code; renderStatus(); $('#settings').showModal(); };
-$('#btn-close').onclick = () => { setKey($('#in-key').value); setCode($('#in-code').value); $('#settings').close(); renderStatus(); };
+let toastTimer;
+function toast(text) { const t = $('#toast'); t.textContent = text; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3500); }
+const modeText = () => ({ own: '내 API 키로 사용', demo: '시연 접속 코드로 사용', none: 'API 키가 없음' }[llmMode()]);
+$('#btn-close').onclick = () => { setKey($('#in-key').value); setCode($('#in-code').value); $('#settings').close(); renderStatus(); toast('설정을 반영함 · ' + modeText()); };
+$('#btn-cancel').onclick = () => $('#settings').close();          // 바꾼 내용을 버림(다시 열면 지금 값으로 채워짐)
 $('#key-bar').onsubmit = e => {
   e.preventDefault(); const v = $('#kb-input').value.trim(); if (!v) return;
   if ($('#key-bar').dataset.want === 'code') setCode(v); else setKey(v);
-  renderStatus();
+  renderStatus(); toast('반영함 · ' + modeText());
 };
 $('#btn-eval').onclick = async () => {
   $('#eval-out').textContent = '재는 중…';
