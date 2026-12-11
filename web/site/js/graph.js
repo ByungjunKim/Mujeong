@@ -106,8 +106,10 @@ export async function text2cypher(question) {
 export async function answerGraph(question) {
   const r = await text2cypher(question);
   if (!r.table) return { ...r, answer: '' };
-  const t = { cols: r.table.cols, rows: r.table.rows.slice(0, 30).map(row => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typeof v === 'string' ? v.slice(0, 200) : v]))) };
+  let n = 0, size = 0;                                                     // 표가 길면 글자 수로 자름(장 번호 같은 짧은 행은 200행까지)
+  for (const row of r.table.rows) { size += JSON.stringify(row).length; if (size > 9000 || n >= 200) break; n++; }
+  const t = { cols: r.table.cols, rows: r.table.rows.slice(0, Math.max(n, 1)).map(row => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typeof v === 'string' ? v.slice(0, 200) : v]))) };
   const answer = await llm([{ role: 'system', content: "당신은 『무정』 연구 조수입니다. 아래 [그래프 질의 결과]만 근거로 한국어로 간결하게 답하세요. 표에 없는 것은 말하지 마세요. 숫자는 표의 값을 그대로 씁니다. 표에 '근거' 열(ch16_p3 꼴)이 있으면 [16장-3]처럼 붙이세요." },
-    { role: 'user', content: `[질문] ${question}\n[Cypher] ${r.cypher}\n[그래프 질의 결과]\n${tableText(t)}` }], { max_tokens: 500 });
+    { role: 'user', content: `[질문] ${question}\n[Cypher] ${r.cypher}\n[그래프 질의 결과] 모두 ${r.table.rows.length}행${t.rows.length < r.table.rows.length ? ` 가운데 앞 ${t.rows.length}행만 보임(답에 이 사실을 밝힐 것)` : ''}\n${tableText(t)}` }], { max_tokens: 700 });
   return { cypher: r.cypher, table: t, answer };
 }

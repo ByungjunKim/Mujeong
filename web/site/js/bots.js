@@ -23,6 +23,7 @@ const LOCATE = `아래 [근거]는 『무정』에서 질문으로 찾은 문단
 - enough가 true이면 read는 빈 배열
 - enough가 false이면, 답이 이어질 법한 근거를 최대 2개 골라 그 뒤(after)나 앞(before)을 더 읽게 합니다. label은 [근거]에 있는 대괄호 이름 그대로
   (예: 편지를 꺼내는 문단만 있고 편지 내용이 없으면 그 문단의 after · 사건의 결과만 있고 까닭이 없으면 before)
+- 질문이 편지 · 유서 · 연설 · 노래처럼 글이나 말의 '내용'을 물으면, 그것을 가지고 나오거나 읽기 시작하는 문단을 골라 after. 그 일을 나중에 돌이켜 말하는 문단은 고르지 않음
 - 이어 읽을 만한 곳이 없으면 read는 빈 배열`;
 
 // 한 문단에서 이어 읽기: after는 그 장의 끝과 다음 장 끝까지, before는 앞 장 처음부터 그 문단 앞까지 (『무정』 한 장은 2~3천 자)
@@ -62,13 +63,15 @@ export function block(h) {
   return lines.join('\n');
 }
 
+const notFound = a => a.length < 60 && a.includes('찾지 못했습니다');        // 답 전체가 '근거에서 찾지 못했습니다'인 때만(일부만 없다는 말은 답으로 침)
+
 export async function verify(answer, hits, judge = true) {
   const allowed = new Set(hits.map(h => label(h.pid)));
   const evidence = norm(hits.map(h => h.text + ' ' + (h.said || []).map(x => x[2]).join(' ')).join(' '));
   const cited = [...new Set([...answer.matchAll(/\[(\d+장-\d+)\]/g)].map(m => m[1]))];
   const quotes = [...answer.matchAll(/[“"]([^”"]{6,})[”"]/g)].map(m => m[1]);
   const out = { '넘겨주지 않은 근거 표시': cited.filter(c => !allowed.has(c)).sort(), '원문에 없는 따옴표 인용': quotes.filter(q => !evidence.includes(norm(q))) };
-  if (judge && hits.length && !answer.includes('찾지 못했습니다')) {
+  if (judge && hits.length && !notFound(answer)) {
     try {
       const j = await llm([{ role: 'system', content: '답의 문장마다 [근거]가 그 내용을 뒷받침하는지 판정합니다. JSON으로만: {"문장": [{"n": 1, "판정": "뒷받침" | "일부" | "근거 없음", "까닭": "한 줄"}]}' },
         { role: 'user', content: `[근거]\n${hits.map(block).join('\n\n')}\n\n[답]\n${answer}` }], { temperature: 0, max_tokens: 900, json: true });
@@ -111,14 +114,15 @@ export async function researchBot(question, { k = 8, judge = true, onStep = () =
   const more = (Array.isArray(plan.queries) ? plan.queries : []).filter(q => typeof q === 'string' && q.trim() && q.trim() !== question).slice(0, 2);
   let hits = expand(await searchMany([question, ...more], k)), ctx = hits.map(block).join('\n\n'), way = 'search · 원문 검색';
   if (more.length) way += ` · 바꿔 쓴 검색 문장 ${more.length}개`;
+  const first = hits, have = new Set(hits.map(h => h.pid)), used = new Set();
   onStep('찾은 문단으로 답할 수 있는지 보는 중');                  // 편지처럼 여러 문단에 걸친 내용은 앞뒤를 이어 읽어야 나옴
   try {
     const loc = await llm([{ role: 'system', content: LOCATE }, { role: 'user', content: `[근거]\n${ctx}\n\n[질문] ${question}` }], { temperature: 0, max_tokens: 200, json: true });
-    const have = new Set(hits.map(h => h.pid)), spans = [];
+    const spans = [];
     for (const r of (loc.enough === false && Array.isArray(loc.read) ? loc.read : []).slice(0, 2)) {
       if (!have.has(pidOf(r.label))) continue;                              // 넘겨준 근거에서만 이어 읽기
       const got = readOn(pidOf(r.label), r.dir === 'before' ? 'before' : 'after').filter(h => !have.has(h.pid));
-      if (!got.length) continue;
+      used.add(pidOf(r.label)); if (!got.length) continue;
       got.forEach(h => have.add(h.pid)); hits = hits.concat(got);
       spans.push(`${label(got[0].pid)}~${label(got[got.length - 1].pid)}`);
       ctx += `\n\n(이어 읽기: ${spans[spans.length - 1]})\n` + got.map(block).join('\n\n');
@@ -126,7 +130,18 @@ export async function researchBot(question, { k = 8, judge = true, onStep = () =
     if (spans.length) way += ` · 이어 읽기(${spans.join(', ')})`;
   } catch (e) { note = [note, '이어 읽기 판단 호출 실패: ' + e.message].filter(Boolean).join(' / '); }
   onStep('답 쓰는 중');
-  const answer = await llm([{ role: 'system', content: SYSTEM }, { role: 'user', content: `[근거]\n${ctx}\n\n[질문] ${question}` }]);
+  const ask = c => llm([{ role: 'system', content: SYSTEM }, { role: 'user', content: `[근거]\n${c}\n\n[질문] ${question}` }]);
+  let answer = await ask(ctx);
+  if (notFound(answer)) {                                                   // 그래도 못 찾으면: 아직 이어 읽지 않은 위쪽 문단 셋의 뒤를 읽고 한 번 더
+    const spans = []; let ctx2 = first.map(block).join('\n\n');
+    for (const h of first.filter(h => !used.has(h.pid)).slice(0, 3)) {
+      const got = readOn(h.pid, 'after', 6000).filter(x => !have.has(x.pid)); if (!got.length) continue;
+      got.forEach(x => have.add(x.pid)); hits = hits.concat(got);
+      spans.push(`${label(got[0].pid)}~${label(got[got.length - 1].pid)}`);
+      ctx2 += `\n\n(이어 읽기: ${spans[spans.length - 1]})\n` + got.map(block).join('\n\n');
+    }
+    if (spans.length) { onStep('다른 문단의 뒤를 이어 읽고 다시 답하는 중'); const a2 = await ask(ctx2); if (!notFound(a2)) { answer = a2; ctx = ctx2 + '\n\n(처음 이어 읽은 곳에서는 답을 찾지 못함)'; way += ` · 다시 이어 읽기(${spans.join(', ')})`; } }
+  }
   if (judge) onStep('답을 근거와 대조하는 중');
   return { 길: way, 답: answer, 근거: ctx, hits, 검사: await verify(answer, hits, judge), 알림: note };
 }

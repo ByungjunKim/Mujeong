@@ -3,7 +3,7 @@
 //   POST /cypher  → Neo4j 읽기 질의        접속 정보는 Worker 비밀 값에만 있음
 //   POST /llm     → DeepSeek 호출 중계     ① 시연 모드: 접속 코드가 맞으면 Worker가 가진 키로  ② 방문자 키: 받은 키를 저장 없이 전달만
 //   POST /admin/demo → 운영자가 시연 모드를 켜고 끔  운영자 비밀번호가 맞아야 함. 시연용 키는 KV에 만료 시간과 함께 두고 브라우저로 돌려주지 않음
-// 비밀 값: ADMIN_PASSWORD(운영자 비밀번호), NEO4J_URI · NEO4J_USERNAME · NEO4J_PASSWORD (· NEO4J_DATABASE), 시연 모드일 때만 DEEPSEEK_API_KEY · DEMO_CODE · DEMO_UNTIL
+// 비밀 값: ADMIN_PASSWORD(운영자 비밀번호), NEO4J_URI · NEO4J_USERNAME · NEO4J_PASSWORD (· NEO4J_DATABASE), STORED_DEEPSEEK_KEY(페이지에서 시연 모드를 켤 때 쓸 키. 켜기 전에는 쓰이지 않음), 워크플로로 켠 시연 모드일 때만 DEEPSEEK_API_KEY · DEMO_CODE · DEMO_UNTIL
 const MODEL = 'deepseek-flash';
 const FORBIDDEN = /\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|FOREACH|CALL)\b/i;
 const MAX_TOKENS = 1000, MAX_CHARS = 60000;
@@ -55,6 +55,7 @@ async function demoState(env, fresh = false) {
   if (!env.STATE) return null;
   if (!fresh && Date.now() - demoCache.at < 15000) return demoCache.value;
   let v = await env.STATE.get('demo', 'json');
+  if (v && v.stored && !v.key) v = { ...v, key: env.STORED_DEEPSEEK_KEY || '' };   // 키를 KV에 두지 않고 Worker에 미리 넣어 둔 키를 씀
   if (v && !(v.key && v.code && now < v.until)) v = null;
   demoCache = { at: Date.now(), value: v };
   return v;
@@ -109,16 +110,18 @@ async function handleAdmin(req, env, cors) {
   const b = await req.json().catch(() => ({})), now = Math.floor(Date.now() / 1000);
   if (b.action === 'on') {
     const key = String(b.key || '').trim(), code = String(b.code || '').trim(), hours = Number(b.hours) || 0;
-    if (!/^sk-\S{10,}$/.test(key)) return json({ error: 'DeepSeek 키는 sk-로 시작하는 값' }, 400, cors);
+    const stored = !key;                                 // 키 칸을 비우면 배포 때 저장소 비밀 값에서 넣어 둔 키를 씀
+    if (stored && !env.STORED_DEEPSEEK_KEY) return json({ error: '넣어 둔 키가 없음: 저장소 비밀 값 DEEPSEEK_API_KEY를 넣고 Worker를 다시 배포하거나, 키를 직접 넣기' }, 400, cors);
+    if (!stored && !/^sk-\S{10,}$/.test(key)) return json({ error: 'DeepSeek 키는 sk-로 시작하는 값' }, 400, cors);
     if (code.length < 4 || code.length > 64) return json({ error: '접속 코드는 4–64글자' }, 400, cors);
     if (!(hours >= 0.5 && hours <= 72)) return json({ error: '켜 둘 시간은 0.5–72' }, 400, cors);
     const until = now + Math.round(hours * 3600);
-    await env.STATE.put('demo', JSON.stringify({ key, code, until }), { expiration: until });
+    await env.STATE.put('demo', JSON.stringify(stored ? { stored: true, code, until } : { key, code, until }), { expiration: until });
   } else if (b.action === 'off') await env.STATE.delete('demo');
   else if (b.action !== 'status') return json({ error: 'action은 on · off · status' }, 400, cors);
   demoCache = { at: 0, value: null };
   const d = await demoState(env, true);
-  return json({ demo: !!d, until: d?.until || null, source: d ? (d.key === env.DEEPSEEK_API_KEY ? 'workflow' : 'admin') : null }, 200, cors);
+  return json({ demo: !!d, until: d?.until || null, stored: !!env.STORED_DEEPSEEK_KEY, source: d ? (d.key === env.DEEPSEEK_API_KEY ? 'workflow' : 'admin') : null }, 200, cors);
 }
 
 async function handleCypher(req, env, cors) {
