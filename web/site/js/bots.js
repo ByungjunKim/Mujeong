@@ -6,7 +6,8 @@ import { findPerson, toolSpeakers, toolWhoSaid, toolCooccur, toolTalkAbout, answ
 
 const PLAN = `이광수의 장편소설 『무정』(1917)의 지식 그래프와 원문에 질문합니다. 질문을 읽고 JSON으로만 계획을 답합니다.
 {"route": "tool" | "graph" | "search", "tool": "speakers | who_said | cooccur | talk_about | 빈 글자",
- "person": "중심 인물 이름 또는 빈 글자", "other": "두 번째 인물 이름 또는 빈 글자", "quote": "누가 한 말인지 묻는 그 말 또는 빈 글자"}
+ "person": "중심 인물 이름 또는 빈 글자", "other": "두 번째 인물 이름 또는 빈 글자", "quote": "누가 한 말인지 묻는 그 말 또는 빈 글자",
+ "queries": ["route가 search일 때만: 같은 것을 찾는 다른 검색 문장 최대 2개. 원문에 나올 법한 낱말(유서 · 편지 · 장소 · 인물 이름 등)로 바꿔 쓰기. 질문에 없는 사실을 지어 넣지 않기"]}
 - tool: 아래 네 도구 가운데 하나로 세어서 답할 수 있는 질문
   speakers(말이 많은 인물) · who_said(이 말을 누가 했나) · cooccur(person과 자주 함께 나오는 인물) · talk_about(person이 other를 입에 올린 말)
 - graph: 개수 · 순위 · 몇 장에 나오나 · 장소 · 단체처럼 세어서 답하지만 네 도구에 없는 질문 (그래프 질의를 새로 써야 하는 질문)
@@ -17,12 +18,43 @@ const SYSTEM = "당신은 한국 근대소설 연구를 돕는 조수입니다. 
   "원문을 따옴표로 인용할 때는 글자를 바꾸지 마세요. 근거가 질문의 일부만 다루면 있는 만큼만 답하고 무엇이 없는지 밝히세요. " +
   "근거에 없으면 '근거에서 찾지 못했습니다'라고만 답하세요. '· 누구의 말/속마음' 줄은 TEI 태깅에서 온 화자 정보입니다.";
 
+const LOCATE = `아래 [근거]는 『무정』에서 질문으로 찾은 문단입니다. 이 문단들만 읽고 질문에 제대로 답할 수 있는지 판단해 JSON으로만 답합니다.
+{"enough": true | false, "read": [{"label": "49장-1", "dir": "after" | "before"}]}
+- enough가 true이면 read는 빈 배열
+- enough가 false이면, 답이 이어질 법한 근거를 최대 2개 골라 그 뒤(after)나 앞(before)을 더 읽게 합니다. label은 [근거]에 있는 대괄호 이름 그대로
+  (예: 편지를 꺼내는 문단만 있고 편지 내용이 없으면 그 문단의 after · 사건의 결과만 있고 까닭이 없으면 before)
+- 이어 읽을 만한 곳이 없으면 read는 빈 배열`;
+
+// 한 문단에서 이어 읽기: after는 그 장의 끝과 다음 장 끝까지, before는 앞 장 처음부터 그 문단 앞까지 (『무정』 한 장은 2~3천 자)
+export function readOn(pid, dir = 'after', budget = 7000) {
+  const p = D.PID.get(pid); if (!p) return [];
+  const out = []; let n = 0;
+  for (let o = p.order + (dir === 'before' ? -1 : 1); ; o += dir === 'before' ? -1 : 1) {
+    const q = D.BYORDER.get(o);
+    if (!q || Math.abs(q.chapter - p.chapter) > 1 || (n += q.text.length) > budget) break;
+    out.push(q);
+  }
+  if (dir === 'before') out.reverse();
+  return out.map(q => ({ pid: q.id, ch: q.chapter, order: q.order, text: q.text, persons: (D.personsIn.get(q.id) || []).map(i => D.NAME.get(i) || i),
+    said: (D.usIn.get(q.id) || []).map(u => [u.speaker || '화자 미상', u.kind, u.text]), read: true }));
+}
+const pidOf = lab => { const m = /(\d+)장-(\d+)/.exec(lab || ''); return m ? `ch${m[1]}_p${m[2]}` : ''; };
+
+// 질문과 바꿔 쓴 검색 문장들로 각각 찾아 순위를 합침(RRF). 원래 질문은 두 번 셈
+async function searchMany(qs, k) {
+  if (qs.length === 1) return search(qs[0], { k });
+  const score = new Map(), keep = new Map();
+  for (const [j, q] of qs.entries()) (await search(q, { k: 20 })).forEach((h, r) => { keep.set(h.pid, keep.get(h.pid) || h); score.set(h.pid, (score.get(h.pid) || 0) + (j ? 1 : 2) / (60 + r)); });
+  return [...score].sort((a, b) => b[1] - a[1]).slice(0, k).map(([pid, sc]) => ({ ...keep.get(pid), score: sc }));
+}
+
 export function expand(hits, side = 120) {
   return hits.map(h => ({ ...h, said: (D.usIn.get(h.pid) || []).map(u => [u.speaker || '화자 미상', u.kind, u.text]),
     before: (D.BYORDER.get(h.order - 1)?.text || '').slice(-side), after: (D.BYORDER.get(h.order + 1)?.text || '').slice(0, side) }));
 }
 export function block(h) {
   const lines = [`[${label(h.pid)}] (등장: ${h.persons.slice(0, 6).join(', ') || '없음'})`];
+  if (h.read) return lines.concat(h.text, (h.said || []).slice(0, 4).map(([s, kind, t]) => `  · ${s}의 ${kind}: “${t.slice(0, 80)}”`)).join('\n');
   if (h.before) lines.push(`(앞 문단) …${h.before}`);
   lines.push(h.text);
   if (h.after) lines.push(`(뒤 문단) ${h.after}…`);
@@ -46,9 +78,9 @@ export async function verify(answer, hits, judge = true) {
   return out;
 }
 
-export async function researchBot(question, { k = 6, judge = true, onStep = () => {} } = {}) {
+export async function researchBot(question, { k = 8, judge = true, onStep = () => {} } = {}) {
   onStep('계획 세우는 중');
-  const plan = await llm([{ role: 'system', content: PLAN }, { role: 'user', content: question }], { temperature: 0, max_tokens: 250, json: true });
+  const plan = await llm([{ role: 'system', content: PLAN }, { role: 'user', content: question }], { temperature: 0, max_tokens: 350, json: true });
   let route = plan.route || 'search'; const tool = plan.tool || ''; let note = '';
   if (route === 'tool') {
     onStep('그래프 도구로 세는 중');
@@ -76,12 +108,27 @@ export async function researchBot(question, { k = 6, judge = true, onStep = () =
   if (EMB.state === 'loading') onStep('임베딩 모델 받는 중(처음 한 번, 약 118MB)');
   if (!(await embedderSettled())) note = [note, '임베딩 모델을 쓸 수 없어 글자 검색만으로 찾음 → 정확도가 낮을 수 있음'].filter(Boolean).join(' / ');
   onStep('원문 찾는 중');
-  const hits = expand(await search(question, { k }));
-  const ctx = hits.map(block).join('\n\n');
+  const more = (Array.isArray(plan.queries) ? plan.queries : []).filter(q => typeof q === 'string' && q.trim() && q.trim() !== question).slice(0, 2);
+  let hits = expand(await searchMany([question, ...more], k)), ctx = hits.map(block).join('\n\n'), way = 'search · 원문 검색';
+  if (more.length) way += ` · 바꿔 쓴 검색 문장 ${more.length}개`;
+  onStep('찾은 문단으로 답할 수 있는지 보는 중');                  // 편지처럼 여러 문단에 걸친 내용은 앞뒤를 이어 읽어야 나옴
+  try {
+    const loc = await llm([{ role: 'system', content: LOCATE }, { role: 'user', content: `[근거]\n${ctx}\n\n[질문] ${question}` }], { temperature: 0, max_tokens: 200, json: true });
+    const have = new Set(hits.map(h => h.pid)), spans = [];
+    for (const r of (loc.enough === false && Array.isArray(loc.read) ? loc.read : []).slice(0, 2)) {
+      if (!have.has(pidOf(r.label))) continue;                              // 넘겨준 근거에서만 이어 읽기
+      const got = readOn(pidOf(r.label), r.dir === 'before' ? 'before' : 'after').filter(h => !have.has(h.pid));
+      if (!got.length) continue;
+      got.forEach(h => have.add(h.pid)); hits = hits.concat(got);
+      spans.push(`${label(got[0].pid)}~${label(got[got.length - 1].pid)}`);
+      ctx += `\n\n(이어 읽기: ${spans[spans.length - 1]})\n` + got.map(block).join('\n\n');
+    }
+    if (spans.length) way += ` · 이어 읽기(${spans.join(', ')})`;
+  } catch (e) { note = [note, '이어 읽기 판단 호출 실패: ' + e.message].filter(Boolean).join(' / '); }
   onStep('답 쓰는 중');
   const answer = await llm([{ role: 'system', content: SYSTEM }, { role: 'user', content: `[근거]\n${ctx}\n\n[질문] ${question}` }]);
   if (judge) onStep('답을 근거와 대조하는 중');
-  return { 길: 'search · 원문 검색', 답: answer, 근거: ctx, hits, 검사: await verify(answer, hits, judge), 알림: note };
+  return { 길: way, 답: answer, 근거: ctx, hits, 검사: await verify(answer, hits, judge), 알림: note };
 }
 
 // ---------- 캐릭터 챗봇 ----------
