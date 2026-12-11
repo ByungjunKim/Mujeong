@@ -14,6 +14,13 @@ on:
         description: '예시 질문을 실제 DeepSeek으로 끝까지 돌려 보기 (저장소 비밀 값 DEEPSEEK_API_KEY 사용, 1센트 안팎)'
         type: boolean
         default: false
+      lab:
+        description: '검색 실험(임베딩 모델 · 장 요약 색인 견주기)'
+        type: boolean
+        default: false
+      lab_models:
+        description: '실험할 임베딩 모델(쉼표로)'
+        default: 'intfloat/multilingual-e5-small,intfloat/multilingual-e5-base,BAAI/bge-m3'
       e2e_research:
         description: 'e2e에서 연구용 질문도 돌리기 (false면 캐릭터 · 비교만)'
         type: boolean
@@ -93,6 +100,15 @@ jobs:
         run: |
           npm install --no-save --silent playwright@1.66.0 && npx playwright install --with-deps chromium > /dev/null
           { echo '### 예시 질문 끝까지 (실제 DeepSeek · 임베딩 모델 · Worker)'; echo '```'; node web/tools/e2e_examples.cjs _site; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 검색 실험 (직접 실행하고 lab을 켰을 때만)
+        if: github.event_name == 'workflow_dispatch' && inputs.lab
+        continue-on-error: true
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          LAB_MODELS: ${{ inputs.lab_models }}
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q sentence-transformers
+          python web/tools/lab_retrieval.py "graph/$VER/" web/data/chapter_notes_$VER.json
       - name: 만든 벡터 꾸러미 남기기
         if: steps.rag.outputs.have == 'false'
         uses: actions/upload-artifact@v6
