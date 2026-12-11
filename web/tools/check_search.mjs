@@ -33,26 +33,3 @@ if (dense && V) {
     return top(sc);
   });
 }
-
-if (dense && V && process.argv.includes('--lab')) {                        // 임시 실험: 코랩 설정(PyTorch 질문 벡터, 섞기 1:1)과 웹 설정(ONNX q8, 뜻만) 견주기
-  const PT = JSON.parse(fs.readFileSync('/tmp/qvec.json', 'utf8'));
-  const { pipeline } = await import('@huggingface/transformers');
-  const ex = await pipeline('feature-extraction', 'Xenova/multilingual-e5-small', { dtype: 'q8' });
-  const sims = v => { const s = new Array(V.n); for (let i = 0; i < V.n; i++) { let x = 0; for (let j = 0; j < V.d; j++) x += V.data[i * V.d + j] * v[j]; s[i] = x; } return s; };
-  const rank = (s, w) => new Map([...s.entries()].sort((a, b) => b[1] - a[1]).slice(0, 50).map(([i, v], r) => [i, v > 0 ? w / (60 + r) : 0]));
-  const mix = (d, sp, w) => { const sc = new Array(chunks.length).fill(0); for (const m of [rank(d, 1), ...(w ? [rank(sp, w)] : [])]) for (const [i, v] of m) sc[i] += v; return sc; };
-  const lab = h => h.pid.replace('ch', '').replace('_p', '-');
-  const tot = {};
-  console.log('\n[견주기] 질문마다 위 6개 문단 (* = 정답 장)');
-  for (const [q, a, b] of GOLD_MJ) {
-    const q8 = (await ex('query: ' + q, { pooling: 'mean', normalize: true })).data, pt = PT[q], sp = Array.from(X.scores(q));
-    let cos = 0; for (let j = 0; j < V.d; j++) cos += q8[j] * pt[j];
-    console.log(`- ${q} (${a}–${b}장) · 두 질문 벡터의 코사인 ${cos.toFixed(3)}`);
-    for (const [name, sc] of [['코랩: PyTorch · 섞기 1:1', mix(sims(pt), sp, 1)], ['PyTorch · 뜻만', mix(sims(pt), sp, 0)], ['웹(지금): q8 · 뜻만', mix(sims(q8), sp, 0)], ['q8 · 섞기 1:1', mix(sims(q8), sp, 1)], ['q8 · 섞기 1:0.3', mix(sims(q8), sp, 0.3)]]) {
-      const t = top(sc, 6), n = t.filter(h => a <= h.ch && h.ch <= b).length;
-      tot[name] = tot[name] || [0, 0]; tot[name][0] += n > 0; tot[name][1] += n;
-      console.log(`    ${name}: ` + t.map(h => lab(h) + (a <= h.ch && h.ch <= b ? '*' : '')).join(' '));
-    }
-  }
-  console.log('\n[견주기] 합계 (위 6개): ' + Object.entries(tot).map(([n, [f, s]]) => `${n} ${f}/10 · ${s}`).join(' | '));
-}
