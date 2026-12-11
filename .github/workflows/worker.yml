@@ -44,8 +44,9 @@ jobs:
           NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
           NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
           ADMIN_PASSWORD: ${{ secrets.DEMO_ADMIN_PASSWORD }}
+          STORED_DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           if [ -n "$ADMIN_PASSWORD" ] && [ "${#ADMIN_PASSWORD}" -lt 12 ]; then echo "::error::DEMO_ADMIN_PASSWORD는 12글자 이상으로 정하기"; exit 1; fi
-          for name in NEO4J_URI NEO4J_USERNAME NEO4J_PASSWORD NEO4J_DATABASE ADMIN_PASSWORD; do
+          for name in NEO4J_URI NEO4J_USERNAME NEO4J_PASSWORD NEO4J_DATABASE ADMIN_PASSWORD STORED_DEEPSEEK_KEY; do
             if [ -n "${!name}" ]; then printf '%s' "${!name}" | npx wrangler secret put "$name" > /dev/null && echo "$name 넣음"; else echo "$name 없음(건너뜀)"; fi
           done

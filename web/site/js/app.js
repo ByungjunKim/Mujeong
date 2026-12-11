@@ -41,7 +41,7 @@ for (const action of ['on', 'off', 'status']) $('#ad-' + action).onclick = async
   const out = $('#ad-out'); out.textContent = '요청 중…';
   try {
     const j = await adminDemo($('#ad-pw').value, action === 'on' ? { action, key: $('#ad-key').value, code: $('#ad-code').value, hours: Number($('#ad-hours').value) } : { action });
-    out.textContent = j.demo ? `시연 모드 켜짐. ${new Date(j.until * 1000).toLocaleString('ko-KR')}에 자동으로 꺼지고 키가 지워짐.` + (j.source === 'workflow' ? ' (GitHub 워크플로로 켠 상태라 끄기도 워크플로에서)' : '') : '시연 모드 꺼짐. Worker에 시연용 키 없음.';
+    out.textContent = j.demo ? `시연 모드 켜짐. ${new Date(j.until * 1000).toLocaleString('ko-KR')}에 자동으로 꺼짐.` + (j.source === 'workflow' ? ' (GitHub 워크플로로 켠 상태라 끄기도 워크플로에서)' : '') : '시연 모드 꺼짐.' + (j.stored ? ' (저장소의 키가 Worker에 들어 있어 키 칸을 비우고 켤 수 있음)' : ' (Worker에 넣어 둔 키 없음: 켤 때 키를 직접 넣기)');
     if (action === 'on') $('#ad-key').value = '';
     await checkWorker(); renderStatus();
   } catch (e) { out.textContent = '실패: ' + e.message; }

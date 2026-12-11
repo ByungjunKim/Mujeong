@@ -30,11 +30,11 @@
   </div>
   <details id="admin-box" hidden><summary>시연 모드 관리 (운영자)</summary>
     <label>운영자 비밀번호 <input id="ad-pw" type="password" autocomplete="off"></label>
-    <label>시연에 쓸 DeepSeek 키 <input id="ad-key" type="password" autocomplete="off" placeholder="sk-… (켤 때만)"></label>
+    <label>시연에 쓸 DeepSeek 키 <input id="ad-key" type="password" autocomplete="off" placeholder="비워 두면 저장소에 넣어 둔 키 사용"></label>
     <label>청중에게 알려 줄 접속 코드 <input id="ad-code" type="text" autocomplete="off" placeholder="4글자 이상 (켤 때만)"></label>
     <label>켜 둘 시간 <input id="ad-hours" type="text" value="3" inputmode="decimal"></label>
     <div class="row"><button type="button" class="ghost" id="ad-status">상태</button><button type="button" class="ghost" id="ad-off">끄기</button><button type="button" id="ad-on">켜기</button></div>
-    <p class="hint" id="ad-out">키는 Worker에만 보관되고 정한 시간이 지나면 지워짐. 이 화면에는 저장하지 않음.</p>
+    <p class="hint" id="ad-out">키 칸을 비우면 저장소 비밀 값 DEEPSEEK_API_KEY(배포 때 Worker에 넣어 둔 것)를 씀. 접속 코드와 시간만 정하고 켜기. 이 화면에는 아무것도 저장하지 않음.</p>
   </details>
   <p class="hint" id="usage"></p>
   <details><summary>검색 점검 (질문 10개로 재 보기)</summary>
