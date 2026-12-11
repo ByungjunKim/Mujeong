@@ -1,7 +1,7 @@
 # web — 『무정』 챗봇 웹 시연
 
 - 14주차 실습 C의 연구용 · 캐릭터 챗봇(Colab + Neo4j)을 『무정』 한 편에 맞춰 웹 페이지로 옮긴 것
-- 주소: <https://byungjunkim.github.io/Mujeong/> (아래 1번을 한 뒤부터 열림)
+- 주소: <https://byungjunkim.com/Mujeong/> (아래 1번을 한 뒤부터 열림)
 - 자료: [`graph/v3/`](../graph/v3/)(그래프)와 `rag/v3/`(벡터, [`rag/README.md`](../rag/README.md))
 - 언어모델: DeepSeek `deepseek-flash`, 생각(thinking) 끔
 
