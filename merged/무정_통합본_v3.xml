@@ -1964,6 +1964,11 @@
           <objectName>맥고자</objectName>
         </objectIdentifier>
       </object>
+      <object xml:id="S61_DURUMAGI" type="clothing">
+        <objectIdentifier>
+          <objectName>두루마기</objectName>
+        </objectIdentifier>
+      </object>
       <object xml:id="S61_POLARIS">
         <objectIdentifier>
           <objectName>북극성</objectName>
@@ -3350,7 +3355,7 @@
           다만 <rs type="person" ref="#LHS">이 사람</rs>은 옷을 잘 못 입은 것을 보니
           <rs type="person" ref="#LHS">가난한 사람</rs>인가 보다 한다. 그러고
           <persName ref="#LHS">형식</persName>의 구겨진
-          <rs type="clothing">두루마기</rs>를 본다.
+          <rs type="clothing" ref="#S61_DURUMAGI">두루마기</rs>를 본다.
           <persName ref="#GH">계향</persName>은
           ‘<said who="#GH" aloud="false" direct="true">어젯밤 차에서 구겨졌고나. 왜 벗어서
           걸지를 아니하였던고</said>’ 한다. 그러고 <persName ref="#LHS">형식</persName>의 발을
