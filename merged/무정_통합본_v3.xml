@@ -1945,7 +1945,7 @@
       </org>
     </listOrg>
     <listObject>
-      <object xml:id="S61_JAHAENGGEO">
+      <object xml:id="S61_JAHAENGGEO" type="transport">
         <objectIdentifier>
           <objectName>자행거</objectName>
         </objectIdentifier>
@@ -3417,8 +3417,8 @@
           <rs type="person" ref="#PYC">형님</rs>을 생각하고 슬퍼하는구나 한다.
         </p>
         <p>
-          이때에 <rs type="person" ref="#FR">어떤 젊은 사람</rs>이 <rs type="object" ref="#S61_JAHAENGGEO">자행거</rs>를 타고
-          <num value="2">두</num> 사람의 앞으로 지나다가 번쩍 고개를 돌리더니 그만 <rs type="object" ref="#S61_JAHAENGGEO">자행거</rs>를 내려
+          이때에 <rs type="person" ref="#FR">어떤 젊은 사람</rs>이 <rs type="transport" ref="#S61_JAHAENGGEO">자행거</rs>를 타고
+          <num value="2">두</num> 사람의 앞으로 지나다가 번쩍 고개를 돌리더니 그만 <rs type="transport" ref="#S61_JAHAENGGEO">자행거</rs>를 내려
           <persName ref="#LHS">형식</persName>의 앞으로 온다.
           <persName ref="#GH">계향</persName>은
           <persName ref="#LHS">형식</persName>의 손을 놓고 <num value="1">한</num>걸음
@@ -3432,7 +3432,7 @@
         source="https://ko.wikisource.org/wiki/%EB%AC%B4%EC%A0%95/61%EC%9E%A5~80%EC%9E%A5">
         <head>62장</head>
         <p>
-          그 사람은 <rs type="object" ref="#S61_JAHAENGGEO">자행거</rs>에 비스듬히 몸을 기대어
+          그 사람은 <rs type="transport" ref="#S61_JAHAENGGEO">자행거</rs>에 비스듬히 몸을 기대어
           쾌활하게,
         </p>
         <p>
@@ -3444,7 +3444,7 @@
         </p>
         <p>
           “<said who="#LHS" aloud="true" direct="true">오늘 아침차에 왔네</said>” 하고
-          말하기 싫은 듯이 <rs type="object" ref="#S61_JAHAENGGEO">자행거</rs>의 말긋말긋한
+          말하기 싫은 듯이 <rs type="transport" ref="#S61_JAHAENGGEO">자행거</rs>의 말긋말긋한
           방울을 본다. <rs type="person" ref="#FR">그 사람</rs>은
           <persName ref="#LHS">형식</persName>의 곁에 한 걸음 비켜 섰는
           <persName ref="#GH">계향</persName>을 유심히 보고
@@ -3493,8 +3493,8 @@
           <persName ref="#LHS">형식</persName>의 행색이 수상하다 하면서, “
           <said who="#FR" aloud="true" direct="true">그러면 저녁에는 내 집으로 오게. 하룻밤
           이야기나 하세</said>” 하고
-          <rs type="object" ref="#S61_JAHAENGGEO">자행거</rs>를 타고 달아난다. 얼마를 가다가
-          <rs type="object" ref="#S61_JAHAENGGEO">자행거</rs>에서 고개를 돌려 천천히 걸어오는
+          <rs type="transport" ref="#S61_JAHAENGGEO">자행거</rs>를 타고 달아난다. 얼마를 가다가
+          <rs type="transport" ref="#S61_JAHAENGGEO">자행거</rs>에서 고개를 돌려 천천히 걸어오는
           두 사람의 모양을
           보더니 그만 어떤 길굽이를 돌아간다. 그 흰 껍데기 씌운 나파륜 모자
           꼭대기가 번뜻번뜻 보이더니 아주 아니 보이고 만다. <persName ref="#GH">계향</persName>은 안심한
