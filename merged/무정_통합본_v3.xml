@@ -3258,7 +3258,7 @@
           <num value="3" type="cardinal">세 사람</num>이 번갈아
           <persName ref="#LHS">형식</persName>을 권하므로
           <persName ref="#LHS">형식</persName>은 전보다 더 많이 먹었다. 더구나 그 밥이며 국이며
-          전골이며 모든 것이 평생 <rs type="place">객줏집</rs> 밥만 먹던
+          전골이며 모든 것이 평생 <rs type="place" ref="#PL_GYEJU">객줏집</rs> 밥만 먹던
           <persName ref="#LHS">형식</persName>에게는 지극히 맛이 좋았다. 그럴 뿐더러
           <persName ref="#LHS">형식</persName>은 아직도 이렇게 여러 사람에게 정성스럽게 권함을 받으며
           <rs type="object">밥상</rs>을 대하여 본 적이 없었다. 더구나
