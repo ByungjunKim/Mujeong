@@ -1965,17 +1965,17 @@
           <objectName>두루마기</objectName>
         </objectIdentifier>
       </object>
-      <object xml:id="S61_POLARIS">
+      <object xml:id="S61_POLARIS" type="celestial">
         <objectIdentifier>
           <objectName>북극성</objectName>
         </objectIdentifier>
       </object>
-      <object xml:id="S61_SIRIUS">
+      <object xml:id="S61_SIRIUS" type="celestial">
         <objectIdentifier>
           <objectName>백랑성</objectName>
         </objectIdentifier>
       </object>
-      <object xml:id="S61_CANOPUS">
+      <object xml:id="S61_CANOPUS" type="celestial">
         <objectIdentifier>
           <objectName>노인성</objectName>
         </objectIdentifier>
@@ -4021,23 +4021,23 @@
           <rs type="person" ref="#LHS">자기</rs>는 이제야
           <rs type="person" ref="#LHS">자기</rs>의 생명을 깨달았다.
           <rs type="person" ref="#LHS">자기</rs>가 있는 줄을 깨달았다. 마치
-          <rs type="celestial" ref="#S61_POLARIS">북극성</rs>(
+          <name type="celestial" ref="#S61_POLARIS">북극성</name>(
           <foreign xml:lang="ko-Hani">北極星</foreign>)이 있고 또
-          <rs type="celestial" ref="#S61_POLARIS">북극성</rs>은 결코
-          <rs type="celestial" ref="#S61_SIRIUS">백랑성</rs>(
+          <name type="celestial" ref="#S61_POLARIS">북극성</name>은 결코
+          <name type="celestial" ref="#S61_SIRIUS">백랑성</name>(
           <foreign xml:lang="ko-Hani">白狼星</foreign>)도 아니요
-          <rs type="celestial" ref="#S61_CANOPUS">노인성</rs>(
+          <name type="celestial" ref="#S61_CANOPUS">노인성</name>(
           <foreign xml:lang="ko-Hani">老人星</foreign>)도 아니요, 오직
-          <rs type="celestial" ref="#S61_POLARIS">북극성</rs>인 듯이, 따라서
-          <rs type="celestial" ref="#S61_POLARIS">북극성</rs>은 크기로나 빛으로나 위치(
+          <name type="celestial" ref="#S61_POLARIS">북극성</name>인 듯이, 따라서
+          <name type="celestial" ref="#S61_POLARIS">북극성</name>은 크기로나 빛으로나 위치(
           <foreign xml:lang="ko-Hani">位置</foreign>)로나 성분(
           <foreign xml:lang="ko-Hani">成分</foreign>)으로나, 역사(
           <foreign xml:lang="ko-Hani">歷史</foreign>)로나 우주(
           <foreign xml:lang="ko-Hani">宇宙</foreign>)에 대한 사명(
           <foreign xml:lang="ko-Hani">使命</foreign>)으로나, 결코
-          <rs type="celestial" ref="#S61_SIRIUS">백랑성</rs>이나
-          <rs type="celestial" ref="#S61_CANOPUS">노인성</rs>과 같지 아니하고,
-          <rs type="celestial" ref="#S61_POLARIS">북극성</rs> 자신의 특징(
+          <name type="celestial" ref="#S61_SIRIUS">백랑성</name>이나
+          <name type="celestial" ref="#S61_CANOPUS">노인성</name>과 같지 아니하고,
+          <name type="celestial" ref="#S61_POLARIS">북극성</name> 자신의 특징(
           <foreign xml:lang="ko-Hani">特徵</foreign>)이 있음과 같이,
           <rs type="person" ref="#LHS">자기</rs>도 있고 또
           <rs type="person" ref="#LHS">자기</rs>는 다른 아무러한 사람과도 꼭 같지 아니한 지와 의지와
