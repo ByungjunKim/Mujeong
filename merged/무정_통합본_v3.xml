@@ -1098,11 +1098,6 @@
             <note>67장에서 형식이 교사로 있을 때 “선생님”이라고 부르는 여러 소년들.</note>
             <note type="source-ids">구간 원 ID: 61-70:GYEONGSUNG_BOYS</note>
           </personGrp>
-          <personGrp xml:id="S67_UNKNOWN" cert="low">
-            <persName type="main">이름이 밝혀지지 않은 조롱자들</persName>
-            <note>67장에서 형식을 “사상가”, “철학자”라 부르며 조롱하는 사람들 가운데 발화자는 특정되지 않음.</note>
-            <note type="source-ids">구간 원 ID: 61-70:S67_UNKNOWN</note>
-          </personGrp>
           <person xml:id="S61_TK_BOY_01" cert="low">
             <persName type="descriptive">형식이 말을 건 소년</persName>
             <note>동경에서 형식이 동무가 되자고 말을 건 익명의 소년. “녜”라고 대답하고 모자를 벗어 경례한 뒤 달아남.</note>
@@ -1113,9 +1108,10 @@
             <note type="source-ids">구간 원 ID: 61-70:ST</note>
           </person>
           <personGrp xml:id="S70_OTHERS" cert="low">
-  <persName type="main">형식의 의견을 평가하는 여러 사람들</persName>
-  <note type="editorial">70장에서 형식의 의견을 따르거나 채용하지 않는 불특정 인물 집단</note>
-</personGrp>
+            <persName type="main">형식의 의견을 평가하거나 조롱하는 여러 사람들</persName>
+            <note type="editorial">70장에서 형식의 의견을 따르거나 채용하지 않고, 형식을 “사상가”, “철학자”라고 부르며 조롱하는 불특정 인물 집단.</note>
+            <note type="source-ids">통합한 구간 원 ID: 61-70:S67_UNKNOWN</note>
+          </personGrp>
           <person xml:id="S71_STUDENT_A">
             <persName type="main">「무엇 하러?」라고 묻는 학생</persName>
             <note type="editorial">71장. 이름은 제시되지 않음.</note>
