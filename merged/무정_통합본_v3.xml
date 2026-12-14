@@ -6297,7 +6297,7 @@
         <p>“<said who="#SWS" direct="true" aloud="true">
             <rs type="org" ref="#ORG_NEWSPAPER">사(社)</rs>에서 <placeName ref="#PL_SAMNANGJIN">삼랑진</placeName> 근방에 물구경을 하고 오라고 전보를 했데그려</said>” 하고 손으로 턱을 한번 쓴다. <persName ref="#PYC">영채</persName>는 고개를 숙였다.</p>
         <p>“<said who="#LHS" direct="true" aloud="true">그런데 <rs type="person" ref="#LHS #PYC #KBU #KSH">우리</rs>가 여기 있는 줄은 어떻게 알았나?</said>”</p>
-        <p>“<said who="#SWS" direct="true" aloud="true">정거장에 와서 다 들었네</said>” 하고 여자들에게 절을 하며, “<said who="#SWS" direct="true" aloud="true">참 감사합니다. 지금 정거장에서는 칭찬이 비 오듯 합니다. 어 과연 상쾌하외다</said>” 하고 정거장에서 들은 말을 대개 한 뒤에 <persName ref="#LHS">형식</persName>더러,</p>
+        <p>“<said who="#SWS" direct="true" aloud="true">정거장에 와서 다 들었네</said>” 하고 <rs type="person" ref="#PYC #KBU #KSH">여자들</rs>에게 절을 하며, “<said who="#SWS" direct="true" aloud="true">참 감사합니다. 지금 정거장에서는 칭찬이 비 오듯 합니다. 어 과연 상쾌하외다</said>” 하고 정거장에서 들은 말을 대개 한 뒤에 <persName ref="#LHS">형식</persName>더러,</p>
         <p>“<said who="#SWS" direct="true" aloud="true">오늘 일을 신문에 내도 좋겠지?</said>”</p>
         <p>
           <persName ref="#LHS">형식</persName>은 대답 없이 <persName ref="#KBU">병욱</persName>을 보다가,</p>
