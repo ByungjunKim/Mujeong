@@ -6310,7 +6310,7 @@
         <head>125장</head>
         <p>“<said who="#LHS" direct="true" aloud="true">응, 지금 <rs type="person" ref="#LHS #PYC #KBU #KSH">우리</rs>는 장차 무엇으로 <placeName ref="#PL_JS">조선</placeName> 사람을 구제할까 하고 각각 제 목적을 말하려던 중일세.</said>”</p>
         <p>“<said who="#SWS" direct="true" aloud="true">녜, 그러면 <rs type="person" ref="#SWS">저</rs>도 좀 듣지요!</said>”</p>
-        <p>처녀들은 <rs type="person" ref="#SWS">그</rs>의 대팻밥 모자와 말하는 모양이 우스워서 터져 나오려는 웃음을 꿀덕 참는다. <persName ref="#PYC">영채</persName> 하나만 어찌할 줄을 몰라서 얼굴을 잠깐 붉히나 <persName ref="#SWS">우선</persName>은 <persName ref="#PYC">영채</persName>를 보면서도 모르는 체한다.</p>
+        <p><rs type="person" ref="#PYC #KBU #KSH">처녀들</rs>은 <rs type="person" ref="#SWS">그</rs>의 대팻밥 모자와 말하는 모양이 우스워서 터져 나오려는 웃음을 꿀덕 참는다. <persName ref="#PYC">영채</persName> 하나만 어찌할 줄을 몰라서 얼굴을 잠깐 붉히나 <persName ref="#SWS">우선</persName>은 <persName ref="#PYC">영채</persName>를 보면서도 모르는 체한다.</p>
         <p>“<said who="#SWS" direct="true" aloud="true">어느 분 차례입니까</said>”</p>
         <p>하는 <persName ref="#SWS">우선</persName>의 말에,</p>
         <p>“<said who="#LHS" direct="true" aloud="true"><rs type="person" ref="#LHS">내</rs> 차례인가 보에.</said>”</p>
