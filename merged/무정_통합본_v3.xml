@@ -1959,6 +1959,11 @@
           <objectName>구운 조기</objectName>
         </objectIdentifier>
       </object>
+      <object xml:id="S61_MAEKGOJA" type="clothing">
+        <objectIdentifier>
+          <objectName>맥고자</objectName>
+        </objectIdentifier>
+      </object>
       <object xml:id="S61_POLARIS">
         <objectIdentifier>
           <objectName>북극성</objectName>
@@ -3335,7 +3340,7 @@
           <persName ref="#GH">계향</persName>은 길가 가게를 갸웃갸웃 엿보면서
           한 손으로 치맛자락을 걷어들고 <persName ref="#LHS">형식</persName>의 뒤로 따라온다.
           <persName ref="#LHS">형식</persName>의 누렇게 된
-          <rs type="clothing">맥고자</rs>를 보고
+          <rs type="clothing" ref="#S61_MAEKGOJA">맥고자</rs>를 보고
           <rs type="person" ref="#LHS">저 사람</rs>은 무엇을 하는 사람인가, 어떠한 사람인가 생각한다.
           그러고 <rs type="person" ref="#GH">자기</rs>가 날마다 만나는 여러 사람들을 생각하고 그
           사람들과 <persName ref="#LHS">형식</persName>과를 속으로
