@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { D, loadData } from './data.js';
-import { S, setKey, setCode, checkWorker, llmMode, cost, adminDemo } from './llm.js';
+import { S, setKey, setCode, checkWorker, llmMode, cost, adminDemo, sendFeedback } from './llm.js';
 import { EMB, loadEmbedder, buildSparse, evalSearch } from './search.js';
 import { researchBot, characterBot, card, castList } from './bots.js';
 
@@ -53,6 +53,26 @@ $('#btn-eval').onclick = async () => {
   $('#eval-out').textContent = '점검 중…';
   const rows = await evalSearch();
   $('#eval-out').innerHTML = tableHTML({ cols: Object.keys(rows[0]), rows }) + '<p class="hint">질문 10개마다 위 5개 문단 가운데 정답 장 범위에 든 문단을 셈.</p>';
+};
+
+// 의견 남기기: 익명으로 받아 저장소 이슈로 올림(Worker의 /feedback)
+$('#btn-feedback').onclick = () => {
+  const on = S.worker.feedback;
+  $('#fb-form').hidden = !on; $('#fb-off').hidden = on; $('#fb-send').hidden = !on; $('#fb-out').textContent = '';
+  $('#feedback').showModal(); if (on) $('#fb-text').focus();
+};
+$('#fb-cancel').onclick = () => $('#feedback').close();
+$('#f-feedback').onsubmit = async e => {
+  e.preventDefault();
+  const out = $('#fb-out'), btn = $('#fb-send'), text = $('#fb-text').value.trim();
+  if (text.length < 5) { out.textContent = '의견을 다섯 글자 이상 적어 주세요.'; $('#fb-text').focus(); return; }
+  btn.disabled = true; out.textContent = '보내는 중…';
+  try {
+    const j = await sendFeedback({ kind: $('input[name=fb-kind]:checked').value, text, name: $('#fb-name').value, website: $('#fb-website').value, tab: $('.tabs button.on')?.dataset.tab || '' });
+    $('#fb-text').value = '';
+    out.innerHTML = '의견을 남겼습니다. 고맙습니다.' + (j.url ? ` <a href="${esc(j.url)}" target="_blank" rel="noopener">남긴 의견 보기(#${esc(j.number)})</a>` : '');
+  } catch (err) { out.textContent = '남기지 못했습니다: ' + err.message; }
+  btn.disabled = false;
 };
 
 // 운영자: 시연 모드 관리

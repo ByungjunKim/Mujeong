@@ -12,7 +12,10 @@
     <h1>『무정』 챗봇 시연</h1>
     <p class="sub">이광수 『무정』(1917) 통합 TEI에서 만든 지식 그래프와 원문 검색으로 답하는 연구용 · 캐릭터 챗봇 <span id="ver"></span></p>
   </div>
-  <button id="btn-settings" class="ghost">설정 · API 키</button>
+  <div class="head-btns">
+    <button id="btn-feedback" class="ghost">의견 남기기</button>
+    <button id="btn-settings" class="ghost">설정 · API 키</button>
+  </div>
 </header>
 <div id="demo-bar" class="demo-bar" hidden></div>
 <form id="key-bar" class="key-bar" hidden>
@@ -49,6 +52,31 @@
     <button id="btn-eval" class="ghost">점검 실행</button><div id="eval-out"></div>
   </details>
   <div class="row end"><button type="button" class="ghost" id="btn-cancel">취소</button><button type="button" id="btn-close">확인</button></div>
+</dialog>
+
+<dialog id="feedback">
+  <form id="f-feedback">
+    <h2>의견 남기기</h2>
+    <p class="hint">고쳤으면 하는 점이나 더 있었으면 하는 기능을 편하게 적어 주세요. 이름도 연락처도 묻지 않습니다.</p>
+    <div id="fb-form">
+      <div class="checks">
+        <label class="inline"><input type="radio" name="fb-kind" value="fix" checked> 고쳐 주세요</label>
+        <label class="inline"><input type="radio" name="fb-kind" value="add"> 추가해 주세요</label>
+        <label class="inline"><input type="radio" name="fb-kind" value="etc"> 기타</label>
+      </div>
+      <label>의견
+        <textarea id="fb-text" rows="6" maxlength="2000" placeholder="예: 캐릭터와 대화에서 답이 너무 길어요. / 답을 파일로 내려받는 기능이 있으면 좋겠습니다."></textarea>
+      </label>
+      <label>별명 (적지 않아도 됨)
+        <input id="fb-name" type="text" maxlength="30" autocomplete="off">
+      </label>
+      <input id="fb-website" class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="hint">남긴 의견은 이 프로젝트의 <a id="fb-list" href="https://github.com/ByungjunKim/Mujeong/issues?q=is%3Aissue+label%3A%EC%9D%98%EA%B2%AC" target="_blank" rel="noopener">GitHub 저장소 이슈</a>에 올라가 <b>누구나 볼 수 있습니다</b>. 이름 · 전화번호 · API 키 같은 개인 정보는 적지 마세요. 한번 남긴 의견은 이 화면에서 고치거나 지울 수 없습니다.</p>
+    </div>
+    <p class="hint" id="fb-off" hidden>지금은 이 화면에서 의견을 받을 수 없습니다. GitHub 계정이 있다면 <a href="https://github.com/ByungjunKim/Mujeong/issues/new" target="_blank" rel="noopener">저장소 이슈</a>에 직접 남겨 주세요.</p>
+    <p id="fb-out" class="hint" role="status"></p>
+    <div class="row end"><button type="button" class="ghost" id="fb-cancel">닫기</button><button type="submit" id="fb-send">남기기</button></div>
+  </form>
 </dialog>
 
 <nav class="tabs">
