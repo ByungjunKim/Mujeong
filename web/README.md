@@ -9,7 +9,7 @@
 | 곳 | 하는 일 | 폴더 |
 |---|---|---|
 | 브라우저 (GitHub Pages) | 그래프 CSV · 벡터 읽기, 하이브리드 검색, 그래프 도구 4개, 연구용 · 캐릭터 챗봇의 흐름, DeepSeek 호출 | [`site/`](site/) |
-| Cloudflare Worker | Neo4j 읽기 질의 중계(접속 정보 보관), 시연 모드일 때만 DeepSeek 호출 대행 | [`worker/`](worker/) |
+| Cloudflare Worker | Neo4j 읽기 질의 중계(접속 정보 보관), 시연 모드일 때만 DeepSeek 호출 대행, 익명 의견을 저장소 이슈로 올리기 | [`worker/`](worker/) |
 | Neo4j AuraDB | 그래프 v3 보관. Cypher 질의(Text2Cypher 포함) | [`tools/load_aura.py`](tools/load_aura.py)로 적재 |
 
 - 검색: 뜻 검색(`multilingual-e5-small` 벡터). 질문 벡터는 브라우저에서 [transformers.js](https://huggingface.co/docs/transformers.js)로 계산(처음 한 번 모델 약 118MB를 받음). 모델을 받지 못하면 글자 검색(2–3글자 조각 TF-IDF)으로 대신함. 섞는 비율은 `W_SPARSE`
@@ -25,6 +25,7 @@
 | 시연용 DeepSeek 키 · 접속 코드 | GitHub 저장소 비밀 값. **시연 모드를 켠 동안에만** Worker 비밀 값으로 복사, 끄면 Worker에서 지움 | 없음 |
 | (페이지에서 켤 때) 시연용 키 · 접속 코드 | 켠 동안에만 Worker의 KV. 만료 시간이 지나면 자동 삭제 | 없음 |
 | 운영자 비밀번호 | GitHub 저장소 비밀 값 `DEMO_ADMIN_PASSWORD` → Worker 비밀 값 | 없음 |
+| 의견을 이슈로 올릴 GitHub 토큰 | GitHub 저장소 비밀 값 `FEEDBACK_GITHUB_TOKEN` → Worker 비밀 값 | 없음 |
 
 - 브라우저에서 DeepSeek을 직접 부르지 못하는 환경(CORS)이면 방문자 키를 Worker가 받아 그대로 전달함. Worker는 키를 저장하거나 기록하지 않음
 
@@ -54,6 +55,17 @@
 - 운영자 비밀번호를 10분에 10번 틀리면 그 10분 동안 잠김(누가 일부러 잠가도 워크플로 방식은 쓸 수 있음)
 - 이 방식에서는 저장소 Secrets의 `DEEPSEEK_API_KEY` · `DEMO_CODE`가 필요 없음. 워크플로 방식(위)과 함께 두어도 됨
 - 시연 모드에서는 모델(`deepseek-flash`) · 출력 길이(1,000토큰 이하) · 입력 길이(60,000자 이하)를 Worker가 정함. 호출 횟수 상한은 없으므로 코드는 그 자리의 청중에게만 알리고 DeepSeek 쪽 잔액을 작게 두기
+
+## 의견 남기기 (익명 의견 → 저장소 이슈)
+- 화면 오른쪽 위 '의견 남기기' → 갈래(고쳐 주세요 · 추가해 주세요 · 기타)와 글(5–2,000자), 별명(안 적어도 됨)을 받아 Worker(`/feedback`)가 이 저장소의 [이슈](https://github.com/ByungjunKim/Mujeong/issues?q=is%3Aissue+label%3A%EC%9D%98%EA%B2%AC)로 올림. 딱지는 `의견` + 갈래
+- 준비(한 번)
+  1. GitHub → Settings → Developer settings → [Fine-grained tokens](https://github.com/settings/personal-access-tokens/new)에서 토큰 발급: Repository access는 **Only select repositories → Mujeong**, Permissions는 **Issues: Read and write** 하나만
+  2. 저장소 Settings → Secrets and variables → Actions → Secrets에 `FEEDBACK_GITHUB_TOKEN`으로 넣고 Actions → `Worker 배포` 실행(딱지 네 개도 이때 만듦)
+  - 토큰이 없으면 '의견 남기기'를 눌렀을 때 저장소 이슈로 가는 링크만 보임. 토큰에는 만료일이 있으므로 만료되면 새로 발급해 같은 순서로
+- 익명: 이름 · 연락처를 받지 않음. 보낸 곳의 IP는 횟수 제한에만 쓰고 저장하지 않음(날짜 · 시각과 섞어 해시한 값만 Worker KV에 1시간 남음). 이슈는 토큰 주인(저장소 주인)의 계정으로 올라오며, 본문 끝에 익명 의견임을 적어 둠
+- 막아 둔 것: 글은 코드 블록에 넣어 올림(@이름 알림 · 링크 · 그림 · 다른 이슈 참조가 작동하지 않음), 같은 곳에서 한 시간에 5건 · 모두 합쳐 하루 100건까지, 허용한 페이지 주소에서 온 요청만 받음, 자동 프로그램용 숨은 칸
+- 유의: 공개 저장소라 올라온 의견은 누구나 봄. 부적절한 글은 이슈에서 직접 지우거나 닫아야 함. GitHub은 기본 설정에서 자기 계정으로 만든 이슈의 알림을 보내지 않으므로, 새 의견은 이슈 목록에서 확인
+- 확인한 것(2026-12-24): 가짜 GitHub 응답으로 Worker의 길이 · 횟수 제한 · 딱지 없이 다시 올리기 · 숨은 칸 · 다른 주소 거절, 브라우저에서 화면 흐름. 실제 GitHub 이슈가 만들어지는지는 토큰을 넣은 뒤 페이지에서 한 건 남겨 확인해야 함
 
 ## 그래프 · 벡터를 새 판으로 바꿀 때
 - 통합본 v3을 동결하면 `python merged/tools/make_graph_release.py v3 --raw ../KNoTE/rawdata`로 `graph/v3/`을 다시 만들어 커밋 → 페이지 배포가 벡터를 새로 만듦 → `Neo4j에 그래프 넣기`를 다시 실행

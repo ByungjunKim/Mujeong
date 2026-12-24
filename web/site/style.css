@@ -37,6 +37,11 @@ dialog { border: 1px solid var(--line); border-radius: 12px; max-width: 520px; w
 footer { margin-top: 40px; font-size: 13px; color: var(--sub); text-align: center; }
 code { background: #f1ece1; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
 
+.head-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex-shrink: 0; } .head-btns button { white-space: nowrap; }
+@media (max-width: 640px) { header { flex-direction: column; } .head-btns { justify-content: flex-start; } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* 자동 프로그램만 채우는 칸 */
+#f-feedback label { display: block; margin-top: 10px; }  #f-feedback .checks label { display: inline-flex; margin-top: 0; }
+
 .intro { background: #f4f0e7; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 0 0 14px; font-size: 14px; }
 .intro summary { color: var(--accent); font-weight: 600; }
 .intro ul { margin: 8px 0 2px; padding-left: 18px; } .intro li { margin: 4px 0; }
